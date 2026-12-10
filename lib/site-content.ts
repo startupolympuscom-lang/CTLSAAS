@@ -225,11 +225,11 @@ const fr = {
   },
   process: {
     eyebrow: "MÉTHODE",
-    title: "Comment on travaille",
+    title: "De l'idée à la production, en 3 étapes",
     steps: [
-      { title: "Atelier découverte (2 h)", text: "Vos équipes repèrent les tâches à confier à l'IA. Vous repartez avec 2 à 3 scénarios notés et un plan d'action." },
-      { title: "Prototype du premier cas", text: "Nous construisons le scénario prioritaire avec vos équipes, sur vos données et l'outil de leur choix. Vous voyez le résultat avant de vous engager." },
-      { title: "Déploiement et mesure", text: "Mise en production, mesure du temps gagné dans un rapport mensuel, puis passage au scénario suivant." },
+      { title: "On cible les gains", text: "En 2 heures d'atelier offert, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
+      { title: "On le prouve sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de leur choix. Vous jugez sur pièce, avant tout engagement." },
+      { title: "On déploie, on mesure", text: "Nous mettons la solution en production et mesurons chaque mois le temps réellement gagné. Puis nous attaquons le cas suivant." },
     ],
   },
   workshops: {
@@ -431,11 +431,11 @@ const en: SiteContent = {
   },
   process: {
     eyebrow: "METHOD",
-    title: "How we work",
+    title: "From idea to production, in 3 steps",
     steps: [
-      { title: "Discovery workshop (2 h)", text: "Your teams spot the tasks to hand over to AI. You leave with 2 to 3 scored scenarios and an action plan." },
-      { title: "Prototype the first case", text: "We build the top-priority scenario with your teams, on your data and the tool they choose. You see the result before you commit." },
-      { title: "Deployment and measurement", text: "Go live, measure the time saved in a monthly report, then move on to the next scenario." },
+      { title: "We pinpoint the gains", text: "In a free 2-hour workshop, your teams identify the tasks that cost them the most time. You leave with 2 to 3 scored use cases, ranked by impact, and a clear roadmap." },
+      { title: "We prove it on your data", text: "We build the top-priority case with your teams, on your real data and in the tool they choose. You judge the result before committing to anything." },
+      { title: "We deploy and measure", text: "We put the solution into production and measure the time actually saved, every month. Then we tackle the next case." },
     ],
   },
   workshops: {
@@ -634,11 +634,11 @@ const ar: SiteContent = {
   },
   process: {
     eyebrow: "المنهجية",
-    title: "كيف نعمل",
+    title: "من الفكرة إلى التشغيل، في 3 مراحل",
     steps: [
-      { title: "ورشة استكشافية (ساعتان)", text: "تحدد فرقك المهام التي يمكن إسنادها للذكاء الاصطناعي. وتغادر بـ2 إلى 3 سيناريوهات مقيّمة وخطة عمل." },
-      { title: "نموذج أولي للحالة الأولى", text: "نبني السيناريو ذا الأولوية مع فرقك، على بياناتك وبالأداة التي يختارونها. ترى النتيجة قبل أن تلتزم." },
-      { title: "النشر والقياس", text: "التشغيل الفعلي، وقياس الوقت الموفر في تقرير شهري، ثم الانتقال إلى السيناريو التالي." },
+      { title: "نحدد المكاسب", text: "في ورشة مجانية مدتها ساعتان، تحدد فرقك المهام التي تستنزف أكبر قدر من وقتها. وتغادر بـ2 إلى 3 حالات استخدام مقيّمة ومرتبة حسب الأثر، مع خارطة طريق واضحة." },
+      { title: "نثبت النتيجة على بياناتك", text: "نبني الحالة ذات الأولوية مع فرقك، على بياناتك الحقيقية وبالأداة التي يختارونها. تحكم على النتيجة قبل أي التزام." },
+      { title: "ننشر ونقيس", text: "نضع الحل في الإنتاج ونقيس كل شهر الوقت الموفر فعلا. ثم ننتقل إلى الحالة التالية." },
     ],
   },
   workshops: {
