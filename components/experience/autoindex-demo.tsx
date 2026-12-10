@@ -262,7 +262,7 @@ export function AutoIndexDemo({
               {labels.reset}
             </button>
           )}
-          <span className="text-sm text-white/45">{labels.document}</span>
+          <span className="min-w-[14rem] flex-1 text-sm leading-relaxed text-white/50">{labels.document}</span>
         </div>
       </div>
 

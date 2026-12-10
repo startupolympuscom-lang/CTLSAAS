@@ -164,7 +164,7 @@ const fr: ExperienceCopy = {
       posted: "Réponse publiée sur Google",
     },
     autoindex: {
-      document: "Facture papier scannée, reçue par e-mail",
+      document: "Facture papier scannée, reçue par e-mail ou déposée dans l'application web que nous développons pour vous : photo prise au téléphone, PDF ou tout autre fichier.",
       steps: ["Scan reçu", "Lecture du texte", "Champs repérés", "Saisie dans l'ERP"],
       run: "Lancer l'extraction",
       running: "Lecture du document…",
@@ -246,7 +246,7 @@ const en: ExperienceCopy = {
       posted: "Reply posted on Google",
     },
     autoindex: {
-      document: "Scanned paper invoice, received by email",
+      document: "Scanned paper invoice, received by email or submitted in the web app we build for you: a phone photo, a PDF or any other file.",
       steps: ["Scan received", "Text read", "Fields found", "Entered in the ERP"],
       run: "Run extraction",
       running: "Reading the document…",
@@ -327,7 +327,7 @@ const ar: ExperienceCopy = {
       posted: "تم نشر الرد على Google",
     },
     autoindex: {
-      document: "فاتورة ورقية ممسوحة ضوئيا، وردت عبر البريد الإلكتروني",
+      document: "فاتورة ورقية ممسوحة ضوئيا، وردت عبر البريد الإلكتروني أو أُودعت في تطبيق الويب الذي نطوره لكم: صورة بالهاتف أو ملف PDF أو أي ملف آخر.",
       steps: ["استلام النسخة الممسوحة", "قراءة النص", "تحديد الحقول", "الإدخال في ERP"],
       run: "ابدأ الاستخراج",
       running: "قراءة الوثيقة…",
