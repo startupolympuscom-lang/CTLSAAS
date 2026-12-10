@@ -7,8 +7,6 @@ export interface PlaygroundCopy {
     intro: string
     store: string
     online: string
-    placeholder: string
-    send: string
     restart: string
     typing: string
     suggestionsLabel: string
@@ -51,29 +49,7 @@ export interface PlaygroundCopy {
     stats: { rating: string; reviews: string; answered: string }
     seed: { name: string; stars: number; text: string; reply: string }[]
   }
-  docs: {
-    title: string
-    intro: string
-    pickLabel: string
-    docNames: Record<string, string>
-    erpLabel: string
-    run: string
-    steps: string[]
-    fieldsTitle: string
-    editHint: string
-    fields: { supplier: string; ice: string; number: string; date: string; po: string; ref: string; ht: string; rate: string; tva: string; ttc: string }
-    invoice: string
-    credit: string
-    checksTitle: string
-    checks: Record<string, { ok: string; ko: string }>
-    entryTitle: string
-    account: string
-    label: string
-    debit: string
-    credit_: string
-    sentTo: string
-    reviewTo: string
-  }
+  docs: { title: string; intro: string }
   cta: { title: string; text: string; button: string }
 }
 
@@ -82,20 +58,19 @@ const fr: PlaygroundCopy = {
   agent: {
     title: "Parlez à l'agent service client",
     intro:
-      "Écrivez comme un vrai client, en français, en darija, en arabe ou en anglais. Dans le panneau « En coulisses », vous voyez ce que fait l'agent : il comprend la demande, consulte les systèmes et passe la main à un humain quand il le faut.",
+      "Choisissez les questions d'un client, en français, en darija, en arabe ou en anglais. Dans le panneau « En coulisses », vous voyez ce que fait l'agent : il comprend la demande, consulte les systèmes et passe la main à un humain quand il le faut.",
     store: "Maison Atlas · boutique en ligne",
     online: "Répond 24 h/24",
-    placeholder: "Écrivez votre message…",
-    send: "Envoyer",
     restart: "Nouvelle conversation",
     typing: "Neo écrit…",
-    suggestionsLabel: "Idées de questions",
+    suggestionsLabel: "Choisissez une question de client",
     suggestions: [
-      "Fin wslat lcommande dyali ?",
+      "Salam, fin wslat lcommande 48213 ?",
       "Vous livrez à Agadir ?",
       "Je cherche un matelas, budget 3000 DH",
       "بغيت نخلص بالتقسيط",
-      "Je veux retourner un produit",
+      "Je veux retourner la commande 77120",
+      "Where is my order 52107?",
       "C'est inadmissible, je veux parler à quelqu'un",
     ],
     behindTitle: "En coulisses",
@@ -178,44 +153,7 @@ const fr: PlaygroundCopy = {
   docs: {
     title: "Envoyez une facture dans l'ERP",
     intro:
-      "Choisissez un document reçu par e-mail. Neo le lit, contrôle les montants, l'ICE, le bon de commande et les doublons, puis prépare l'écriture comptable. Modifiez un montant pour voir les contrôles réagir.",
-    pickLabel: "Document reçu",
-    docNames: { ok: "Facture conforme", gap: "Facture avec écart", credit: "Avoir fournisseur" },
-    erpLabel: "ERP de destination",
-    run: "Relancer la lecture",
-    steps: ["Reçu", "Lu", "Contrôlé", "Écriture"],
-    fieldsTitle: "Données extraites",
-    editHint: "Modifiable, comme le ferait votre comptable",
-    fields: {
-      supplier: "Fournisseur",
-      ice: "ICE",
-      number: "N° de pièce",
-      date: "Date",
-      po: "Bon de commande",
-      ref: "Facture d'origine",
-      ht: "Montant HT",
-      rate: "Taux de TVA",
-      tva: "TVA",
-      ttc: "Total TTC",
-    },
-    invoice: "FACTURE",
-    credit: "AVOIR",
-    checksTitle: "Contrôles",
-    checks: {
-      ice: { ok: "ICE valide (15 chiffres)", ko: "ICE invalide" },
-      vat: { ok: "TVA cohérente", ko: "TVA incohérente" },
-      total: { ok: "Total TTC cohérent", ko: "Total TTC incohérent" },
-      po: { ok: "Conforme au bon de commande", ko: "Écart avec le bon de commande" },
-      duplicate: { ok: "Pas de doublon", ko: "Déjà comptabilisée" },
-      origin: { ok: "Facture d'origine retrouvée", ko: "Facture d'origine introuvable" },
-    },
-    entryTitle: "Écriture comptable (plan comptable marocain)",
-    account: "Compte",
-    label: "Libellé",
-    debit: "Débit",
-    credit_: "Crédit",
-    sentTo: "Tout est conforme : écriture envoyée dans",
-    reviewTo: "Anomalie : la comptabilité valide avant l'envoi dans",
+      "Une facture fournisseur arrive par e-mail. Neo la lit, extrait le fournisseur, les références et les montants, puis les saisit dans votre ERP. Lancez l'extraction pour le voir faire.",
   },
   cta: {
     title: "Vous voulez la même chose sur vos données ?",
@@ -229,20 +167,19 @@ const en: PlaygroundCopy = {
   agent: {
     title: "Talk to the customer service agent",
     intro:
-      "Write like a real customer, in French, Darija, Arabic or English. The “Behind the scenes” panel shows what the agent does: it understands the request, checks your systems and hands over to a human when needed.",
+      "Pick a customer's questions, in French, Darija, Arabic or English. The “Behind the scenes” panel shows what the agent does: it understands the request, checks your systems and hands over to a human when needed.",
     store: "Maison Atlas · online store",
     online: "Answers 24/7",
-    placeholder: "Type your message…",
-    send: "Send",
     restart: "New conversation",
     typing: "Neo is typing…",
-    suggestionsLabel: "Question ideas",
+    suggestionsLabel: "Pick a customer question",
     suggestions: [
-      "Where is my order?",
+      "Where is my order 52107?",
       "Do you deliver to Agadir?",
       "I need a fridge, budget 5000 DH",
-      "Fin wslat lcommande dyali ?",
-      "I want to return a product",
+      "Salam, fin wslat lcommande 48213 ?",
+      "بغيت نخلص بالتقسيط",
+      "I want to return order 77120",
       "This is unacceptable, I want to talk to someone",
     ],
     behindTitle: "Behind the scenes",
@@ -325,44 +262,7 @@ const en: PlaygroundCopy = {
   docs: {
     title: "Send an invoice to the ERP",
     intro:
-      "Pick a document received by email. Neo reads it, checks the amounts, the ICE, the purchase order and duplicates, then prepares the accounting entry. Change an amount to see the checks react.",
-    pickLabel: "Document received",
-    docNames: { ok: "Clean invoice", gap: "Invoice with a gap", credit: "Supplier credit note" },
-    erpLabel: "Target ERP",
-    run: "Read again",
-    steps: ["Received", "Read", "Checked", "Entry"],
-    fieldsTitle: "Extracted data",
-    editHint: "Editable, as your accountant would",
-    fields: {
-      supplier: "Supplier",
-      ice: "ICE",
-      number: "Document no.",
-      date: "Date",
-      po: "Purchase order",
-      ref: "Original invoice",
-      ht: "Amount excl. VAT",
-      rate: "VAT rate",
-      tva: "VAT",
-      ttc: "Total incl. VAT",
-    },
-    invoice: "INVOICE",
-    credit: "CREDIT NOTE",
-    checksTitle: "Checks",
-    checks: {
-      ice: { ok: "Valid ICE (15 digits)", ko: "Invalid ICE" },
-      vat: { ok: "VAT consistent", ko: "VAT inconsistent" },
-      total: { ok: "Total consistent", ko: "Total inconsistent" },
-      po: { ok: "Matches the purchase order", ko: "Gap with the purchase order" },
-      duplicate: { ok: "No duplicate", ko: "Already booked" },
-      origin: { ok: "Original invoice found", ko: "Original invoice not found" },
-    },
-    entryTitle: "Accounting entry (Moroccan chart of accounts)",
-    account: "Account",
-    label: "Label",
-    debit: "Debit",
-    credit_: "Credit",
-    sentTo: "All checks passed: entry sent to",
-    reviewTo: "Issue found: accounting approves before sending to",
+      "A supplier invoice arrives by email. Neo reads it, extracts the supplier, references and amounts, then enters them in your ERP. Run the extraction to watch it work.",
   },
   cta: {
     title: "Want the same on your data?",

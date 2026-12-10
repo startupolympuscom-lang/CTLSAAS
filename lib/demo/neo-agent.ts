@@ -128,6 +128,8 @@ const priority: Exclude<Intent, "fallback">[] = [
 
 export function detectIntent(raw: string): Intent {
   const t = normalize(raw)
+  if (has(t, keywords.human)) return "human"
+  if (has(t, keywords.returns)) return "returns"
   if (/\b(cmd|ord)[- ]?\d{3,}|\b\d{5,}\b(?!\s*(dh|mad|dirham|درهم))/.test(t)) return "order"
   return priority.find((intent) => has(t, keywords[intent])) ?? "fallback"
 }

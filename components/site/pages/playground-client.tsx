@@ -6,7 +6,7 @@ import { useSiteContent } from "@/lib/use-site-content"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { AgentPlayground } from "@/components/demos/agent-playground"
 import { ReviewsPlayground } from "@/components/demos/reviews-playground"
-import { DocsPlayground } from "@/components/demos/docs-playground"
+import { InvoiceDemo } from "@/components/demos/invoice-demo"
 import { DotField } from "@/components/experience/dot-field"
 import { GlowCurve } from "@/components/experience/glow-curve"
 
@@ -18,7 +18,7 @@ export default function PlaygroundClient() {
   const sections = [
     { id: "agent", icon: MessagesSquare, service: "/services/agent-service-client", title: p.agent.title, intro: p.agent.intro, demo: <AgentPlayground /> },
     { id: "avis", icon: Star, service: "/services/avis-google", title: p.reviews.title, intro: p.reviews.intro, demo: <ReviewsPlayground /> },
-    { id: "factures", icon: FileText, service: "/services/indexation-documents", title: p.docs.title, intro: p.docs.intro, demo: <DocsPlayground /> },
+    { id: "factures", icon: FileText, service: "/services/indexation-documents", title: p.docs.title, intro: p.docs.intro, demo: <InvoiceDemo /> },
   ]
 
   return (
@@ -34,8 +34,8 @@ export default function PlaygroundClient() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/70 md:text-xl">
             {en
-              ? "Three services you can test right now, as a customer or as a manager. Type what you like: nothing is sent anywhere."
-              : "Trois services à tester maintenant, côté client ou côté gérant. Écrivez ce que vous voulez : rien n'est envoyé nulle part."}
+              ? "Three services you can test right now, as a customer or as a manager. Nothing you do here is sent anywhere."
+              : "Trois services à tester maintenant, côté client ou côté gérant. Rien de ce que vous faites ici n'est envoyé."}
           </p>
           <nav className="mt-10 flex flex-wrap gap-3" aria-label={en ? "Demos" : "Démos"}>
             {sections.map((s, i) => (

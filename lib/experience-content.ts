@@ -144,7 +144,7 @@ const fr: ExperienceCopy = {
   demo: {
     eyebrow: "ESSAYEZ NEO",
     title: "Testez nos agents vous-même.",
-    intro: "Écrivez à l'agent comme un client, laissez un avis, corrigez une facture : tout se teste ici, sur une boutique fictive.",
+    intro: "Posez les questions d'un client à l'agent, laissez un avis, envoyez une facture dans l'ERP : tout se teste ici, sur une boutique fictive.",
     simulated: "Démonstration : réponses simulées",
     tabs: { chat: "Service client", reviews: "Avis Google", autoindex: "Neo Docs" },
     chat: {
@@ -224,7 +224,7 @@ const en: ExperienceCopy = {
   demo: {
     eyebrow: "TRY NEO",
     title: "Try our agents yourself.",
-    intro: "Write to the agent like a customer, leave a review, correct an invoice: try it all here, on a fictional store.",
+    intro: "Ask the agent a customer's questions, leave a review, send an invoice to the ERP: try it all here, on a fictional store.",
     simulated: "Demo: simulated replies",
     tabs: { chat: "Customer service", reviews: "Google reviews", autoindex: "Neo Docs" },
     chat: {

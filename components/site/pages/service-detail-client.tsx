@@ -8,13 +8,13 @@ import { ServiceIcon } from "@/components/site/service-icon"
 import { ContactSection } from "@/components/contact-section"
 import { AgentPlayground } from "@/components/demos/agent-playground"
 import { ReviewsPlayground } from "@/components/demos/reviews-playground"
-import { DocsPlayground } from "@/components/demos/docs-playground"
+import { InvoiceDemo } from "@/components/demos/invoice-demo"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 
 const demos: Record<string, () => React.ReactNode> = {
   "agent-service-client": () => <AgentPlayground compact />,
   "avis-google": () => <ReviewsPlayground />,
-  "indexation-documents": () => <DocsPlayground />,
+  "indexation-documents": () => <InvoiceDemo />,
 }
 
 export default function ServiceDetailClient({ slug }: { slug: string }) {

@@ -7,7 +7,7 @@ import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { AgentPlayground } from "@/components/demos/agent-playground"
 import { ReviewsPlayground } from "@/components/demos/reviews-playground"
-import { DocsPlayground } from "@/components/demos/docs-playground"
+import { InvoiceDemo } from "@/components/demos/invoice-demo"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { Reveal } from "./reveal"
 
@@ -65,7 +65,7 @@ export function DemoLab() {
           <div key={`${tab}-${language}`} className="animate-ctl-pop">
             {tab === "chat" && <AgentPlayground compact />}
             {tab === "reviews" && <ReviewsPlayground />}
-            {tab === "autoindex" && <DocsPlayground />}
+            {tab === "autoindex" && <InvoiceDemo />}
           </div>
         </div>
       </div>

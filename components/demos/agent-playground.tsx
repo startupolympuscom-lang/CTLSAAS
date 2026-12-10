@@ -1,8 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useRef, useState, type FormEvent } from "react"
-import { ArrowUp, Cog, Headset, RotateCcw, Sparkles } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { Cog, Headset, RotateCcw, Send, Sparkles } from "lucide-react"
 import { agentGreeting, initialAgentState, respond, type AgentState, type AgentTurn } from "@/lib/demo/neo-agent"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { useSiteContent } from "@/lib/use-site-content"
@@ -26,7 +26,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
 
   const [messages, setMessages] = useState<Message[]>([{ from: "neo", text: greeting }])
   const [turns, setTurns] = useState<(AgentTurn & { message: string })[]>([])
-  const [input, setInput] = useState("")
+  const [asked, setAsked] = useState<string[]>([])
   const [typing, setTyping] = useState(false)
   const state = useRef<AgentState>(initialAgentState)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -49,7 +49,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
     if (!text || typing) return
     const isRtl = /[؀-ۿ]/.test(text)
     setMessages((m) => [...m, { from: "user", text, rtl: isRtl }])
-    setInput("")
+    setAsked((a) => [...a, text])
     setTyping(true)
     const { turn, state: next } = respond(text, state.current)
     state.current = next
@@ -60,16 +60,12 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
     }, 700 + Math.min(text.length * 15, 900))
   }
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    send(input)
-  }
-
   const reset = () => {
     window.clearTimeout(timer.current)
     state.current = initialAgentState
     setMessages([{ from: "neo", text: greeting }])
     setTurns([])
+    setAsked([])
     setTyping(false)
   }
 
@@ -125,40 +121,31 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div className="border-t border-white/10 bg-ctl-black/60 px-4 pb-4 pt-3">
-          <p className="sr-only">{p.suggestionsLabel}</p>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-3">
-            {p.suggestions.map((s) => (
-              <button
-                key={s}
-                type="button"
-                disabled={typing}
-                onClick={() => send(s)}
-                dir={/[؀-ۿ]/.test(s) ? "rtl" : "ltr"}
-                className="flex-shrink-0 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80 transition-colors hover:border-ctl-yellow hover:text-white disabled:opacity-40"
-              >
-                {s}
-              </button>
-            ))}
+          <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-white/50">
+            <Send className="h-3.5 w-3.5 text-ctl-yellow" />
+            {p.suggestionsLabel}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {p.suggestions.map((s) => {
+              const used = asked.includes(s)
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={typing || used}
+                  onClick={() => send(s)}
+                  dir={/[\u0600-\u06FF]/.test(s) ? "rtl" : "ltr"}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-default ${
+                    used
+                      ? "border-white/5 text-white/30 line-through decoration-white/20"
+                      : "border-white/15 text-white/85 hover:border-ctl-yellow hover:bg-ctl-yellow/10 hover:text-white disabled:opacity-40"
+                  }`}
+                >
+                  {s}
+                </button>
+              )
+            })}
           </div>
-          <form onSubmit={onSubmit} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pe-1.5 ps-5 focus-within:border-ctl-yellow">
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={p.placeholder}
-              aria-label={p.placeholder}
-              dir="auto"
-              maxLength={300}
-              className="min-w-0 flex-1 bg-transparent py-2 text-white placeholder:text-white/40 focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || typing}
-              aria-label={p.send}
-              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-ctl-yellow text-ctl-black transition-transform hover:-translate-y-0.5 disabled:opacity-40"
-            >
-              <ArrowUp className="h-5 w-5" />
-            </button>
-          </form>
         </div>
       </div>
 
