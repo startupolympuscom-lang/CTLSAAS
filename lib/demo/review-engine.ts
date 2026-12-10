@@ -12,6 +12,7 @@ export interface ReviewAnalysis {
   lang: CustomerLang
   sentiment: "positive" | "mixed" | "negative"
   topics: Topic[]
+  mentions: { topic: Topic; positive: boolean }[]
   reply: string
   needsApproval: boolean
 }
@@ -21,7 +22,7 @@ const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const topicWords: Record<Topic, string[]> = {
   wait: ["attente", "attendu", "attendre", "queue", "caisse", "lent", "wait", "slow", "line", "tsenna", "tsanna", "ntsenna", "صف", "انتظار", "انتظرت"],
   delivery: ["livraison", "livre", "livreur", "retard", "colis", "delivery", "delivered", "late", "courier", "tawsil", "livreur", "توصيل", "تأخر", "الطرد"],
-  staff: ["personnel", "accueil", "vendeur", "vendeuse", "equipe", "conseill", "staff", "friendly", "rude", "team", "seller", "khdama", "lvendeur", "موظف", "استقبال", "البائع"],
+  staff: ["personnel", "accueil", "aider", "help", "personne pour", "impoli", "malpoli", "desagreable", "rude", "impolite", "vendeur", "vendeuse", "equipe", "conseill", "staff", "friendly", "rude", "team", "seller", "khdama", "lvendeur", "موظف", "استقبال", "البائع"],
   price: ["prix", "cher", "promo", "tarif", "price", "expensive", "cheap", "ghali", "rkhis", "ثمن", "غالي", "سعر", "رخيص"],
   quality: ["qualite", "produit", "casse", "defaut", "abime", "quality", "broken", "product", "damaged", "mzyan", "khasr", "جودة", "منتج", "مكسور"],
   parking: ["parking", "stationn", "garer", "park", "موقف", "باركينغ"],
@@ -29,8 +30,69 @@ const topicWords: Record<Topic, string[]> = {
 }
 
 export function detectTopics(text: string): Topic[] {
-  const t = norm(text)
-  return (Object.keys(topicWords) as Topic[]).filter((topic) => topicWords[topic].some((w) => t.includes(norm(w))))
+  return [...new Set(topicMentions(text).map((m) => m.topic))]
+}
+
+/** Words that make a clause negative or positive, whatever the topic. */
+const negativeCues = [
+  "cher", "chere", "trop", "petit", "lent", "lente", "attente", "attendu", "retard", "casse", "abime", "defectueux", "defaut",
+  "impoli", "desagreable", "mal", "mauvais", "mauvaise", "nul", "pas", "jamais", "personne", "aucun", "probleme", "inadmissible",
+  "expensive", "small", "slow", "waited", "late", "broken", "damaged", "rude", "bad", "nobody", "never", "not", "poor", "problem",
+  "khasr", "ma bghach", "bghach", "ghali", "khayb", "mzyanch", "walo", "tsenna", "tsanna", "mouchkil",
+  "غالي", "مكسور", "تأخر", "سيء", "سيئ", "لم", "بطيء", "مشكل", "انتظار", "انتظرت",
+]
+const positiveCues = [
+  "bon", "bons", "bonne", "excellent", "rapide", "accueillant", "accueillante", "super", "top", "parfait", "agreable", "recommande",
+  "gentil", "professionnel", "merci", "bravo", "satisfait", "qualite",
+  "good", "great", "fast", "quick", "friendly", "nice", "perfect", "excellent", "recommend", "helpful", "happy", "cheap",
+  "mzyan", "mzyana", "zwin", "zwina", "top", "dghya", "rkhis", "naddi",
+  "ممتاز", "جيد", "رائع", "سريع", "شكرا", "رخيص",
+]
+/** Topic words that are complaints on their own ("attente", "retard", "cher"…). */
+const negativeTopicWords = ["attente", "attendu", "attendre", "queue", "lent", "retard", "late", "cher", "expensive", "ghali", "casse", "abime", "defaut", "broken", "damaged", "khasr", "rude", "wait", "slow", "tsenna", "tsanna", "انتظار", "تأخر", "غالي", "مكسور"]
+
+export interface TopicMention {
+  topic: Topic
+  /** true praised, false criticised, null no clear cue */
+  positive: boolean | null
+}
+
+const isArabic = (w: string) => /[\u0600-\u06FF]/.test(w)
+
+/** Match from the start of a word (so "lent" never matches "excellent"); substring for Arabic script. */
+const startsWord = (clause: string, words: string[]) =>
+  words.some((w) => {
+    const x = norm(w).trim()
+    return isArabic(x) ? clause.includes(x) : new RegExp(`(^|[^a-z0-9])${x}`).test(clause)
+  })
+
+/** Whole-word match for Latin script, substring match for Arabic script. */
+const hasCue = (clause: string, words: string[]) =>
+  words.some((w) => {
+    const x = norm(w).trim()
+    return isArabic(x) ? clause.includes(x) : new RegExp(`(^|[^a-z0-9])${x}([^a-z0-9]|$)`).test(clause)
+  })
+
+/**
+ * Split the review into clauses ("bons produits | un peu cher | le parking est trop petit")
+ * and decide, clause by clause, whether each topic is praised or criticised.
+ */
+export function topicMentions(text: string): TopicMention[] {
+  const clauses = norm(text)
+    .split(/[.,;!?\n]+|\s(?:mais|et|but|and|w|walakin|wlakin|however|par contre|لكن|و)\s/)
+    .map((c) => c.trim())
+    .filter(Boolean)
+  const mentions: TopicMention[] = []
+  for (const clause of clauses) {
+    for (const topic of Object.keys(topicWords) as Topic[]) {
+      if (mentions.some((m) => m.topic === topic)) continue
+      if (!startsWord(clause, topicWords[topic])) continue
+      const neg = startsWord(clause, negativeTopicWords) || hasCue(clause, negativeCues)
+      const pos = hasCue(clause, positiveCues)
+      mentions.push({ topic, positive: neg ? false : pos ? true : null })
+    }
+  }
+  return mentions
 }
 
 type L = Record<CustomerLang, string>
@@ -178,13 +240,17 @@ const generic: Record<"positive" | "mixed" | "negative", L> = {
 export function analyzeReview({ stars, text, name, tone }: { stars: number; text: string; name: string; tone: Tone }): ReviewAnalysis {
   const lang = text.trim() ? detectLanguage(text) : "fr"
   const sentiment = stars >= 4 ? "positive" : stars === 3 ? "mixed" : "negative"
-  const topics = detectTopics(text)
+  // A topic with no clear cue takes the polarity of the rating.
+  const mentions = topicMentions(text).map((m) => ({ ...m, positive: m.positive ?? stars >= 4 }))
+  const topics = mentions.map((m) => m.topic)
   const who = name.trim() || { fr: "cher client", en: "there", ar: "عزيزي الزبون", darija: "khoya" }[lang]
 
   const parts = [opener[tone][sentiment][lang](who)]
-  if (topics.length === 0) parts.push(generic[sentiment][lang])
-  topics.slice(0, 2).forEach((topic) => parts.push(topicLines[topic][sentiment === "positive" ? "good" : "bad"][lang]))
+  if (mentions.length === 0) parts.push(generic[sentiment][lang])
+  // Thank for what went well first, then answer each complaint.
+  const ordered = [...mentions.filter((m) => m.positive), ...mentions.filter((m) => !m.positive)].slice(0, 3)
+  ordered.forEach((m) => parts.push(topicLines[m.topic][m.positive ? "good" : "bad"][lang]))
   parts.push(closer[sentiment][tone][lang])
 
-  return { lang, sentiment, topics, reply: parts.join(" "), needsApproval: stars <= 2 }
+  return { lang, sentiment, topics, mentions, reply: parts.join(" "), needsApproval: stars <= 2 }
 }

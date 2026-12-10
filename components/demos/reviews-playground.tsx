@@ -225,9 +225,15 @@ export function ReviewsPlayground() {
                   <span className="rounded-full bg-black/5 px-2.5 py-1 text-black/60">
                     {p.detected} : {playgroundCopy(language).agent.langNames[r.analysis.lang]}
                   </span>
-                  {(r.analysis.topics.length ? r.analysis.topics : [null]).map((t) => (
-                    <span key={t ?? "none"} className="rounded-full bg-ctl-yellow/25 px-2.5 py-1 font-semibold text-black/75">
-                      {t ? p.topics[t] : p.noTopic}
+                  {r.analysis.mentions.length === 0 && (
+                    <span className="rounded-full bg-black/5 px-2.5 py-1 font-semibold text-black/60">{p.noTopic}</span>
+                  )}
+                  {r.analysis.mentions.map((m) => (
+                    <span
+                      key={m.topic}
+                      className={`rounded-full px-2.5 py-1 font-semibold ${m.positive ? "bg-emerald-100 text-emerald-800" : "bg-ctl-coral/15 text-ctl-coral"}`}
+                    >
+                      {m.positive ? "+" : "−"} {p.topics[m.topic]}
                     </span>
                   ))}
                 </div>
