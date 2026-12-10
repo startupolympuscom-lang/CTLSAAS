@@ -1,12 +1,14 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
-import { FileText, MessagesSquare, Star } from "lucide-react"
+import { ArrowRight, FileText, MessagesSquare, Star } from "lucide-react"
 import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
-import { ChatDemo } from "./chat-demo"
-import { ReviewsDemo } from "./reviews-demo"
-import { AutoIndexDemo } from "./autoindex-demo"
+import { AgentPlayground } from "@/components/demos/agent-playground"
+import { ReviewsPlayground } from "@/components/demos/reviews-playground"
+import { DocsPlayground } from "@/components/demos/docs-playground"
+import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { Reveal } from "./reveal"
 
 type Tab = "chat" | "reviews" | "autoindex"
@@ -50,14 +52,20 @@ export function DemoLab() {
               </button>
             ))}
           </div>
-          <span className="text-xs text-white/40">{d.simulated}</span>
+          <div className="flex items-center gap-4">
+            <span className="text-xs text-white/40">{playgroundCopy(language).badge}</span>
+            <Link href="/essayer" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ctl-yellow hover:underline">
+              {language === "en" ? "Full-screen demos" : "Démos en grand"}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.01] p-5 sm:p-8 lg:p-12" role="tabpanel">
           <div key={`${tab}-${language}`} className="animate-ctl-pop">
-            {tab === "chat" && <ChatDemo labels={d.chat} />}
-            {tab === "reviews" && <ReviewsDemo samples={d.reviewSamples} labels={d.reviews} />}
-            {tab === "autoindex" && <AutoIndexDemo fields={d.autoindex.fields} labels={d.autoindex} />}
+            {tab === "chat" && <AgentPlayground compact />}
+            {tab === "reviews" && <ReviewsPlayground />}
+            {tab === "autoindex" && <DocsPlayground />}
           </div>
         </div>
       </div>

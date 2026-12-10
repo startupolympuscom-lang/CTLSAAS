@@ -95,7 +95,7 @@ export default function AboutPageClient() {
             {/* Founder Quote and Info */}
             <div className="flex-1 text-center lg:text-left space-y-8">
               <blockquote className="text-xl md:text-2xl font-medium text-gray-800 mb-8 leading-relaxed italic">
-                "{t.home.founderQuote}"
+                « {t.home.founderQuote} {t.home.founderQuoteHighlight} »
               </blockquote>
               <div className="space-y-3">
                 <p className="text-2xl font-bold text-moroccan-charcoal">- {t.home.founderName}</p>

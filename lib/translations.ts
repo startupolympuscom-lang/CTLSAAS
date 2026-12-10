@@ -478,8 +478,8 @@ export const translations: Record<Language, Translations> = {
       trustedByTitle: "Approuvé par les Leaders Marocains",
       founderWordTitle: "Le Mot du Fondateur",
       founderQuote:
-        "J'ai créé CTL à Meknès pour que les entreprises marocaines profitent de l'IA sans dépendre d'outils pensés ailleurs. Nous construisons avec vos équipes, sur vos outils, et",
-      founderQuoteHighlight: "nous mesurons ce que cela rapporte.",
+        "Les idées ne révèlent leur valeur que lorsqu'on ose les",
+      founderQuoteHighlight: "confronter au réel.",
       founderName: "Mohamed Hamza Benthami",
       founderTitle: "Fondateur",
       founderContext: "Propos tenus lors de son intervention à la CCIS Rabat-Salé-Kénitra.",
@@ -978,8 +978,8 @@ export const translations: Record<Language, Translations> = {
       trustedByTitle: "موثوق به من قبل القادة المغاربة",
       founderWordTitle: "كلمة المؤسس",
       founderQuote:
-        "أسست CTL في مكناس لكي تستفيد الشركات المغربية من الذكاء الاصطناعي دون الاعتماد على أدوات صُممت في مكان آخر. نبني مع فرقكم، على أدواتكم،",
-      founderQuoteHighlight: "ونقيس ما يحققه ذلك.",
+        "لا تكشف الأفكار عن قيمتها إلا حين نجرؤ على",
+      founderQuoteHighlight: "مواجهتها بالواقع.",
       founderName: "محمد حمزة بنثامي",
       founderTitle: "المؤسس",
       founderContext: "من مداخلته في غرفة التجارة والصناعة والخدمات لجهة الرباط-سلا-القنيطرة.",
@@ -1454,8 +1454,8 @@ export const translations: Record<Language, Translations> = {
       trustedByTitle: "Trusted by Moroccan Leaders",
       founderWordTitle: "A Word From Our Founder",
       founderQuote:
-        "I founded CTL in Meknes so that Moroccan companies can benefit from AI without depending on tools designed elsewhere. We build with your teams, on your tools, and",
-      founderQuoteHighlight: "we measure what it delivers.",
+        "Ideas only reveal their value when we dare to",
+      founderQuoteHighlight: "test them against reality.",
       founderName: "Mohamed Hamza Benthami",
       founderTitle: "Founder",
       founderContext: "From his talk at the CCIS Rabat-Salé-Kénitra.",

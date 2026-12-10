@@ -143,8 +143,8 @@ const fr: ExperienceCopy = {
   marqueeTitle: "Ils nous font confiance",
   demo: {
     eyebrow: "ESSAYEZ NEO",
-    title: "Voyez nos agents travailler, en direct.",
-    intro: "Trois démonstrations de ce que nous déployons chez nos clients. Cliquez, Neo s'occupe du reste.",
+    title: "Testez nos agents vous-même.",
+    intro: "Écrivez à l'agent comme un client, laissez un avis, corrigez une facture : tout se teste ici, sur une boutique fictive.",
     simulated: "Démonstration : réponses simulées",
     tabs: { chat: "Service client", reviews: "Avis Google", autoindex: "Neo Docs" },
     chat: {
@@ -223,8 +223,8 @@ const en: ExperienceCopy = {
   marqueeTitle: "They trust us",
   demo: {
     eyebrow: "TRY NEO",
-    title: "Watch our agents at work, live.",
-    intro: "Three demos of what we deploy for our clients. Click, and Neo does the rest.",
+    title: "Try our agents yourself.",
+    intro: "Write to the agent like a customer, leave a review, correct an invoice: try it all here, on a fictional store.",
     simulated: "Demo: simulated replies",
     tabs: { chat: "Customer service", reviews: "Google reviews", autoindex: "Neo Docs" },
     chat: {

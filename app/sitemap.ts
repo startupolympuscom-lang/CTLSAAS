@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: 'monthly' as const,
     })),
+    { path: '/essayer', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/references', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/ateliers', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/actualites', priority: 0.8, changeFrequency: 'weekly' },

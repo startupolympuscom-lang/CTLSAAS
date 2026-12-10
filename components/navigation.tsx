@@ -16,6 +16,7 @@ export function Navigation() {
 
   const navItems = [
     { href: "/services", label: c.nav.services },
+    { href: "/essayer", label: c.nav.demo },
     { href: "/references", label: c.nav.references },
     { href: "/ateliers", label: c.nav.workshops },
     { href: "/actualites", label: c.nav.news },

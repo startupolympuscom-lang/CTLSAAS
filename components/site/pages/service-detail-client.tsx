@@ -6,9 +6,19 @@ import { Button } from "@/components/ui/button"
 import { useSiteContent } from "@/lib/use-site-content"
 import { ServiceIcon } from "@/components/site/service-icon"
 import { ContactSection } from "@/components/contact-section"
+import { AgentPlayground } from "@/components/demos/agent-playground"
+import { ReviewsPlayground } from "@/components/demos/reviews-playground"
+import { DocsPlayground } from "@/components/demos/docs-playground"
+import { playgroundCopy } from "@/lib/demo/playground-copy"
+
+const demos: Record<string, () => React.ReactNode> = {
+  "agent-service-client": () => <AgentPlayground compact />,
+  "avis-google": () => <ReviewsPlayground />,
+  "indexation-documents": () => <DocsPlayground />,
+}
 
 export default function ServiceDetailClient({ slug }: { slug: string }) {
-  const { c } = useSiteContent()
+  const { c, language } = useSiteContent()
   const service = c.services.items.find((s) => s.slug === slug)
   if (!service) return null
 
@@ -70,6 +80,26 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
             </Link>
           </Button>
 
+        </div>
+
+        {demos[slug] && (
+          <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-[2.5rem] bg-ctl-black p-5 text-white sm:p-8 lg:p-12">
+              <span className="text-xs font-bold tracking-[0.25em] text-ctl-yellow">{language === "en" ? "TRY IT" : "ESSAYEZ"}</span>
+              <h2 className="mt-3 font-display text-3xl font-semibold md:text-4xl">
+                {slug === "agent-service-client"
+                  ? playgroundCopy(language).agent.title
+                  : slug === "avis-google"
+                    ? playgroundCopy(language).reviews.title
+                    : playgroundCopy(language).docs.title}
+              </h2>
+              <p className="mt-2 text-sm text-white/45">{playgroundCopy(language).badge}</p>
+              <div className="mt-8">{demos[slug]()}</div>
+            </div>
+          </div>
+        )}
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mt-20 border-t border-gray-100 pt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {others.map((other) => (
               <Link

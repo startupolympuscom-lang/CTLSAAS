@@ -73,6 +73,7 @@ export interface ArticleCopy {
 const fr = {
   nav: {
     services: "Services",
+    demo: "Essayer",
     references: "Références",
     workshops: "Ateliers",
     news: "Actualités",
@@ -278,6 +279,7 @@ export type SiteContent = typeof fr
 const en: SiteContent = {
   nav: {
     services: "Services",
+    demo: "Try it",
     references: "References",
     workshops: "Workshops",
     news: "News",
@@ -481,6 +483,7 @@ const en: SiteContent = {
 const ar: SiteContent = {
   nav: {
     services: "الخدمات",
+    demo: "جرّب",
     references: "المراجع",
     workshops: "الورشات",
     news: "الأخبار",
