@@ -12,6 +12,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/product", destination: "/services", permanent: true },
+      { source: "/services/autoindex", destination: "/services/indexation-documents", permanent: true },
       { source: "/blog", destination: "/actualites", permanent: false },
     ]
   },

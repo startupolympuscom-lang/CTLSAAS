@@ -27,7 +27,7 @@ export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus"
 /*  Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export type ServiceSlug = "avis-google" | "agent-service-client" | "autoindex" | "ateliers"
+export type ServiceSlug = "avis-google" | "agent-service-client" | "indexation-documents" | "ateliers"
 
 export interface ServiceCopy {
   slug: ServiceSlug
@@ -144,8 +144,8 @@ const fr = {
         ctaHref: "/references",
       },
       {
-        slug: "autoindex",
-        title: "Indexation automatique des documents financiers (AutoIndex)",
+        slug: "indexation-documents",
+        title: "Indexation automatique des documents financiers (Neo Docs)",
         short: "Factures et bons de commande saisis automatiquement dans votre ERP.",
         problem: "Factures, bons de commande et bons de livraison sont saisis à la main dans l'ERP.",
         solution:
@@ -196,7 +196,7 @@ const fr = {
           "Un agent IA de service client sur le site e-commerce, en relais du centre d'appel. Il conseille les clients, explique le crédit et les moyens de paiement, et suit les commandes.",
         figures: ["Plus de 10 000 demandes par mois", "Réponse en moins de 2 secondes", "24h/24, en 4 langues"],
         figuresApproved: approvals.electroplanetFigures,
-        logo: "/images/logos/electroplanet.png",
+        logo: "/images/logos/electroplanet-trim.png",
       },
       {
         id: "salidor",
@@ -207,7 +207,7 @@ const fr = {
           "Notre premier client. Un agent IA sur salidor.com conseille les clients sur les produits, les conditions de vente et le suivi de commande, avec un rapport de performance chaque mois.",
         figures: ["Près de 900 visiteurs accompagnés en un an", "Plus de 3 800 messages", "Abonnement renouvelé"],
         figuresApproved: approvals.salidorFigures,
-        logo: "/images/logos/salidor.png",
+        logo: "/images/logos/salidor-trim.png",
       },
       {
         id: "ena",
@@ -218,7 +218,7 @@ const fr = {
           "Des membres de l'École nationale d'agriculture de Meknès ont confié à CTL le développement d'un site web. Nous l'avons conçu et livré en nous appuyant sur des outils d'IA.",
         figures: [],
         figuresApproved: false,
-        logo: "/images/logos/ena-meknes.jpg",
+        logo: "/images/logos/ena-meknes-trim.png",
       },
     ] as ReferenceCopy[],
   },
@@ -349,8 +349,8 @@ const en: SiteContent = {
         ctaHref: "/references",
       },
       {
-        slug: "autoindex",
-        title: "Automatic indexing of financial documents (AutoIndex)",
+        slug: "indexation-documents",
+        title: "Automatic indexing of financial documents (Neo Docs)",
         short: "Invoices and purchase orders entered into your ERP automatically.",
         problem: "Invoices, purchase orders and delivery notes are typed into the ERP by hand.",
         solution:
@@ -401,7 +401,7 @@ const en: SiteContent = {
           "An AI customer service agent on the e-commerce site, backing up the call center. It advises customers, explains credit and payment options, and tracks orders.",
         figures: ["10,000+ requests a month", "Replies in under 2 seconds", "24/7, in 4 languages"],
         figuresApproved: approvals.electroplanetFigures,
-        logo: "/images/logos/electroplanet.png",
+        logo: "/images/logos/electroplanet-trim.png",
       },
       {
         id: "salidor",
@@ -412,7 +412,7 @@ const en: SiteContent = {
           "Our first client. An AI agent on salidor.com advises customers on products, terms of sale and order tracking, with a performance report every month.",
         figures: ["Nearly 900 visitors helped in a year", "3,800+ messages", "Subscription renewed"],
         figuresApproved: approvals.salidorFigures,
-        logo: "/images/logos/salidor.png",
+        logo: "/images/logos/salidor-trim.png",
       },
       {
         id: "ena",
@@ -423,7 +423,7 @@ const en: SiteContent = {
           "Members of the National School of Agriculture of Meknes trusted CTL to develop a website. We designed and delivered it using AI tools.",
         figures: [],
         figuresApproved: false,
-        logo: "/images/logos/ena-meknes.jpg",
+        logo: "/images/logos/ena-meknes-trim.png",
       },
     ],
   },
@@ -551,8 +551,8 @@ const ar: SiteContent = {
         ctaHref: "/references",
       },
       {
-        slug: "autoindex",
-        title: "الفهرسة الآلية للوثائق المالية (AutoIndex)",
+        slug: "indexation-documents",
+        title: "الفهرسة الآلية للوثائق المالية (Neo Docs)",
         short: "إدخال الفواتير وأوامر الشراء تلقائيا في نظام ERP.",
         problem: "تُدخل الفواتير وأوامر الشراء ووصولات التسليم يدويا في نظام ERP.",
         solution:
@@ -603,7 +603,7 @@ const ar: SiteContent = {
           "وكيل خدمة عملاء على موقع التجارة الإلكترونية، داعم لمركز الاتصال. ينصح العملاء، يشرح القروض وطرق الدفع، ويتابع الطلبات.",
         figures: ["أكثر من 10 000 طلب شهريا", "رد في أقل من ثانيتين", "على مدار الساعة، بأربع لغات"],
         figuresApproved: approvals.electroplanetFigures,
-        logo: "/images/logos/electroplanet.png",
+        logo: "/images/logos/electroplanet-trim.png",
       },
       {
         id: "salidor",
@@ -614,7 +614,7 @@ const ar: SiteContent = {
           "أول عملائنا. وكيل ذكاء اصطناعي على salidor.com ينصح العملاء حول المنتجات وشروط البيع ومتابعة الطلبات، مع تقرير أداء كل شهر.",
         figures: ["قرابة 900 زائر في سنة", "أكثر من 3 800 رسالة", "تجديد الاشتراك"],
         figuresApproved: approvals.salidorFigures,
-        logo: "/images/logos/salidor.png",
+        logo: "/images/logos/salidor-trim.png",
       },
       {
         id: "ena",
@@ -625,7 +625,7 @@ const ar: SiteContent = {
           "أوكل أعضاء من المدرسة الوطنية للفلاحة بمكناس إلى CTL تطوير موقع إلكتروني. صممناه وسلمناه بالاعتماد على أدوات الذكاء الاصطناعي.",
         figures: [],
         figuresApproved: false,
-        logo: "/images/logos/ena-meknes.jpg",
+        logo: "/images/logos/ena-meknes-trim.png",
       },
     ],
   },

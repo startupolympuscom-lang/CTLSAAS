@@ -161,7 +161,7 @@ export function ExperienceHero() {
                 <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-ctl-yellow text-ctl-black">
                   <ServiceIcon slug={service.slug} className="h-4 w-4" />
                 </span>
-                {service.title.replace(/ \(AutoIndex\)/, "")}
+                {service.title.replace(/ \(Neo Docs\)/, "")}
               </Link>
             ))}
           </div>

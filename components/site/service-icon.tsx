@@ -4,7 +4,7 @@ import type { ServiceSlug } from "@/lib/site-content"
 const icons = {
   "avis-google": Star,
   "agent-service-client": MessagesSquare,
-  autoindex: FileText,
+  "indexation-documents": FileText,
   ateliers: Users,
 } as const
 

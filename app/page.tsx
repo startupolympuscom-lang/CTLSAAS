@@ -35,7 +35,7 @@ const homeFAQs = [
   {
     question: "Quels services propose CTL ?",
     answer:
-      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, l'indexation automatique des documents financiers dans l'ERP (AutoIndex) et des ateliers découverte IA pour les équipes.",
+      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, l'indexation automatique des documents financiers dans l'ERP (Neo Docs) et des ateliers découverte IA pour les équipes.",
   },
   {
     question: "Où est basée CTL ?",

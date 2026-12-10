@@ -1,22 +1,7 @@
 "use client"
 
-import { approvals } from "@/lib/site-content"
+import { clientLogos, logoSize } from "@/lib/client-logos"
 import { useSiteContent } from "@/lib/use-site-content"
-
-interface ClientLogo {
-  name: string
-  logo?: string
-  className?: string
-}
-
-const clients: ClientLogo[] = [
-  { name: "Electroplanet", logo: "/images/logos/electroplanet.png" },
-  { name: "Salidor", logo: "/images/logos/salidor.png" },
-  { name: "École Nationale d'Agriculture de Meknès", logo: "/images/logos/ena-meknes.jpg" },
-  { name: "Al Akhawayn University", logo: "/images/logos/al-akhawayn.png" },
-  { name: "Startup Olympus", logo: "/images/logos/startup-olympus.jpeg" },
-  ...(approvals.saudorLogo ? [{ name: "SAUDOR", logo: "/images/logos/saudor.jpeg", className: "scale-125" }] : []),
-]
 
 /** Client logo strip ("Ils nous font confiance"). */
 export function TestimonialsSection() {
@@ -28,22 +13,24 @@ export function TestimonialsSection() {
         <p className="text-center text-xs font-bold tracking-widest text-moroccan-charcoal/60 uppercase">{c.logos.title}</p>
 
         <div className="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4 items-center">
-          {clients.map((client) => (
-            <div
-              key={client.name}
-              className="flex h-24 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle border border-gray-100"
-            >
-              {client.logo ? (
+          {clientLogos.map((client) => {
+            const size = logoSize(client, 84)
+            return (
+              <div
+                key={client.name}
+                className="flex h-28 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle border border-gray-100"
+              >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className={`max-h-16 max-w-full object-contain ${client.className ?? ""}`}
+                  width={size.width}
+                  height={size.height}
+                  style={{ width: size.width, height: size.height }}
+                  className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
                 />
-              ) : (
-                <span className="font-display text-2xl font-bold tracking-tight text-moroccan-charcoal">{client.name}</span>
-              )}
-            </div>
-          ))}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

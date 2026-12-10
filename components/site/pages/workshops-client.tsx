@@ -9,6 +9,7 @@ import { workshopContent } from "@/lib/workshop-content"
 import { DotField } from "@/components/experience/dot-field"
 import { GlowCurve } from "@/components/experience/glow-curve"
 import { Reveal } from "@/components/experience/reveal"
+import { ToolLogo } from "@/components/site/tool-logo"
 
 function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return <span className={`text-xs font-bold tracking-[0.25em] ${dark ? "text-ctl-yellow" : "text-ctl-black/60"}`}>{children}</span>
@@ -478,7 +479,10 @@ export default function WorkshopsClient() {
             <p className="mt-3 max-w-3xl text-lg text-black/75">{w.after.text}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {w.after.tools.map((tool) => (
-                <li key={tool} className="rounded-full bg-ctl-black px-5 py-2 text-sm font-bold text-white">
+                <li key={tool} className="inline-flex items-center gap-2.5 rounded-full bg-ctl-black py-2 ps-3 pe-5 text-sm font-bold text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ctl-yellow text-ctl-black">
+                    <ToolLogo name={tool} className="h-5 w-5" />
+                  </span>
                   {tool}
                 </li>
               ))}

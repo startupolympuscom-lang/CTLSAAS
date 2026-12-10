@@ -1,17 +1,8 @@
 "use client"
 
-import { approvals } from "@/lib/site-content"
+import { clientLogos as clients, logoSize } from "@/lib/client-logos"
 import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
-
-const clients: { name: string; logo?: string }[] = [
-  { name: "Electroplanet", logo: "/images/logos/electroplanet.png" },
-  { name: "Salidor", logo: "/images/logos/salidor.png" },
-  { name: "École Nationale d'Agriculture de Meknès", logo: "/images/logos/ena-meknes.jpg" },
-  { name: "Al Akhawayn University", logo: "/images/logos/al-akhawayn.png" },
-  { name: "Startup Olympus", logo: "/images/logos/startup-olympus.jpeg" },
-  ...(approvals.saudorLogo ? [{ name: "SAUDOR", logo: "/images/logos/saudor.jpeg" }] : []),
-]
 
 export function LogoMarquee() {
   const { language } = useSiteContent()
@@ -27,14 +18,15 @@ export function LogoMarquee() {
           {loop.map((client, i) => (
             <div
               key={`${client.name}-${i}`}
-              className="flex h-20 w-56 flex-shrink-0 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle"
+              className="flex h-24 w-60 flex-shrink-0 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle"
               aria-hidden={i >= clients.length}
             >
-              {client.logo ? (
-                <img src={client.logo} alt={i < clients.length ? client.name : ""} className="max-h-12 max-w-full object-contain" />
-              ) : (
-                <span className="font-display text-2xl font-bold tracking-tight text-ctl-black">{client.name}</span>
-              )}
+              <img
+                src={client.logo}
+                alt={i < clients.length ? client.name : ""}
+                style={logoSize(client, 76)}
+                className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
+              />
             </div>
           ))}
         </div>

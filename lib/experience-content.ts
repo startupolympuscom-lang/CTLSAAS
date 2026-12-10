@@ -146,7 +146,7 @@ const fr: ExperienceCopy = {
     title: "Voyez nos agents travailler, en direct.",
     intro: "Trois démonstrations de ce que nous déployons chez nos clients. Cliquez, Neo s'occupe du reste.",
     simulated: "Démonstration : réponses simulées",
-    tabs: { chat: "Service client", reviews: "Avis Google", autoindex: "AutoIndex" },
+    tabs: { chat: "Service client", reviews: "Avis Google", autoindex: "Neo Docs" },
     chat: {
       pickLanguage: "Langue du client",
       pickQuestion: "Posez une question",
@@ -226,7 +226,7 @@ const en: ExperienceCopy = {
     title: "Watch our agents at work, live.",
     intro: "Three demos of what we deploy for our clients. Click, and Neo does the rest.",
     simulated: "Demo: simulated replies",
-    tabs: { chat: "Customer service", reviews: "Google reviews", autoindex: "AutoIndex" },
+    tabs: { chat: "Customer service", reviews: "Google reviews", autoindex: "Neo Docs" },
     chat: {
       pickLanguage: "Customer's language",
       pickQuestion: "Ask a question",
@@ -305,7 +305,7 @@ const ar: ExperienceCopy = {
     title: "شاهد وكلاءنا يعملون، مباشرة.",
     intro: "ثلاثة عروض لما ننشره لدى عملائنا. انقر، ونيو يتكفل بالباقي.",
     simulated: "عرض توضيحي: ردود محاكاة",
-    tabs: { chat: "خدمة العملاء", reviews: "تقييمات Google", autoindex: "AutoIndex" },
+    tabs: { chat: "خدمة العملاء", reviews: "تقييمات Google", autoindex: "Neo Docs" },
     chat: {
       pickLanguage: "لغة العميل",
       pickQuestion: "اطرح سؤالا",
