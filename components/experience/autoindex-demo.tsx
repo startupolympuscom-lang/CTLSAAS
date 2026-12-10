@@ -1,10 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Check, FileStack, Mail, Play, RotateCcw } from "lucide-react"
+import { Check, FileStack, Mail, Play, RotateCcw, X } from "lucide-react"
 import type { InvoiceField } from "@/lib/experience-content"
 
-type Phase = "idle" | "scanning" | "reading" | "done"
+type Phase = "idle" | "scanning" | "reading" | "review" | "approved" | "rejected"
 
 /** Paper texture for the scanned page (fine grain). */
 const grain =
@@ -58,11 +58,18 @@ export function AutoIndexDemo({
     inbox: string
     steps: string[]
     note: string
+    verifyTitle: string
+    verifyIntro: string
+    approve: string
+    reject: string
+    rejected: string
+    edited: string
   }
 }) {
   const [phase, setPhase] = useState<Phase>("idle")
   const [found, setFound] = useState(0)
   const [hovered, setHovered] = useState<number | null>(null)
+  const [values, setValues] = useState<string[]>(() => fields.map((f) => f.value))
   const timers = useRef<number[]>([])
 
   useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
@@ -71,10 +78,11 @@ export function AutoIndexDemo({
     timers.current.forEach(window.clearTimeout)
     timers.current = []
     setFound(0)
+    setValues(fields.map((f) => f.value))
     setPhase("scanning")
     timers.current.push(window.setTimeout(() => setPhase("reading"), 1600))
     fields.forEach((_, i) => timers.current.push(window.setTimeout(() => setFound(i + 1), 1900 + i * 420)))
-    timers.current.push(window.setTimeout(() => setPhase("done"), 2100 + fields.length * 420))
+    timers.current.push(window.setTimeout(() => setPhase("review"), 2100 + fields.length * 420))
   }
 
   const reset = () => {
@@ -83,7 +91,8 @@ export function AutoIndexDemo({
     setFound(0)
   }
 
-  const stepReached = [phase !== "idle", phase === "reading" || phase === "done", found > 0, phase === "done"]
+  const finished = phase === "approved" || phase === "rejected"
+  const stepReached = [phase !== "idle", phase !== "idle" && phase !== "scanning", phase === "review" || finished, phase === "approved"]
 
   const fp = { found, hovered, onHover: setHovered }
 
@@ -252,7 +261,7 @@ export function AutoIndexDemo({
             </button>
           )}
           {(phase === "scanning" || phase === "reading") && <p className="py-3 font-semibold text-ctl-yellow">{labels.running}</p>}
-          {phase === "done" && (
+          {(phase === "review" || finished) && (
             <button
               type="button"
               onClick={reset}
@@ -280,28 +289,26 @@ export function AutoIndexDemo({
           ))}
         </ol>
 
+        {/* Review screen: the manager checks, corrects, then approves or rejects */}
         <div className="mt-6 rounded-3xl border border-white/10 bg-ctl-charcoal p-6 shadow-2xl">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <p className="font-semibold text-white">{labels.erpTitle}</p>
-            <span className="flex gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-ctl-yellow" />
-            </span>
+          <div className="border-b border-white/10 pb-4">
+            <p className="font-display text-xl font-semibold text-white">{labels.verifyTitle}</p>
+            <p className="mt-1 text-sm text-white/55">{labels.verifyIntro}</p>
           </div>
           <ul className="mt-4 space-y-2">
             {fields.map((f, i) => {
               const on = i < found
+              const edited = on && values[i] !== f.value
               return (
                 <li
                   key={f.label}
                   onMouseEnter={() => on && setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
-                  className={`flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm transition-all duration-500 ${
+                  className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-all duration-500 ${
                     on ? (hovered === i ? "bg-ctl-yellow/20 ring-1 ring-ctl-yellow" : "bg-white/10") : "bg-white/[0.03] opacity-40"
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 text-white/60">
+                  <label htmlFor={`neo-docs-${i}`} className="flex flex-shrink-0 items-center gap-2.5 text-white/60">
                     <span
                       className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                         on ? "bg-ctl-yellow text-ctl-black" : "bg-white/10 text-white/40"
@@ -310,19 +317,52 @@ export function AutoIndexDemo({
                       {i + 1}
                     </span>
                     {f.label}
-                  </span>
-                  <span className="flex items-center gap-2 font-mono text-white" dir="ltr">
-                    {on ? f.value : "—"}
-                    {on && <Check className="h-4 w-4 text-emerald-400" />}
+                  </label>
+                  <span className="flex min-w-0 flex-1 items-center justify-end gap-2" dir="ltr">
+                    {edited && <span className="rounded-full bg-ctl-yellow/20 px-2 py-0.5 text-[10px] font-bold text-ctl-yellow">{labels.edited}</span>}
+                    <input
+                      id={`neo-docs-${i}`}
+                      value={on ? values[i] : "—"}
+                      disabled={phase !== "review"}
+                      onChange={(e) => setValues((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
+                      className="w-full min-w-0 max-w-[15rem] rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-end font-mono text-white focus:border-ctl-yellow focus:bg-black/30 focus:outline-none enabled:hover:border-white/15"
+                    />
                   </span>
                 </li>
               )
             })}
           </ul>
-          {phase === "done" && (
+
+          {phase === "review" && (
+            <div className="animate-ctl-pop mt-5 grid grid-cols-[1fr_auto] gap-3">
+              <button
+                type="button"
+                onClick={() => setPhase("approved")}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-ctl-yellow px-5 py-3 font-bold text-ctl-black transition-transform hover:-translate-y-0.5"
+              >
+                <Check className="h-4 w-4" />
+                {labels.approve}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPhase("rejected")}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 font-semibold text-white hover:border-ctl-coral hover:text-ctl-coral"
+              >
+                <X className="h-4 w-4" />
+                {labels.reject}
+              </button>
+            </div>
+          )}
+          {phase === "approved" && (
             <p className="animate-ctl-pop mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-300">
               <Check className="h-4 w-4" />
               {labels.done}
+            </p>
+          )}
+          {phase === "rejected" && (
+            <p className="animate-ctl-pop mt-5 inline-flex items-center gap-2 rounded-full bg-ctl-coral/15 px-4 py-2 text-sm font-semibold text-ctl-coral">
+              <X className="h-4 w-4" />
+              {labels.rejected}
             </p>
           )}
         </div>

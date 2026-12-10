@@ -153,7 +153,7 @@ const fr: PlaygroundCopy = {
   docs: {
     title: "Envoyez une facture dans l'ERP",
     intro:
-      "Une facture fournisseur arrive par e-mail ou par votre application web. Neo la lit, extrait le fournisseur, les références et les montants, puis les saisit dans votre ERP. Lancez l'extraction pour le voir faire.",
+      "Une facture fournisseur arrive par e-mail ou par votre application web. Neo la lit, extrait le fournisseur, les références et les montants. Le responsable vérifie, corrige si besoin et valide : la facture part alors dans votre ERP. Lancez l'extraction pour le voir faire.",
   },
   cta: {
     title: "Vous voulez la même chose sur vos données ?",
@@ -262,7 +262,7 @@ const en: PlaygroundCopy = {
   docs: {
     title: "Send an invoice to the ERP",
     intro:
-      "A supplier invoice arrives by email or through your web app. Neo reads it, extracts the supplier, references and amounts, then enters them in your ERP. Run the extraction to watch it work.",
+      "A supplier invoice arrives by email or through your web app. Neo reads it, extracts the supplier, references and amounts. The manager checks, corrects if needed and approves: only then does the invoice go to your ERP. Run the extraction to watch it work.",
   },
   cta: {
     title: "Want the same on your data?",

@@ -127,6 +127,12 @@ interface ExperienceCopy {
       erpTitle: string
       inbox: string
       note: string
+      verifyTitle: string
+      verifyIntro: string
+      approve: string
+      reject: string
+      rejected: string
+      edited: string
       steps: string[]
       fields: InvoiceField[]
     }
@@ -165,10 +171,16 @@ const fr: ExperienceCopy = {
     },
     autoindex: {
       document: "Facture papier scannée, reçue par e-mail ou déposée dans l'application web que nous développons pour vous : photo prise au téléphone, PDF ou tout autre fichier.",
-      steps: ["Scan reçu", "Lecture du texte", "Champs repérés", "Saisie dans l'ERP"],
+      steps: ["Scan reçu", "Lecture du texte", "Vérification", "Envoi dans l'ERP"],
       run: "Lancer l'extraction",
       running: "Lecture du document…",
-      done: "Envoyé à votre ERP",
+      done: "Validé par le responsable : envoyé à votre ERP",
+      verifyTitle: "Vérification",
+      verifyIntro: "Le responsable contrôle les valeurs extraites, les corrige si besoin, puis valide ou rejette. Rien n'entre dans l'ERP sans son accord.",
+      approve: "Valider",
+      reject: "Rejeter",
+      rejected: "Rejeté : le document n'est pas envoyé dans l'ERP",
+      edited: "modifié",
       note: "Tout type de document peut être automatisé de la même manière : bons de livraison, bons de commande, relevés bancaires, contrats… Nous l'adaptons à vos besoins.",
       reset: "Recommencer",
       erpTitle: "ERP · Factures fournisseurs",
@@ -247,10 +259,16 @@ const en: ExperienceCopy = {
     },
     autoindex: {
       document: "Scanned paper invoice, received by email or submitted in the web app we build for you: a phone photo, a PDF or any other file.",
-      steps: ["Scan received", "Text read", "Fields found", "Entered in the ERP"],
+      steps: ["Scan received", "Text read", "Review", "Sent to the ERP"],
       run: "Run extraction",
       running: "Reading the document…",
-      done: "Sent to your ERP",
+      done: "Approved by the manager: sent to your ERP",
+      verifyTitle: "Review",
+      verifyIntro: "The manager checks the extracted values, corrects them if needed, then approves or rejects. Nothing enters the ERP without their approval.",
+      approve: "Approve",
+      reject: "Reject",
+      rejected: "Rejected: the document is not sent to the ERP",
+      edited: "edited",
       note: "Any type of document can be automated the same way: delivery notes, purchase orders, bank statements, contracts… We adapt it to your needs.",
       reset: "Start over",
       erpTitle: "ERP · Supplier invoices",
@@ -328,10 +346,16 @@ const ar: ExperienceCopy = {
     },
     autoindex: {
       document: "فاتورة ورقية ممسوحة ضوئيا، وردت عبر البريد الإلكتروني أو أُودعت في تطبيق الويب الذي نطوره لكم: صورة بالهاتف أو ملف PDF أو أي ملف آخر.",
-      steps: ["استلام النسخة الممسوحة", "قراءة النص", "تحديد الحقول", "الإدخال في ERP"],
+      steps: ["استلام النسخة الممسوحة", "قراءة النص", "التحقق", "الإرسال إلى ERP"],
       run: "ابدأ الاستخراج",
       running: "قراءة الوثيقة…",
-      done: "أُرسلت إلى نظام ERP الخاص بكم",
+      done: "صادق عليها المسؤول: أُرسلت إلى نظام ERP الخاص بكم",
+      verifyTitle: "التحقق",
+      verifyIntro: "يراجع المسؤول القيم المستخرجة ويصححها عند الحاجة، ثم يصادق عليها أو يرفضها. لا يدخل أي شيء إلى ERP دون موافقته.",
+      approve: "مصادقة",
+      reject: "رفض",
+      rejected: "مرفوضة: لم تُرسل الوثيقة إلى ERP",
+      edited: "معدّل",
       note: "يمكن أتمتة أي نوع من الوثائق بالطريقة نفسها: سندات التسليم، طلبات الشراء، الكشوفات البنكية، العقود… ونكيّف ذلك حسب احتياجاتكم.",
       reset: "ابدأ من جديد",
       erpTitle: "ERP · فواتير الموردين",
