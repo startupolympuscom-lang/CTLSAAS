@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Check, Mail, Play, RotateCcw } from "lucide-react"
+import { Check, FileStack, Mail, Play, RotateCcw } from "lucide-react"
 import type { InvoiceField } from "@/lib/experience-content"
 
 type Phase = "idle" | "scanning" | "reading" | "done"
@@ -57,6 +57,7 @@ export function AutoIndexDemo({
     erpTitle: string
     inbox: string
     steps: string[]
+    note: string
   }
 }) {
   const [phase, setPhase] = useState<Phase>("idle")
@@ -325,6 +326,11 @@ export function AutoIndexDemo({
             </p>
           )}
         </div>
+
+        <p className="mt-5 flex items-start gap-3 rounded-2xl border border-ctl-yellow/30 bg-ctl-yellow/[0.07] px-5 py-4 text-sm leading-relaxed text-white/80">
+          <FileStack className="mt-0.5 h-5 w-5 flex-shrink-0 text-ctl-yellow" />
+          {labels.note}
+        </p>
       </div>
     </div>
   )

@@ -126,6 +126,7 @@ interface ExperienceCopy {
       reset: string
       erpTitle: string
       inbox: string
+      note: string
       steps: string[]
       fields: InvoiceField[]
     }
@@ -167,7 +168,8 @@ const fr: ExperienceCopy = {
       steps: ["Scan reçu", "Lecture du texte", "Champs repérés", "Saisie dans l'ERP"],
       run: "Lancer l'extraction",
       running: "Lecture du document…",
-      done: "Envoyé dans l'ERP",
+      done: "Envoyé à votre ERP",
+      note: "Tout type de document peut être automatisé de la même manière : bons de livraison, bons de commande, relevés bancaires, contrats… Nous l'adaptons à vos besoins.",
       reset: "Recommencer",
       erpTitle: "ERP · Factures fournisseurs",
       inbox: "factures@votre-entreprise.ma",
@@ -248,7 +250,8 @@ const en: ExperienceCopy = {
       steps: ["Scan received", "Text read", "Fields found", "Entered in the ERP"],
       run: "Run extraction",
       running: "Reading the document…",
-      done: "Sent to the ERP",
+      done: "Sent to your ERP",
+      note: "Any type of document can be automated the same way: delivery notes, purchase orders, bank statements, contracts… We adapt it to your needs.",
       reset: "Start over",
       erpTitle: "ERP · Supplier invoices",
       inbox: "invoices@your-company.ma",
@@ -328,7 +331,8 @@ const ar: ExperienceCopy = {
       steps: ["استلام النسخة الممسوحة", "قراءة النص", "تحديد الحقول", "الإدخال في ERP"],
       run: "ابدأ الاستخراج",
       running: "قراءة الوثيقة…",
-      done: "أُرسلت إلى نظام ERP",
+      done: "أُرسلت إلى نظام ERP الخاص بكم",
+      note: "يمكن أتمتة أي نوع من الوثائق بالطريقة نفسها: سندات التسليم، طلبات الشراء، الكشوفات البنكية، العقود… ونكيّف ذلك حسب احتياجاتكم.",
       reset: "ابدأ من جديد",
       erpTitle: "ERP · فواتير الموردين",
       inbox: "factures@votre-entreprise.ma",
