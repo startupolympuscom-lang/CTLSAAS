@@ -1,23 +1,27 @@
 "use client"
 
-import { HeroSection } from "@/components/hero-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { ServicesGrid } from "@/components/site/services-grid"
-import { ReferencesSection } from "@/components/site/references-section"
-import { ProcessSection } from "@/components/site/process-section"
+import { ExperienceHero } from "@/components/experience/hero"
+import { LogoMarquee } from "@/components/experience/logo-marquee"
+import { DemoLab } from "@/components/experience/demo-lab"
+import { ServicesSpotlight } from "@/components/experience/services-spotlight"
+import { ReferencesDark } from "@/components/experience/references-dark"
+import { ProcessLine } from "@/components/experience/process-line"
+import { WorkshopTicket } from "@/components/experience/workshop-ticket"
 import { FounderSection } from "@/components/founder-section"
-import { ContactSection } from "@/components/contact-section"
+import { FinalCta } from "@/components/experience/final-cta"
 
 export default function HomePageClient() {
   return (
     <div id="top" className="min-h-screen">
-      <HeroSection />
-      <TestimonialsSection />
-      <ServicesGrid />
-      <ReferencesSection />
-      <ProcessSection />
+      <ExperienceHero />
+      <LogoMarquee />
+      <DemoLab />
+      <ServicesSpotlight />
+      <ReferencesDark />
+      <ProcessLine />
       <FounderSection />
-      <ContactSection />
+      <WorkshopTicket />
+      <FinalCta />
     </div>
   )
 }

@@ -23,18 +23,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // Keep the page direction and language in sync, including on first load.
+  useEffect(() => {
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr"
+    document.documentElement.lang = language
+  }, [language])
+
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang)
     localStorage.setItem("preferred-language", lang)
-
-    // Update document direction for Arabic
-    if (lang === "ar") {
-      document.documentElement.dir = "rtl"
-      document.documentElement.lang = "ar"
-    } else {
-      document.documentElement.dir = "ltr"
-      document.documentElement.lang = lang
-    }
   }
 
   const t = translations[language]

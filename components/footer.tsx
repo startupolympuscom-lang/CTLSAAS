@@ -30,22 +30,21 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-moroccan-charcoal text-white">
+    <footer className="relative overflow-hidden bg-ctl-black text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <Image src="/images/ctl-logo-new.png" alt="CTL Logo" width={48} height={48} className="rounded" />
-              <span className="font-display font-bold text-xl">CTL</span>
+              <Image src="/images/ctl-badge-yellow.png" alt="CTL" width={90} height={54} className="h-12 w-auto" />
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">{t.home.partnerForGrowth}</p>
             <div className="flex space-x-4">
               <a href="mailto:contact@ctlsolution.org" aria-label="Email">
-                <Mail className="h-5 w-5 text-primary hover:text-primary/80 transition-colors" />
+                <Mail className="h-5 w-5 text-ctl-yellow hover:text-white transition-colors" />
               </a>
               <a href="tel:+212654187484" aria-label="Téléphone">
-                <Phone className="h-5 w-5 text-primary hover:text-primary/80 transition-colors" />
+                <Phone className="h-5 w-5 text-ctl-yellow hover:text-white transition-colors" />
               </a>
             </div>
           </div>
@@ -58,7 +57,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
+                    className="text-gray-300 hover:text-ctl-yellow transition-colors duration-200 flex items-center group"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-200">{link.label}</span>
                   </Link>
@@ -72,15 +71,15 @@ export function Footer() {
             <h3 className="font-semibold mb-4 text-white ml-7">{t.common.contactInfo}</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-3 text-gray-300">
-                <Mail className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
+                <Mail className="h-4 w-4 mt-0.5 text-ctl-yellow flex-shrink-0" />
                 <span className="break-all">contact@ctlsolution.org</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
-                <Phone className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
+                <Phone className="h-4 w-4 mt-0.5 text-ctl-yellow flex-shrink-0" />
                 <span>+212 654 187 484</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
-                <MapPin className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
+                <MapPin className="h-4 w-4 mt-0.5 text-ctl-yellow flex-shrink-0" />
                 <span>Rue Menton VN, Meknes, Maroc</span>
               </li>
             </ul>

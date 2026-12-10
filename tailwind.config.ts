@@ -138,15 +138,24 @@ const config: Config = {
           foreground: "hsl(var(--popover-foreground))",
         },
         moroccan: {
-          yellow: "#FFD700", // Vibrant yellow
+          yellow: "#F4D21F", // CTL Yellow (brand guidelines)
           teal: "#2DD4BF",
           sand: "#F5E6D3",
-          charcoal: "#1F2937",
+          charcoal: "#1A1A1A", // CTL Charcoal (brand guidelines)
+        },
+        // CTL brand palette (visual identity sheet)
+        ctl: {
+          yellow: "#F4D21F",
+          black: "#000000",
+          charcoal: "#1A1A1A",
+          gray: "#EDEDED",
+          coral: "#D84A4A",
+          mid: "#7B7B7B",
         },
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
-        display: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Clash Display", "var(--font-plus-jakarta-sans)", "Plus Jakarta Sans", "sans-serif"],
       },
       borderRadius: {
         lg: "0.85rem", // Slightly larger for softer feel

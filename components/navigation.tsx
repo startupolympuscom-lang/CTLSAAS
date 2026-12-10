@@ -1,16 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Phone } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { Menu, X, ArrowRight } from "lucide-react"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { useSiteContent } from "@/lib/use-site-content"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { c } = useSiteContent()
+  const pathname = usePathname()
 
   const navItems = [
     { href: "/services", label: c.nav.services },
@@ -20,137 +22,103 @@ export function Navigation() {
     { href: "/about", label: c.nav.about },
   ]
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  useEffect(() => setIsOpen(false), [pathname])
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
   return (
-    <nav
-      className="sticky top-3 md:top-5 z-50 px-3 sm:px-4 lg:px-6"
-      itemScope
-      itemType="https://schema.org/SiteNavigationElement"
-      aria-label="Main navigation"
-    >
-      <div className="max-w-7xl mx-auto rounded-2xl md:rounded-full bg-moroccan-yellow/90 shadow-xl ring-1 ring-moroccan-charcoal/10 backdrop-blur-md px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          <Link
-            href="/"
-            className="flex items-center hover:opacity-80 transition-all duration-300 ease-out transform hover:scale-105"
-            onClick={() => {
-              setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100)
-            }}
-            aria-label="CTL Morocco - Home"
-          >
+    <nav className="sticky top-3 md:top-5 z-50 px-3 sm:px-4 lg:px-6" aria-label="Main navigation">
+      <div
+        className={`relative max-w-7xl mx-auto rounded-2xl md:rounded-full border px-3 sm:px-4 transition-all duration-300 ${
+          scrolled
+            ? "border-white/10 bg-ctl-black/85 shadow-2xl backdrop-blur-xl"
+            : "border-white/10 bg-ctl-black/70 backdrop-blur-md"
+        }`}
+      >
+        <div className="flex h-16 md:h-[4.5rem] items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 ps-1" aria-label="CTL, accueil">
             <Image
-              src="/images/ctl-logo-new.png"
-              alt="CTL Logo - Digital Transformation Partner in Morocco"
+              src="/images/ctl-badge-yellow.png"
+              alt="CTL"
               width={72}
-              height={72}
-              className="rounded-lg shadow-lg"
+              height={44}
+              className="h-10 w-auto md:h-11 transition-transform duration-300 hover:-rotate-3 hover:scale-105"
               priority
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-6 flex-1 justify-center" role="menubar">
+          {/* Desktop links */}
+          <div className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative whitespace-nowrap text-moroccan-charcoal hover:text-primary transition-all duration-300 font-semibold text-sm lg:text-base
-                       before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-primary 
-                       before:transition-all before:duration-300 hover:before:w-full
-                       transform hover:scale-105 hover:-translate-y-0.5"
-                onClick={() => {
-                  setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100)
-                }}
-                itemProp="url"
-                role="menuitem"
+                className={`relative rounded-full px-3 lg:px-4 py-2 text-sm lg:text-[15px] font-semibold transition-colors ${
+                  isActive(item.href) ? "bg-white/10 text-ctl-yellow" : "text-white/80 hover:text-white hover:bg-white/5"
+                }`}
               >
-                <span itemProp="name">{item.label}</span>
+                {item.label}
               </Link>
             ))}
           </div>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-2 lg:gap-3">
+          <div className="hidden md:flex items-center gap-2 [&_button]:text-white">
             <LanguageSwitcher />
-            <Button
-              asChild
-              variant="nav-contact"
-              size="lg"
-              className="rounded-full px-5 lg:px-6 py-3 shadow-lg hover:shadow-xl transition-all duration-300 ease-out 
-                     transform hover:scale-105 hover:-translate-y-1 bg-gradient-to-r from-primary to-primary/90
-                     hover:from-primary/90 hover:to-primary border-2 border-white/20 hover:border-white/40"
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-5 py-2.5 text-sm lg:text-[15px] font-bold text-ctl-black transition-all hover:shadow-[0_0_30px_-4px_rgba(244,210,31,0.8)]"
             >
-              <Link href="/contact" className="flex items-center space-x-2 font-bold" itemProp="url">
-                <Phone className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
-                <span itemProp="name">{c.nav.contact}</span>
-              </Link>
-            </Button>
+              {c.nav.contact}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+            </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
+          {/* Mobile */}
+          <div className="md:hidden flex items-center gap-1 [&_button]:text-white">
             <LanguageSwitcher />
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="transition-all duration-300 hover:bg-white/20 rounded-lg"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             >
-              {isOpen ? (
-                <X className="h-6 w-6 transition-transform duration-300 rotate-90" aria-hidden="true" />
-              ) : (
-                <Menu className="h-6 w-6 transition-transform duration-300 hover:scale-110" aria-hidden="true" />
-              )}
-            </Button>
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
           <div
             id="mobile-menu"
-            className="md:hidden absolute inset-x-3 top-full mt-2 rounded-2xl bg-moroccan-yellow/95 ring-1 ring-moroccan-charcoal/10 shadow-xl
-                      animate-in fade-in-0 slide-in-from-top-3 duration-300 ease-out backdrop-blur-md overflow-hidden"
-            role="menu"
+            className="md:hidden absolute inset-x-0 top-full mt-2 overflow-hidden rounded-2xl border border-white/10 bg-ctl-black/95 p-2 shadow-2xl backdrop-blur-xl animate-in fade-in-0 slide-in-from-top-3 duration-300"
           >
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {navItems.map((item, index) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block px-3 py-3 text-moroccan-charcoal hover:text-primary transition-all duration-300 
-                         font-semibold text-lg rounded-lg hover:bg-white/10 transform hover:translate-x-2
-                         animate-in fade-in-0 slide-in-from-left-2"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                  onClick={() => {
-                    setIsOpen(false)
-                    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100)
-                  }}
-                  role="menuitem"
-                  itemProp="url"
-                >
-                  <span itemProp="name">{item.label}</span>
-                </Link>
-              ))}
-              <div
-                className="px-3 py-2 animate-in fade-in-0 slide-in-from-left-2"
-                style={{ animationDelay: `${navItems.length * 50}ms` }}
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`block rounded-xl px-4 py-3 text-lg font-semibold ${
+                  isActive(item.href) ? "bg-white/10 text-ctl-yellow" : "text-white hover:bg-white/5"
+                }`}
               >
-                <Button
-                  asChild
-                  variant="nav-contact"
-                  className="w-full rounded-full shadow-lg hover:shadow-xl transition-all duration-300 
-                         transform hover:scale-105 bg-gradient-to-r from-primary to-primary/90"
-                >
-                  <Link href="/contact" className="flex items-center justify-center space-x-2" role="menuitem">
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>{c.nav.contact}</span>
-                  </Link>
-                </Button>
-              </div>
-            </div>
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-ctl-yellow px-4 py-3 text-lg font-bold text-ctl-black"
+            >
+              {c.nav.contact}
+              <ArrowRight className="h-5 w-5 rtl:rotate-180" />
+            </Link>
           </div>
         )}
       </div>

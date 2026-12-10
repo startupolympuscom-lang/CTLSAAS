@@ -8,7 +8,7 @@ export function FounderSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="relative overflow-hidden bg-white py-28">
+    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
       <div
         className="pointer-events-none absolute left-0 top-0 hidden h-full w-1/3 opacity-40 lg:block"
         style={{
@@ -20,7 +20,7 @@ export function FounderSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-moroccan-charcoal mb-4">
+          <h2 className="text-4xl md:text-6xl font-display font-semibold text-ctl-black mb-4">
             {t.home.founderWordTitle}
           </h2>
           <div className="h-0.5 w-10 bg-moroccan-yellow mx-auto" aria-hidden="true" />
