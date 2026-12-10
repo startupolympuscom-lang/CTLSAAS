@@ -5,12 +5,23 @@ import type React from "react"
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { MessageSquare, Mail, Phone, MapPin } from "lucide-react"
+import { Mail, Phone, MapPin } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { useSiteContent } from "@/lib/use-site-content"
 
 export function Footer() {
   const [email, setEmail] = useState("")
   const { t } = useLanguage()
+  const { c } = useSiteContent()
+
+  const quickLinks = [
+    { href: "/services", label: c.nav.services },
+    { href: "/references", label: c.nav.references },
+    { href: "/ateliers", label: c.nav.workshops },
+    { href: "/actualites", label: c.nav.news },
+    { href: "/about", label: c.nav.about },
+    { href: "/contact", label: c.nav.contact },
+  ]
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -30,9 +41,12 @@ export function Footer() {
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">{t.home.partnerForGrowth}</p>
             <div className="flex space-x-4">
-              <MessageSquare className="h-5 w-5 text-primary hover:text-primary/80 transition-colors cursor-pointer" />
-              <Mail className="h-5 w-5 text-primary hover:text-primary/80 transition-colors cursor-pointer" />
-              <Phone className="h-5 w-5 text-primary hover:text-primary/80 transition-colors cursor-pointer" />
+              <a href="mailto:contact@ctlsolution.org" aria-label="Email">
+                <Mail className="h-5 w-5 text-primary hover:text-primary/80 transition-colors" />
+              </a>
+              <a href="tel:+212654187484" aria-label="Téléphone">
+                <Phone className="h-5 w-5 text-primary hover:text-primary/80 transition-colors" />
+              </a>
             </div>
           </div>
 
@@ -40,55 +54,16 @@ export function Footer() {
           <div>
             <h3 className="font-semibold mb-4 text-white">{t.common.quickLinks}</h3>
             <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  href="/#top"
-                  className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
-                  title={t.nav.home || "Home"}
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">
-                    {t.nav.home || "Home"}
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about#top"
-                  className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
-                  title={t.nav.about}
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">{t.nav.about}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/product#top"
-                  className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">{t.nav.products}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/csr#top"
-                  className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">{t.nav.csr}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact#top"
-                  className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">{t.nav.contact}</span>
-                </Link>
-              </li>
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-gray-300 hover:text-primary transition-colors duration-200 flex items-center group"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-200">{link.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -98,7 +73,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-3 text-gray-300">
                 <Mail className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
-                <span className="break-all">info@ctlsolution.org</span>
+                <span className="break-all">contact@ctlsolution.org</span>
               </li>
               <li className="flex items-start space-x-3 text-gray-300">
                 <Phone className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
@@ -116,7 +91,7 @@ export function Footer() {
         <div className="border-t border-white/10 mt-12 pt-8">
           <div className="text-center">
             <p className="text-sm text-gray-400">
-              &copy; 2025 CTL - Charikate Tikniate Lrhade. {t.common.allRightsReserved}.
+              &copy; {new Date().getFullYear()} CTL - Charikate Tikniate Lrhade. {t.common.allRightsReserved}.
             </p>
           </div>
         </div>

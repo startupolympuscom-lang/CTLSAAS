@@ -1,51 +1,34 @@
 import type { MetadataRoute } from 'next'
+import { publishedArticles, siteContent } from '@/lib/site-content'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ctlsolution.org'
+  const baseUrl = 'https://www.ctlsolution.org'
   const lastModified = new Date()
 
-  return [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/product`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/corp-digital-transformation`,
-      lastModified,
-      changeFrequency: 'monthly',
+  const pages: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
+    { path: '', priority: 1.0, changeFrequency: 'weekly' },
+    { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+    ...siteContent.fr.services.items.map((service) => ({
+      path: `/services/${service.slug}`,
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/csr`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+      changeFrequency: 'monthly' as const,
+    })),
+    { path: '/references', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/ateliers', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/actualites', priority: 0.8, changeFrequency: 'weekly' },
+    ...publishedArticles.map((article) => ({
+      path: `/actualites/${article.slug}`,
+      priority: 0.6,
+      changeFrequency: 'monthly' as const,
+    })),
+    { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
   ]
+
+  return pages.map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    lastModified,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }))
 }

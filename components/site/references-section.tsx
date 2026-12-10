@@ -1,0 +1,71 @@
+"use client"
+
+import { Quote } from "lucide-react"
+import { testimonials } from "@/lib/site-content"
+import { useSiteContent } from "@/lib/use-site-content"
+import { SectionHeading } from "./section-heading"
+
+export function ReferencesSection({ showHeading = true }: { showHeading?: boolean }) {
+  const { c } = useSiteContent()
+
+  return (
+    <section id="references" className="py-24 bg-moroccan-sand/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {showHeading && <SectionHeading eyebrow={c.references.eyebrow} title={c.references.title} />}
+
+        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${showHeading ? "mt-16" : ""}`}>
+          {c.references.items.map((ref) => {
+            const testimonial = testimonials[ref.id as keyof typeof testimonials]
+            const showFigures = ref.figuresApproved && ref.figures.length > 0
+
+            return (
+              <article
+                key={ref.id}
+                className="flex flex-col rounded-3xl bg-white p-8 lg:p-10 shadow-medium border border-gray-100"
+              >
+                <div className="flex items-center justify-between gap-6">
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-moroccan-charcoal">{ref.client}</h3>
+                    <p className="mt-1 text-sm text-gray-500">{ref.sector}</p>
+                  </div>
+                  {ref.logo && <img src={ref.logo} alt={ref.client} className="h-12 w-auto max-w-[8rem] object-contain" />}
+                </div>
+
+                <span className="mt-6 inline-flex w-fit rounded-full bg-moroccan-yellow/20 px-3 py-1 text-xs font-bold text-moroccan-charcoal">
+                  {ref.service}
+                </span>
+                <p className="mt-4 text-gray-600 leading-relaxed">{ref.description}</p>
+
+                {showFigures && (
+                  <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {ref.figures.map((figure) => (
+                      <li
+                        key={figure}
+                        className="rounded-xl bg-moroccan-charcoal px-4 py-3 text-sm font-semibold text-white leading-snug"
+                      >
+                        {figure}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {testimonial?.quote && (
+                  <figure className="mt-8 border-t border-gray-100 pt-6">
+                    <Quote className="h-6 w-6 text-moroccan-yellow" aria-hidden="true" />
+                    <blockquote className="mt-3 text-lg font-medium text-moroccan-charcoal leading-relaxed">
+                      « {testimonial.quote} »
+                    </blockquote>
+                    <figcaption className="mt-3 text-sm text-gray-500">
+                      {testimonial.author}
+                      {testimonial.role && `, ${testimonial.role}`}
+                    </figcaption>
+                  </figure>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

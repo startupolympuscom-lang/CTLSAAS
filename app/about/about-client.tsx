@@ -5,9 +5,13 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useLanguage } from "@/lib/language-context"
+import { useSiteContent } from "@/lib/use-site-content"
+import { publishedArticles } from "@/lib/site-content"
 
 export default function AboutPageClient() {
   const { t } = useLanguage()
+  const { c } = useSiteContent()
+  const ccisArticle = publishedArticles.find((article) => article.slug === "ccis-rabat-sale-kenitra")
 
   return (
     <div id="top" className="min-h-screen">
@@ -17,6 +21,14 @@ export default function AboutPageClient() {
           <div className="text-center space-y-8">
             <h1 className="text-4xl md:text-6xl font-display font-bold text-moroccan-charcoal">{t.about.title}</h1>
             <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">{t.about.subtitle}</p>
+            {ccisArticle && (
+              <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/80 px-5 py-2 text-sm text-moroccan-charcoal shadow-subtle">
+                <span>{c.about.ccisLine}</span>
+                <Link href={`/actualites/${ccisArticle.slug}`} className="font-semibold underline underline-offset-4">
+                  {c.about.ccisLink}
+                </Link>
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -184,13 +196,9 @@ export default function AboutPageClient() {
               size="lg"
               className="px-12 py-6 text-lg bg-white/95 text-moroccan-charcoal hover:bg-white border-2 border-moroccan-charcoal/20 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 backdrop-blur-sm"
             >
-              <Link
-                href="/corp-digital-transformation#top"
-                className="flex items-center space-x-2"
-                onClick={() => window.scrollTo(0, 0)}
-              >
+              <Link href="/services" className="flex items-center space-x-2">
                 <BookOpen className="h-5 w-5" />
-                <span>{t.about.learnAboutTransformation}</span>
+                <span>{c.nav.services}</span>
               </Link>
             </Button>
           </div>

@@ -1,0 +1,733 @@
+import type { Language } from "./translations"
+
+/* -------------------------------------------------------------------------- */
+/*  Publication approvals                                                      */
+/*                                                                             */
+/*  Client figures, quotes and case-study articles stay hidden until the       */
+/*  client has agreed in writing. Flip a flag to `true` once you have it.      */
+/* -------------------------------------------------------------------------- */
+
+export const approvals = {
+  /** Show Electroplanet figures (10 000+ requests/month, etc.) */
+  electroplanetFigures: false,
+  /** Show Salidor figures (≈900 visitors, 3 800+ messages, etc.) */
+  salidorFigures: false,
+  /** Show the Saudor logo on the client strip */
+  saudorLogo: false,
+}
+
+/** Testimonial quotes. Leave empty until the client has sent and approved one. */
+export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus", { quote: string; author: string; role: string }> = {
+  electroplanet: { quote: "", author: "", role: "" },
+  salidor: { quote: "", author: "Khalid Saghiri", role: "" },
+  startupOlympus: { quote: "", author: "Hamidine", role: "" },
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Types                                                                      */
+/* -------------------------------------------------------------------------- */
+
+export type ServiceSlug = "avis-google" | "agent-service-client" | "autoindex" | "ateliers"
+
+export interface ServiceCopy {
+  slug: ServiceSlug
+  title: string
+  short: string
+  problem: string
+  solution: string
+  audienceLabel: string
+  audience: string
+  points: string[]
+  cta: string
+  ctaHref: string
+}
+
+export interface ReferenceCopy {
+  id: "electroplanet" | "salidor" | "startupOlympus" | "aui"
+  client: string
+  sector: string
+  service: string
+  description: string
+  figures: string[]
+  figuresApproved: boolean
+  logo?: string
+}
+
+export interface ArticleCopy {
+  slug: string
+  published: boolean
+  /** ISO date (YYYY-MM-DD). Leave empty if unknown: no date is shown. */
+  date: string
+  tag: string
+  title: string
+  excerpt: string
+  paragraphs: string[]
+  bullets?: { intro: string; items: string[] }
+  closing?: string
+}
+
+/* -------------------------------------------------------------------------- */
+/*  French                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const fr = {
+  nav: {
+    services: "Services",
+    references: "Références",
+    workshops: "Ateliers",
+    news: "Actualités",
+    about: "À propos",
+    contact: "Contact",
+  },
+  common: {
+    eyebrowServices: "NOS SERVICES",
+    learnMore: "En savoir plus",
+    backToServices: "Tous les services",
+    backToNews: "Toutes les actualités",
+    problem: "Le problème",
+    solution: "Ce que nous faisons",
+    readArticle: "Lire l'article",
+    contactUs: "Nous contacter",
+  },
+  hero: {
+    eyebrow: "AGENTS IA POUR LES ENTREPRISES MAROCAINES",
+    titlePrefix: "Vos clients, vos avis, vos documents.",
+    titleHighlight: "Traités par l'IA, pilotés par vous.",
+    description:
+      "CTL conçoit et déploie des agents IA pour les enseignes et industriels marocains. Service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
+    primaryCta: "Réserver un atelier découverte",
+    secondaryCta: "Voir nos références",
+  },
+  logos: {
+    title: "Ils nous font confiance",
+  },
+  services: {
+    title: "Quatre services, un même objectif : libérer vos équipes des tâches répétitives.",
+    pageTitle: "Nos services",
+    pageIntro:
+      "Chaque service part d'un problème concret de vos équipes. Nous construisons la solution sur vos outils, puis nous mesurons ce qu'elle rapporte.",
+    items: [
+      {
+        slug: "avis-google",
+        title: "Gestion automatisée des avis Google",
+        short: "Une réponse à chaque avis, dans le ton de votre marque, pour chaque magasin.",
+        problem: "Vos magasins reçoivent des avis chaque jour. Beaucoup restent sans réponse et pèsent sur votre note.",
+        solution:
+          "Un agent IA répond à chaque avis Google de chaque magasin, dans le ton de votre marque, et alerte vos équipes sur les avis négatifs.",
+        audienceLabel: "Pour qui",
+        audience: "Enseignes multi-magasins : ameublement, électroménager, bricolage, distribution.",
+        points: [
+          "Réponse à chaque avis, positif ou négatif",
+          "Ton et règles de réponse validés par votre marque",
+          "Alerte immédiate sur les avis négatifs",
+          "Suivi de la note par magasin",
+        ],
+        cta: "Voir une démo sur vos magasins",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "agent-service-client",
+        title: "Agent service client IA",
+        short: "Un agent qui répond à vos clients 24h/24, en darija, français, arabe et anglais.",
+        problem: "Vos équipes répondent toute la journée aux mêmes questions sur le stock, les prix et la livraison.",
+        solution:
+          "Un agent IA sur votre site, WhatsApp et Google Maps répond en darija, français et arabe, suit les commandes et passe la main à un humain quand il le faut.",
+        audienceLabel: "Preuve",
+        audience: "En production chez Electroplanet et Salidor, avec un rapport de performance mensuel.",
+        points: [
+          "Disponible 24h/24, 7j/7",
+          "Conseil produit, prix, crédit et moyens de paiement",
+          "Suivi de commande et réclamations",
+          "Relais vers un conseiller humain",
+        ],
+        cta: "Voir nos références",
+        ctaHref: "/references",
+      },
+      {
+        slug: "autoindex",
+        title: "Indexation automatique des documents financiers (AutoIndex)",
+        short: "Factures et bons de commande saisis automatiquement dans votre ERP.",
+        problem: "Factures, bons de commande et bons de livraison sont saisis à la main dans l'ERP.",
+        solution:
+          "Un agent détecte les documents reçus par email ou dépôt, extrait les données et les envoie directement dans votre ERP (SAP, Sage, Odoo ou autre).",
+        audienceLabel: "Pour qui",
+        audience: "Directions financières et industriels à fort volume de documents.",
+        points: [
+          "Lecture des factures, bons de commande et avis d'opération",
+          "Contrôle des données avant envoi",
+          "Intégration à votre ERP existant",
+          "Moins de saisie, moins d'erreurs",
+        ],
+        cta: "Tester sur vos propres documents",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "ateliers",
+        title: "Ateliers découverte IA",
+        short: "Un atelier avec vos équipes pour savoir où l'IA vous fera gagner du temps.",
+        problem: "Vos équipes savent que l'IA peut aider, mais pas par où commencer.",
+        solution:
+          "Un atelier avec vos employés pour repérer les tâches à automatiser, puis construire les solutions avec eux, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
+        audienceLabel: "Format",
+        audience: "2 heures, sur site ou en ligne. Premier atelier offert.",
+        points: [
+          "Écoute des équipes et de leurs tâches",
+          "Repérage de ce que l'IA peut prendre en charge",
+          "Priorisation des premiers cas d'usage",
+          "Construction avec vos équipes, sur vos outils",
+        ],
+        cta: "Réserver un atelier",
+        ctaHref: "/ateliers",
+      },
+    ] as ServiceCopy[],
+  },
+  references: {
+    eyebrow: "RÉFÉRENCES",
+    title: "Ce que nos clients en disent",
+    pageIntro: "Des projets en production chez des entreprises marocaines, suivis chaque mois.",
+    figuresTitle: "Résultats",
+    items: [
+      {
+        id: "electroplanet",
+        client: "Electroplanet",
+        sector: "Distribution d'électroménager et d'électronique",
+        service: "Agent service client IA",
+        description:
+          "Un agent IA de service client sur le site e-commerce, en relais du centre d'appel. Il conseille les clients, explique le crédit et les moyens de paiement, et suit les commandes.",
+        figures: ["Plus de 10 000 demandes par mois", "Réponse en moins de 2 secondes", "24h/24, en 4 langues"],
+        figuresApproved: approvals.electroplanetFigures,
+        logo: "/images/logos/electroplanet.png",
+      },
+      {
+        id: "salidor",
+        client: "Salidor",
+        sector: "Literie, marque marocaine depuis 1993",
+        service: "Agent service client IA",
+        description:
+          "Notre premier client. Un agent IA sur salidor.com conseille les clients sur les produits, les conditions de vente et le suivi de commande, avec un rapport de performance chaque mois.",
+        figures: ["Près de 900 visiteurs accompagnés en un an", "Plus de 3 800 messages", "Abonnement renouvelé"],
+        figuresApproved: approvals.salidorFigures,
+      },
+    ] as ReferenceCopy[],
+  },
+  process: {
+    eyebrow: "MÉTHODE",
+    title: "Comment on travaille",
+    steps: [
+      { title: "Atelier découverte", text: "On identifie avec vos équipes les tâches à automatiser." },
+      { title: "Prototype sur vos données", text: "Vous voyez le résultat avant de vous engager." },
+      { title: "Déploiement et suivi", text: "Rapport mensuel de performance, ajustements continus." },
+    ],
+  },
+  workshops: {
+    eyebrow: "ATELIERS",
+    title: "Votre premier atelier IA est offert.",
+    intro:
+      "En 2 heures, avec vos équipes, nous repérons les tâches que l'IA peut prendre en charge et nous choisissons les premiers cas d'usage. Sans engagement.",
+    facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement"],
+    stepsTitle: "2 heures, 3 étapes",
+    steps: [
+      { title: "Écouter", text: "Vos équipes décrivent leurs tâches répétitives et ce qui les ralentit." },
+      { title: "Repérer", text: "Nous identifions ensemble ce que l'IA peut prendre en charge." },
+      { title: "Prioriser", text: "Nous choisissons les premiers cas d'usage, selon leur gain et leur facilité." },
+    ],
+    afterTitle: "Et après l'atelier ?",
+    afterText:
+      "Nous construisons les solutions avec vos équipes, sur l'outil de leur choix. Vos employés repartent avec des automatisations qu'ils comprennent et savent faire évoluer.",
+    tools: ["n8n", "Power Automate", "SAP Joule"],
+    cta: "Réserver un atelier",
+  },
+  news: {
+    eyebrow: "ACTUALITÉS",
+    title: "Actualités",
+    intro: "Nos projets, nos interventions et la vie de CTL.",
+    empty: "Les premiers articles arrivent bientôt.",
+  },
+  founder: {
+    name: "Mohamed Hamza Benthami",
+  },
+  finalCta: {
+    title: "Un atelier de 2 heures pour savoir ce que l'IA peut faire chez vous.",
+    button: "Réserver un créneau",
+    contactLine: "contact@ctlsolution.org · +212 654 187 484 · Meknès",
+  },
+  about: {
+    ccisLine: "Intervenant invité à la CCIS Rabat-Salé-Kénitra, certificat d'honneur.",
+    ccisLink: "Lire l'article",
+  },
+}
+
+export type SiteContent = typeof fr
+
+/* -------------------------------------------------------------------------- */
+/*  English                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const en: SiteContent = {
+  nav: {
+    services: "Services",
+    references: "References",
+    workshops: "Workshops",
+    news: "News",
+    about: "About",
+    contact: "Contact",
+  },
+  common: {
+    eyebrowServices: "OUR SERVICES",
+    learnMore: "Learn more",
+    backToServices: "All services",
+    backToNews: "All news",
+    problem: "The problem",
+    solution: "What we do",
+    readArticle: "Read the article",
+    contactUs: "Contact us",
+  },
+  hero: {
+    eyebrow: "AI AGENTS FOR MOROCCAN COMPANIES",
+    titlePrefix: "Your customers, your reviews, your documents.",
+    titleHighlight: "Handled by AI, steered by you.",
+    description:
+      "CTL designs and deploys AI agents for Moroccan retailers and manufacturers. Customer service in Darija, French and Arabic, Google review management, and automatic data entry into your ERP.",
+    primaryCta: "Book a discovery workshop",
+    secondaryCta: "See our references",
+  },
+  logos: {
+    title: "They trust us",
+  },
+  services: {
+    title: "Four services, one goal: free your teams from repetitive work.",
+    pageTitle: "Our services",
+    pageIntro:
+      "Each service starts from a concrete problem your teams face. We build the solution on your tools, then measure what it delivers.",
+    items: [
+      {
+        slug: "avis-google",
+        title: "Automated Google review management",
+        short: "A reply to every review, in your brand's voice, for every store.",
+        problem: "Your stores receive reviews every day. Many go unanswered and drag your rating down.",
+        solution:
+          "An AI agent replies to every Google review for every store, in your brand's voice, and alerts your teams to negative reviews.",
+        audienceLabel: "Who it's for",
+        audience: "Multi-store retailers: furniture, home appliances, DIY, retail.",
+        points: [
+          "A reply to every review, positive or negative",
+          "Tone and reply rules approved by your brand",
+          "Instant alert on negative reviews",
+          "Rating tracked store by store",
+        ],
+        cta: "See a demo on your stores",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "agent-service-client",
+        title: "AI customer service agent",
+        short: "An agent that answers your customers 24/7, in Darija, French, Arabic and English.",
+        problem: "Your teams spend the day answering the same questions about stock, prices and delivery.",
+        solution:
+          "An AI agent on your website, WhatsApp and Google Maps answers in Darija, French and Arabic, tracks orders and hands over to a person when needed.",
+        audienceLabel: "Proof",
+        audience: "Live at Electroplanet and Salidor, with a monthly performance report.",
+        points: [
+          "Available 24/7",
+          "Product advice, prices, credit and payment options",
+          "Order tracking and complaints",
+          "Hand-over to a human advisor",
+        ],
+        cta: "See our references",
+        ctaHref: "/references",
+      },
+      {
+        slug: "autoindex",
+        title: "Automatic indexing of financial documents (AutoIndex)",
+        short: "Invoices and purchase orders entered into your ERP automatically.",
+        problem: "Invoices, purchase orders and delivery notes are typed into the ERP by hand.",
+        solution:
+          "An agent picks up documents received by email or upload, extracts the data and sends it straight into your ERP (SAP, Sage, Odoo or other).",
+        audienceLabel: "Who it's for",
+        audience: "Finance departments and manufacturers with high document volumes.",
+        points: [
+          "Reads invoices, purchase orders and transaction notices",
+          "Checks the data before sending it",
+          "Integrates with your existing ERP",
+          "Less typing, fewer errors",
+        ],
+        cta: "Test it on your own documents",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "ateliers",
+        title: "AI discovery workshops",
+        short: "A workshop with your teams to find where AI will save you time.",
+        problem: "Your teams know AI can help, but not where to start.",
+        solution:
+          "A workshop with your employees to spot the tasks worth automating, then build the solutions with them, on the tool of their choice (n8n, Power Automate, SAP Joule).",
+        audienceLabel: "Format",
+        audience: "2 hours, on site or online. First workshop free.",
+        points: [
+          "Listening to your teams and their tasks",
+          "Spotting what AI can take over",
+          "Prioritizing the first use cases",
+          "Building with your teams, on your tools",
+        ],
+        cta: "Book a workshop",
+        ctaHref: "/ateliers",
+      },
+    ],
+  },
+  references: {
+    eyebrow: "REFERENCES",
+    title: "What our clients say",
+    pageIntro: "Projects live at Moroccan companies, reviewed every month.",
+    figuresTitle: "Results",
+    items: [
+      {
+        id: "electroplanet",
+        client: "Electroplanet",
+        sector: "Home appliance and electronics retail",
+        service: "AI customer service agent",
+        description:
+          "An AI customer service agent on the e-commerce site, backing up the call center. It advises customers, explains credit and payment options, and tracks orders.",
+        figures: ["10,000+ requests a month", "Replies in under 2 seconds", "24/7, in 4 languages"],
+        figuresApproved: approvals.electroplanetFigures,
+        logo: "/images/logos/electroplanet.png",
+      },
+      {
+        id: "salidor",
+        client: "Salidor",
+        sector: "Bedding, Moroccan brand since 1993",
+        service: "AI customer service agent",
+        description:
+          "Our first client. An AI agent on salidor.com advises customers on products, terms of sale and order tracking, with a performance report every month.",
+        figures: ["Nearly 900 visitors helped in a year", "3,800+ messages", "Subscription renewed"],
+        figuresApproved: approvals.salidorFigures,
+      },
+    ],
+  },
+  process: {
+    eyebrow: "METHOD",
+    title: "How we work",
+    steps: [
+      { title: "Discovery workshop", text: "We identify with your teams the tasks to automate." },
+      { title: "Prototype on your data", text: "You see the result before you commit." },
+      { title: "Deployment and follow-up", text: "Monthly performance report, continuous adjustments." },
+    ],
+  },
+  workshops: {
+    eyebrow: "WORKSHOPS",
+    title: "Your first AI workshop is free.",
+    intro:
+      "In 2 hours, with your teams, we spot the tasks AI can take over and choose the first use cases. No commitment.",
+    facts: ["2 hours", "With your teams", "On site or online", "No commitment"],
+    stepsTitle: "2 hours, 3 steps",
+    steps: [
+      { title: "Listen", text: "Your teams describe their repetitive tasks and what slows them down." },
+      { title: "Spot", text: "Together we identify what AI can take over." },
+      { title: "Prioritize", text: "We choose the first use cases by gain and ease." },
+    ],
+    afterTitle: "What happens after the workshop?",
+    afterText:
+      "We build the solutions with your teams, on the tool of their choice. Your employees leave with automations they understand and can keep improving.",
+    tools: ["n8n", "Power Automate", "SAP Joule"],
+    cta: "Book a workshop",
+  },
+  news: {
+    eyebrow: "NEWS",
+    title: "News",
+    intro: "Our projects, our talks and life at CTL.",
+    empty: "The first articles are coming soon.",
+  },
+  founder: {
+    name: "Mohamed Hamza Benthami",
+  },
+  finalCta: {
+    title: "A 2-hour workshop to find out what AI can do for you.",
+    button: "Book a slot",
+    contactLine: "contact@ctlsolution.org · +212 654 187 484 · Meknes",
+  },
+  about: {
+    ccisLine: "Guest speaker at the CCIS Rabat-Salé-Kénitra, certificate of honor.",
+    ccisLink: "Read the article",
+  },
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Arabic                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const ar: SiteContent = {
+  nav: {
+    services: "الخدمات",
+    references: "المراجع",
+    workshops: "الورشات",
+    news: "الأخبار",
+    about: "من نحن",
+    contact: "اتصل بنا",
+  },
+  common: {
+    eyebrowServices: "خدماتنا",
+    learnMore: "اعرف المزيد",
+    backToServices: "كل الخدمات",
+    backToNews: "كل الأخبار",
+    problem: "المشكلة",
+    solution: "ما نقوم به",
+    readArticle: "اقرأ المقال",
+    contactUs: "اتصل بنا",
+  },
+  hero: {
+    eyebrow: "وكلاء ذكاء اصطناعي للشركات المغربية",
+    titlePrefix: "عملاؤك، تقييماتك، وثائقك.",
+    titleHighlight: "يعالجها الذكاء الاصطناعي، وتبقى أنت المتحكم.",
+    description:
+      "تصمم CTL وتنشر وكلاء ذكاء اصطناعي للعلامات التجارية والمصنعين المغاربة: خدمة عملاء بالدارجة والفرنسية والعربية، إدارة تقييمات Google، وإدخال تلقائي للبيانات في نظام ERP الخاص بك.",
+    primaryCta: "احجز ورشة استكشافية",
+    secondaryCta: "شاهد مراجعنا",
+  },
+  logos: {
+    title: "يثقون بنا",
+  },
+  services: {
+    title: "أربع خدمات، هدف واحد: تحرير فرقك من المهام المتكررة.",
+    pageTitle: "خدماتنا",
+    pageIntro: "تنطلق كل خدمة من مشكلة ملموسة لدى فرقك. نبني الحل على أدواتك، ثم نقيس ما يحققه.",
+    items: [
+      {
+        slug: "avis-google",
+        title: "إدارة آلية لتقييمات Google",
+        short: "رد على كل تقييم، بأسلوب علامتك، لكل متجر.",
+        problem: "تتلقى متاجرك تقييمات كل يوم. كثير منها يبقى دون رد ويؤثر على تقييمك.",
+        solution:
+          "وكيل ذكاء اصطناعي يرد على كل تقييم Google لكل متجر، بأسلوب علامتك التجارية، وينبه فرقك إلى التقييمات السلبية.",
+        audienceLabel: "لمن",
+        audience: "العلامات متعددة المتاجر: الأثاث، الأجهزة المنزلية، الأدوات، التوزيع.",
+        points: [
+          "رد على كل تقييم، إيجابيا كان أو سلبيا",
+          "أسلوب وقواعد رد تعتمدها علامتك",
+          "تنبيه فوري عند التقييمات السلبية",
+          "متابعة التقييم لكل متجر",
+        ],
+        cta: "شاهد عرضا على متاجرك",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "agent-service-client",
+        title: "وكيل خدمة العملاء بالذكاء الاصطناعي",
+        short: "وكيل يجيب عملاءك على مدار الساعة، بالدارجة والفرنسية والعربية والإنجليزية.",
+        problem: "تقضي فرقك اليوم كله في الإجابة عن نفس الأسئلة حول المخزون والأسعار والتوصيل.",
+        solution:
+          "وكيل ذكاء اصطناعي على موقعك وواتساب وخرائط Google يجيب بالدارجة والفرنسية والعربية، يتابع الطلبات ويحيل إلى موظف عند الحاجة.",
+        audienceLabel: "الدليل",
+        audience: "يعمل لدى Electroplanet وSalidor، مع تقرير أداء شهري.",
+        points: [
+          "متاح على مدار الساعة طوال الأسبوع",
+          "نصائح حول المنتجات والأسعار والقروض وطرق الدفع",
+          "متابعة الطلبات والشكايات",
+          "تحويل إلى مستشار بشري",
+        ],
+        cta: "شاهد مراجعنا",
+        ctaHref: "/references",
+      },
+      {
+        slug: "autoindex",
+        title: "الفهرسة الآلية للوثائق المالية (AutoIndex)",
+        short: "إدخال الفواتير وأوامر الشراء تلقائيا في نظام ERP.",
+        problem: "تُدخل الفواتير وأوامر الشراء ووصولات التسليم يدويا في نظام ERP.",
+        solution:
+          "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو الإيداع، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP (SAP أو Sage أو Odoo أو غيرها).",
+        audienceLabel: "لمن",
+        audience: "الإدارات المالية والمصنعون ذوو الحجم الكبير من الوثائق.",
+        points: [
+          "قراءة الفواتير وأوامر الشراء وإشعارات العمليات",
+          "مراقبة البيانات قبل إرسالها",
+          "تكامل مع نظام ERP الحالي",
+          "إدخال أقل، أخطاء أقل",
+        ],
+        cta: "جرّبه على وثائقك",
+        ctaHref: "/contact",
+      },
+      {
+        slug: "ateliers",
+        title: "ورشات استكشاف الذكاء الاصطناعي",
+        short: "ورشة مع فرقك لمعرفة أين سيوفر لكم الذكاء الاصطناعي الوقت.",
+        problem: "تعرف فرقك أن الذكاء الاصطناعي يمكن أن يساعد، لكنها لا تعرف من أين تبدأ.",
+        solution:
+          "ورشة مع موظفيك لتحديد المهام القابلة للأتمتة، ثم بناء الحلول معهم على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
+        audienceLabel: "الصيغة",
+        audience: "ساعتان، حضوريا أو عن بعد. الورشة الأولى مجانية.",
+        points: [
+          "الاستماع إلى فرقك ومهامها",
+          "تحديد ما يمكن للذكاء الاصطناعي التكفل به",
+          "ترتيب أولويات حالات الاستخدام الأولى",
+          "البناء مع فرقك، على أدواتك",
+        ],
+        cta: "احجز ورشة",
+        ctaHref: "/ateliers",
+      },
+    ],
+  },
+  references: {
+    eyebrow: "المراجع",
+    title: "ماذا يقول عملاؤنا",
+    pageIntro: "مشاريع تعمل لدى شركات مغربية، وتُتابع كل شهر.",
+    figuresTitle: "النتائج",
+    items: [
+      {
+        id: "electroplanet",
+        client: "Electroplanet",
+        sector: "توزيع الأجهزة المنزلية والإلكترونيات",
+        service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
+        description:
+          "وكيل خدمة عملاء على موقع التجارة الإلكترونية، داعم لمركز الاتصال. ينصح العملاء، يشرح القروض وطرق الدفع، ويتابع الطلبات.",
+        figures: ["أكثر من 10 000 طلب شهريا", "رد في أقل من ثانيتين", "على مدار الساعة، بأربع لغات"],
+        figuresApproved: approvals.electroplanetFigures,
+        logo: "/images/logos/electroplanet.png",
+      },
+      {
+        id: "salidor",
+        client: "Salidor",
+        sector: "أفرشة، علامة مغربية منذ 1993",
+        service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
+        description:
+          "أول عملائنا. وكيل ذكاء اصطناعي على salidor.com ينصح العملاء حول المنتجات وشروط البيع ومتابعة الطلبات، مع تقرير أداء كل شهر.",
+        figures: ["قرابة 900 زائر في سنة", "أكثر من 3 800 رسالة", "تجديد الاشتراك"],
+        figuresApproved: approvals.salidorFigures,
+      },
+    ],
+  },
+  process: {
+    eyebrow: "المنهجية",
+    title: "كيف نعمل",
+    steps: [
+      { title: "ورشة استكشافية", text: "نحدد مع فرقك المهام التي يجب أتمتتها." },
+      { title: "نموذج أولي على بياناتك", text: "ترى النتيجة قبل أن تلتزم." },
+      { title: "النشر والمتابعة", text: "تقرير أداء شهري وتعديلات مستمرة." },
+    ],
+  },
+  workshops: {
+    eyebrow: "الورشات",
+    title: "ورشتك الأولى في الذكاء الاصطناعي مجانية.",
+    intro: "في ساعتين، ومع فرقك، نحدد المهام التي يمكن للذكاء الاصطناعي التكفل بها ونختار حالات الاستخدام الأولى. دون أي التزام.",
+    facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "دون التزام"],
+    stepsTitle: "ساعتان، 3 مراحل",
+    steps: [
+      { title: "الاستماع", text: "تصف فرقك مهامها المتكررة وما يبطئها." },
+      { title: "التحديد", text: "نحدد معا ما يمكن للذكاء الاصطناعي التكفل به." },
+      { title: "الترتيب", text: "نختار حالات الاستخدام الأولى حسب فائدتها وسهولتها." },
+    ],
+    afterTitle: "وماذا بعد الورشة؟",
+    afterText: "نبني الحلول مع فرقك على الأداة التي يختارونها. يغادر موظفوك بأتمتة يفهمونها ويستطيعون تطويرها.",
+    tools: ["n8n", "Power Automate", "SAP Joule"],
+    cta: "احجز ورشة",
+  },
+  news: {
+    eyebrow: "الأخبار",
+    title: "الأخبار",
+    intro: "مشاريعنا، مداخلاتنا، وحياة CTL.",
+    empty: "المقالات الأولى قريبا.",
+  },
+  founder: {
+    name: "محمد حمزة بنثامي",
+  },
+  finalCta: {
+    title: "ورشة من ساعتين لمعرفة ما يمكن للذكاء الاصطناعي أن يقدمه لك.",
+    button: "احجز موعدا",
+    contactLine: "contact@ctlsolution.org · +212 654 187 484 · مكناس",
+  },
+  about: {
+    ccisLine: "متحدث ضيف في غرفة التجارة والصناعة والخدمات لجهة الرباط-سلا-القنيطرة، شهادة تقدير.",
+    ccisLink: "اقرأ المقال",
+  },
+}
+
+export const siteContent: Record<Language, SiteContent> = { fr, en, ar }
+
+/* -------------------------------------------------------------------------- */
+/*  News articles                                                              */
+/*                                                                             */
+/*  Articles are written in French. Set `published: true` only once the       */
+/*  missing details are filled in and the client has agreed in writing.        */
+/* -------------------------------------------------------------------------- */
+
+export const articles: ArticleCopy[] = [
+  {
+    slug: "ccis-rabat-sale-kenitra",
+    published: true,
+    date: "",
+    tag: "Intervention",
+    title: "CTL invitée par la CCIS Rabat-Salé-Kénitra pour encourager les jeunes à entreprendre",
+    excerpt:
+      "Mohamed Hamza Benthami, fondateur de CTL, a partagé son parcours devant les membres de la Chambre et a reçu un certificat d'honneur.",
+    paragraphs: [
+      "Mohamed Hamza Benthami, fondateur et CEO de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK) lors d'un événement consacré à l'entrepreneuriat des jeunes.",
+      "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
+      "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
+    ],
+  },
+  {
+    slug: "salidor-premier-client",
+    published: false,
+    date: "",
+    tag: "Projet client",
+    title: "Salidor, notre premier client",
+    excerpt: "Un agent IA de service client sur salidor.com, en ligne depuis septembre 2025.",
+    paragraphs: [
+      "Salidor, marque marocaine de literie depuis 1993, a été le premier client de CTL. Après la signature, nous avons conçu et mis en ligne un agent IA de service client sur salidor.com.",
+    ],
+    bullets: {
+      intro: "L'agent en bref :",
+      items: [
+        "Disponible 24h/24 sur toutes les pages du site",
+        "Message d'accueil proactif : « Besoin d'une réponse rapide ? »",
+        "Conseil produit, conditions de vente et suivi de commande",
+        "Rapport de performance envoyé chaque mois",
+      ],
+    },
+    closing:
+      "En un an : près de 900 visiteurs accompagnés, plus de 3 800 messages échangés, des réponses en moins de 2 secondes. Salidor a renouvelé son abonnement.",
+  },
+  {
+    slug: "electroplanet-deuxieme-client",
+    published: false,
+    date: "",
+    tag: "Projet client",
+    title: "Electroplanet, notre deuxième client",
+    excerpt: "Un agent IA de service client sur le site e-commerce d'Electroplanet, 24h/24 et en 4 langues.",
+    paragraphs: [
+      "Après Salidor, Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, a choisi CTL. Après la signature, nous avons conçu et mis en ligne un agent IA de service client sur le site e-commerce d'Electroplanet.",
+    ],
+    bullets: {
+      intro: "L'agent en bref :",
+      items: [
+        "Disponible 24h/24 et 7j/7, en relais du centre d'appel",
+        "Répond en français, darija, arabe et anglais",
+        "Recommande des produits selon le besoin et le budget, avec les prix",
+        "Explique le crédit, les moyens de paiement et oriente vers le bon magasin",
+        "Suit les commandes et accompagne les réclamations",
+      ],
+    },
+    closing:
+      "Chaque mois : plus de 10 000 demandes clients prises en charge, près de 80 000 messages échangés, des réponses en moins de 2 secondes.",
+  },
+  {
+    slug: "ena-meknes",
+    published: false,
+    date: "",
+    tag: "Projet",
+    title: "L'École nationale d'agriculture de Meknès fait confiance à CTL",
+    excerpt: "Un site web conçu et livré en s'appuyant sur des outils d'IA.",
+    paragraphs: [
+      "Troisième projet pour CTL : des membres de l'École nationale d'agriculture de Meknès nous ont confié le développement d'un site web. Nous l'avons conçu et livré en nous appuyant sur des outils d'IA.",
+    ],
+    bullets: {
+      intro: "Ce que l'IA a apporté :",
+      items: [
+        "Un développement plus rapide, de la maquette à la mise en ligne",
+        "Un design moderne et adapté au mobile",
+        "Des contenus rédigés et structurés plus vite",
+      ],
+    },
+  },
+]
+
+export const publishedArticles = articles
+  .filter((article) => article.published)
+  .sort((a, b) => b.date.localeCompare(a.date))

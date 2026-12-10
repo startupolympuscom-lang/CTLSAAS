@@ -202,7 +202,7 @@ export default function ContactPageClient() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-moroccan-charcoal">{t.common.email}</h3>
-                      <p className="text-gray-600">admin@ctlrhadd.com</p>
+                      <p className="text-gray-600">contact@ctlsolution.org</p>
                     </div>
                   </div>
 

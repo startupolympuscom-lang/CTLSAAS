@@ -6,19 +6,18 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Menu, X, Phone } from "lucide-react"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { useLanguage } from "@/lib/language-context"
+import { useSiteContent } from "@/lib/use-site-content"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
-  const { t } = useLanguage()
+  const { c } = useSiteContent()
 
   const navItems = [
-    { href: "/", label: t.nav.home },
-    { href: "/about", label: t.nav.about },
-    { href: "/product", label: t.nav.products },
-    { href: "/corp-digital-transformation", label: t.nav.digitalTransformation },
-    { href: "/csr", label: t.nav.csr },
-    { href: "/blog", label: "Blog" },
+    { href: "/services", label: c.nav.services },
+    { href: "/references", label: c.nav.references },
+    { href: "/ateliers", label: c.nav.workshops },
+    { href: "/actualites", label: c.nav.news },
+    { href: "/about", label: c.nav.about },
   ]
 
   return (
@@ -72,12 +71,6 @@ export function Navigation() {
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-2 lg:gap-3">
             <LanguageSwitcher />
-            <Link
-              href="/dashboard"
-              className="whitespace-nowrap text-sm lg:text-base font-semibold text-moroccan-charcoal transition-colors hover:text-primary"
-            >
-              {t.nav.clientSpace}
-            </Link>
             <Button
               asChild
               variant="nav-contact"
@@ -88,7 +81,7 @@ export function Navigation() {
             >
               <Link href="/contact" className="flex items-center space-x-2 font-bold" itemProp="url">
                 <Phone className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
-                <span itemProp="name">{t.common.contact}</span>
+                <span itemProp="name">{c.nav.contact}</span>
               </Link>
             </Button>
           </div>
@@ -141,20 +134,9 @@ export function Navigation() {
                   <span itemProp="name">{item.label}</span>
                 </Link>
               ))}
-              <Link
-                href="/dashboard"
-                className="block px-3 py-3 text-moroccan-charcoal hover:text-primary transition-all duration-300 
-                       font-semibold text-lg rounded-lg hover:bg-white/10 transform hover:translate-x-2
-                       animate-in fade-in-0 slide-in-from-left-2"
-                style={{ animationDelay: `${navItems.length * 50}ms` }}
-                onClick={() => setIsOpen(false)}
-                role="menuitem"
-              >
-                {t.nav.clientSpace}
-              </Link>
               <div
                 className="px-3 py-2 animate-in fade-in-0 slide-in-from-left-2"
-                style={{ animationDelay: `${(navItems.length + 1) * 50}ms` }}
+                style={{ animationDelay: `${navItems.length * 50}ms` }}
               >
                 <Button
                   asChild
@@ -164,7 +146,7 @@ export function Navigation() {
                 >
                   <Link href="/contact" className="flex items-center justify-center space-x-2" role="menuitem">
                     <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>{t.common.contact}</span>
+                    <span>{c.nav.contact}</span>
                   </Link>
                 </Button>
               </div>

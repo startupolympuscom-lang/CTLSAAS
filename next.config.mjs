@@ -9,6 +9,12 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: "/product", destination: "/services", permanent: true },
+      { source: "/blog", destination: "/actualites", permanent: false },
+    ]
+  },
 }
 
 export default nextConfig
