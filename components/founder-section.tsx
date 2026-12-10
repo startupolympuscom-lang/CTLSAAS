@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { Quote, User } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
@@ -42,7 +43,12 @@ export function FounderSection() {
               <div>
                 <p className="font-bold text-moroccan-charcoal">{t.home.founderName}</p>
                 <p className="text-sm font-semibold text-moroccan-yellow">{t.home.founderTitle}</p>
-                <p className="mt-1 text-sm text-gray-500">{t.home.founderContext}</p>
+                <Link
+                  href="/actualites/ccis-rabat-sale-kenitra"
+                  className="mt-1 block text-sm text-gray-500 underline decoration-moroccan-yellow decoration-2 underline-offset-4 hover:text-ctl-black"
+                >
+                  {t.home.founderContext}
+                </Link>
               </div>
             </div>
           </div>
@@ -53,7 +59,7 @@ export function FounderSection() {
             <div className="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full border border-moroccan-charcoal/10" aria-hidden="true" />
             <Image
               src="/images/hamza-benthami-original.png"
-              alt="Hamza Benthami, CTL Founder & CEO"
+              alt="Mohamed Hamza Benthami, fondateur de CTL, à la CCIS Rabat-Salé-Kénitra"
               fill
               className="object-cover object-[center_85%]"
             />

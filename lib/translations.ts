@@ -481,8 +481,8 @@ export const translations: Record<Language, Translations> = {
         "J'ai créé CTL à Meknès pour que les entreprises marocaines profitent de l'IA sans dépendre d'outils pensés ailleurs. Nous construisons avec vos équipes, sur vos outils, et",
       founderQuoteHighlight: "nous mesurons ce que cela rapporte.",
       founderName: "Mohamed Hamza Benthami",
-      founderTitle: "Fondateur & CEO de CTL",
-      founderContext: "Expert en Intelligence Artificielle et Transformation Digitale",
+      founderTitle: "Fondateur",
+      founderContext: "Propos tenus lors de son intervention à la CCIS Rabat-Salé-Kénitra.",
       readyToStart: "Prêt à Commencer ?",
       readyToStartDescription:
         "Contactez-nous pour une consultation initiale gratuite et découvrez comment l'équipe CTL peut transformer votre entreprise.",
@@ -510,7 +510,7 @@ export const translations: Record<Language, Translations> = {
       values: "Nos Valeurs",
       valuesDescription:
         "Nous priorisons l'intégrité, l'innovation et le partenariat—créant de la technologie et des insights qui améliorent la collaboration humaine et autonomisent les organisations à prospérer.",
-      ceoWordTitle: "Un Mot de Notre PDG",
+      ceoWordTitle: "Le mot du fondateur",
       ceoQuote:
         "La transformation numérique transcende la technologie ; elle se concentre sur le déverrouillage du potentiel humain. Chez CTL, nous créons des solutions pratiques et accessibles qui favorisent le progrès. En contribuant à Maroc Digital 2030, nous visons à aider à façonner un Maroc moderne, connecté et centré sur l'humain.",
       corePrinciplesTitle: "Nos Principes Fondamentaux",
@@ -981,8 +981,8 @@ export const translations: Record<Language, Translations> = {
         "أسست CTL في مكناس لكي تستفيد الشركات المغربية من الذكاء الاصطناعي دون الاعتماد على أدوات صُممت في مكان آخر. نبني مع فرقكم، على أدواتكم،",
       founderQuoteHighlight: "ونقيس ما يحققه ذلك.",
       founderName: "محمد حمزة بنثامي",
-      founderTitle: "المؤسس والرئيس التنفيذي لشركة CTL",
-      founderContext: "خبير في الذكاء الاصطناعي والتحول الرقمي",
+      founderTitle: "المؤسس",
+      founderContext: "من مداخلته في غرفة التجارة والصناعة والخدمات لجهة الرباط-سلا-القنيطرة.",
       readyToStart: "مستعد للبدء؟",
       readyToStartDescription: "اتصل بنا للحصول على استشارة أولية مجانية واكتشف كيف يمكن لفريق CTL تحويل عملك.",
       getFreeConsultation: "احصل على استشارتك المجانية",
@@ -1009,7 +1009,7 @@ export const translations: Record<Language, Translations> = {
       values: "قيمنا",
       valuesDescription:
         "نعطي الأولوية للنزاهة والابتكار والشراكة—إنشاء التكنولوجيا والرؤى التي تعزز التعاون البشري ��تمكن المنظمات من الازدهار.",
-      ceoWordTitle: "كلمة من رئيسنا التنفيذي",
+      ceoWordTitle: "كلمة المؤسس",
       ceoQuote:
         "التحول الرقمي يتجاوز التكنولوجيا؛ إنه يركز على إطلاق العنان للإمكانات البشرية. في CTL، نبتكر حلولًا عملية ومتاحة تدفع التقدم. من خلال المساهمة في المغرب الرقمي 2030، نهدف إلى المساعدة في تشكيل مغرب حديث، متصل، ومتمحور حول الإنسان.",
       corePrinciplesTitle: "مبادئنا الأساسية",
@@ -1457,8 +1457,8 @@ export const translations: Record<Language, Translations> = {
         "I founded CTL in Meknes so that Moroccan companies can benefit from AI without depending on tools designed elsewhere. We build with your teams, on your tools, and",
       founderQuoteHighlight: "we measure what it delivers.",
       founderName: "Mohamed Hamza Benthami",
-      founderTitle: "Founder & CEO of CTL",
-      founderContext: "AI & Digital Transformation Expert",
+      founderTitle: "Founder",
+      founderContext: "From his talk at the CCIS Rabat-Salé-Kénitra.",
       readyToStart: "Ready to Get Started?",
       readyToStartDescription:
         "Contact us for a free initial consultation and discover how the CTL team can transform your business.",
@@ -1486,7 +1486,7 @@ export const translations: Record<Language, Translations> = {
       values: "Our Values",
       valuesDescription:
         "We prioritize integrity, innovation, and partnership—creating technology and insights that enhance human collaboration and empower organizations to thrive.",
-      ceoWordTitle: "A Word from Our CEO",
+      ceoWordTitle: "A word from the founder",
       ceoQuote:
         "Digital transformation transcends technology; it focuses on unlocking human potential. At CTL, we create practical, accessible solutions that drive progress. By contributing to Morocco Digital 2030, we aim to help shape a modern, connected, and human-centered Morocco.",
       corePrinciplesTitle: "Our Core Principles",

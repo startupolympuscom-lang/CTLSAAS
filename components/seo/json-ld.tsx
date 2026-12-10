@@ -58,7 +58,7 @@ export const organizationSchema = {
   founder: {
     "@type": "Person" as const,
     name: "Mohamed Hamza Benthami",
-    jobTitle: "CEO & Founder",
+    jobTitle: "Founder",
   },
   foundingDate: "2024",
   numberOfEmployees: {

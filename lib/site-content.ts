@@ -226,9 +226,9 @@ const fr = {
     eyebrow: "MÉTHODE",
     title: "Comment on travaille",
     steps: [
-      { title: "Atelier découverte", text: "On identifie avec vos équipes les tâches à automatiser." },
-      { title: "Prototype sur vos données", text: "Vous voyez le résultat avant de vous engager." },
-      { title: "Déploiement et suivi", text: "Rapport mensuel de performance, ajustements continus." },
+      { title: "Atelier découverte (2 h)", text: "Vos équipes repèrent les tâches à confier à l'IA. Vous repartez avec 2 à 3 scénarios notés et un plan d'action." },
+      { title: "Prototype du premier cas", text: "Nous construisons le scénario prioritaire avec vos équipes, sur vos données et l'outil de leur choix. Vous voyez le résultat avant de vous engager." },
+      { title: "Déploiement et mesure", text: "Mise en production, mesure du temps gagné dans un rapport mensuel, puis passage au scénario suivant." },
     ],
   },
   workshops: {
@@ -239,9 +239,9 @@ const fr = {
     facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement"],
     stepsTitle: "2 heures, 3 étapes",
     steps: [
-      { title: "Écouter", text: "Vos équipes décrivent leurs tâches répétitives et ce qui les ralentit." },
-      { title: "Repérer", text: "Nous identifions ensemble ce que l'IA peut prendre en charge." },
-      { title: "Prioriser", text: "Nous choisissons les premiers cas d'usage, selon leur gain et leur facilité." },
+      { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot ou d'une automatisation classique." },
+      { title: "Repérer", text: "Avec les cartes d'idéation, vos équipes listent les tâches où elles perdent le plus de temps." },
+      { title: "Noter et prioriser", text: "Niveau d'autonomie, note sur 4 critères, puis choix du premier cas à prototyper." },
     ],
     afterTitle: "Et après l'atelier ?",
     afterText:
@@ -431,9 +431,9 @@ const en: SiteContent = {
     eyebrow: "METHOD",
     title: "How we work",
     steps: [
-      { title: "Discovery workshop", text: "We identify with your teams the tasks to automate." },
-      { title: "Prototype on your data", text: "You see the result before you commit." },
-      { title: "Deployment and follow-up", text: "Monthly performance report, continuous adjustments." },
+      { title: "Discovery workshop (2 h)", text: "Your teams spot the tasks to hand over to AI. You leave with 2 to 3 scored scenarios and an action plan." },
+      { title: "Prototype the first case", text: "We build the top-priority scenario with your teams, on your data and the tool they choose. You see the result before you commit." },
+      { title: "Deployment and measurement", text: "Go live, measure the time saved in a monthly report, then move on to the next scenario." },
     ],
   },
   workshops: {
@@ -444,9 +444,9 @@ const en: SiteContent = {
     facts: ["2 hours", "With your teams", "On site or online", "No commitment"],
     stepsTitle: "2 hours, 3 steps",
     steps: [
-      { title: "Listen", text: "Your teams describe their repetitive tasks and what slows them down." },
-      { title: "Spot", text: "Together we identify what AI can take over." },
-      { title: "Prioritize", text: "We choose the first use cases by gain and ease." },
+      { title: "Understand", text: "What an AI agent is, and how it differs from a chatbot or a classic automation." },
+      { title: "Spot", text: "With the ideation cards, your teams list the tasks where they lose the most time." },
+      { title: "Score and prioritize", text: "Autonomy level, a score on 4 criteria, then the first case to prototype." },
     ],
     afterTitle: "What happens after the workshop?",
     afterText:
@@ -633,9 +633,9 @@ const ar: SiteContent = {
     eyebrow: "المنهجية",
     title: "كيف نعمل",
     steps: [
-      { title: "ورشة استكشافية", text: "نحدد مع فرقك المهام التي يجب أتمتتها." },
-      { title: "نموذج أولي على بياناتك", text: "ترى النتيجة قبل أن تلتزم." },
-      { title: "النشر والمتابعة", text: "تقرير أداء شهري وتعديلات مستمرة." },
+      { title: "ورشة استكشافية (ساعتان)", text: "تحدد فرقك المهام التي يمكن إسنادها للذكاء الاصطناعي. وتغادر بـ2 إلى 3 سيناريوهات مقيّمة وخطة عمل." },
+      { title: "نموذج أولي للحالة الأولى", text: "نبني السيناريو ذا الأولوية مع فرقك، على بياناتك وبالأداة التي يختارونها. ترى النتيجة قبل أن تلتزم." },
+      { title: "النشر والقياس", text: "التشغيل الفعلي، وقياس الوقت الموفر في تقرير شهري، ثم الانتقال إلى السيناريو التالي." },
     ],
   },
   workshops: {
@@ -645,9 +645,9 @@ const ar: SiteContent = {
     facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "دون التزام"],
     stepsTitle: "ساعتان، 3 مراحل",
     steps: [
-      { title: "الاستماع", text: "تصف فرقك مهامها المتكررة وما يبطئها." },
-      { title: "التحديد", text: "نحدد معا ما يمكن للذكاء الاصطناعي التكفل به." },
-      { title: "الترتيب", text: "نختار حالات الاستخدام الأولى حسب فائدتها وسهولتها." },
+      { title: "الفهم", text: "ما هو الوكيل الذكي، وما الذي يميزه عن روبوت المحادثة أو الأتمتة التقليدية." },
+      { title: "التحديد", text: "بفضل بطاقات توليد الأفكار، تحدد فرقك المهام التي تضيع فيها أكبر وقت." },
+      { title: "التقييم والترتيب", text: "مستوى الاستقلالية، وتقييم على 4 معايير، ثم اختيار الحالة الأولى للنموذج الأولي." },
     ],
     afterTitle: "وماذا بعد الورشة؟",
     afterText: "نبني الحلول مع فرقك على الأداة التي يختارونها. يغادر موظفوك بأتمتة يفهمونها ويستطيعون تطويرها.",
@@ -693,7 +693,7 @@ export const articles: ArticleCopy[] = [
     excerpt:
       "Mohamed Hamza Benthami, fondateur de CTL, a partagé son parcours devant les membres de la Chambre et a reçu un certificat d'honneur.",
     paragraphs: [
-      "Mohamed Hamza Benthami, fondateur et CEO de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK) lors d'un événement consacré à l'entrepreneuriat des jeunes.",
+      "Mohamed Hamza Benthami, fondateur de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK) lors d'un événement consacré à l'entrepreneuriat des jeunes.",
       "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
       "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
     ],

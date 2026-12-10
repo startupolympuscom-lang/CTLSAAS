@@ -83,7 +83,7 @@ export default function AboutPageClient() {
               <div className="relative">
                 <Image
                   src="/images/hamza-benthami-original.png"
-                  alt="Mohamed Hamza Benthami, CTL CEO"
+                  alt="Mohamed Hamza Benthami, fondateur de CTL"
                   width={450}
                   height={450}
                   className="rounded-2xl shadow-xl object-cover aspect-square object-[center_85%]"
