@@ -54,14 +54,15 @@ export function FounderSection() {
           </div>
 
           {/* Photo panel */}
-          <div className="relative min-h-[320px] bg-moroccan-yellow lg:min-h-0">
+          <div className="relative aspect-[569/509] overflow-hidden bg-moroccan-yellow">
             <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-moroccan-charcoal/10" aria-hidden="true" />
             <div className="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full border border-moroccan-charcoal/10" aria-hidden="true" />
             <Image
               src="/images/hamza-benthami-original.png"
               alt="Mohamed Hamza Benthami, fondateur de CTL, à la CCIS Rabat-Salé-Kénitra"
               fill
-              className="object-cover object-[center_85%]"
+              className="object-cover object-top"
+              sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
         </div>
