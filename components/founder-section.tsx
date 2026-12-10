@@ -30,7 +30,7 @@ export function FounderSection() {
           {/* Quote card */}
           <div className="relative bg-white p-10 lg:p-14 flex flex-col justify-center">
             <Quote className="h-10 w-10 text-moroccan-yellow" aria-hidden="true" />
-            <blockquote className="mt-6 text-2xl lg:text-3xl font-display font-bold text-moroccan-charcoal leading-snug text-balance">
+            <blockquote className="mt-6 text-xl lg:text-2xl font-display font-bold text-moroccan-charcoal leading-snug text-balance">
               {t.home.founderQuote} <span className="text-moroccan-yellow">{t.home.founderQuoteHighlight}</span>
             </blockquote>
             <div className="mt-8 h-0.5 w-16 bg-moroccan-yellow" aria-hidden="true" />
