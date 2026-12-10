@@ -1,84 +1,256 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Check, FileText, Mail, Play, RotateCcw } from "lucide-react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import { Check, Mail, Play, RotateCcw } from "lucide-react"
 import type { InvoiceField } from "@/lib/experience-content"
+
+type Phase = "idle" | "scanning" | "reading" | "done"
+
+/** Paper texture for the scanned page (fine grain). */
+const grain =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")"
+
+/** A value printed on the paper; outlined and numbered once Neo has found it. */
+function F({
+  i,
+  children,
+  found,
+  hovered,
+  onHover,
+}: {
+  i: number
+  children: ReactNode
+  found: number
+  hovered: number | null
+  onHover: (i: number | null) => void
+}) {
+  const on = i < found
+  return (
+    <span
+      onMouseEnter={() => on && onHover(i)}
+      onMouseLeave={() => onHover(null)}
+      className={`relative inline-block rounded-[3px] px-0.5 transition-all duration-300 ${
+        on ? `outline outline-2 outline-ctl-yellow ${hovered === i ? "bg-ctl-yellow/60" : "bg-ctl-yellow/30"}` : ""
+      }`}
+    >
+      {children}
+      {on && (
+        <span className="animate-ctl-pop absolute -left-2.5 -top-2.5 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-ctl-black font-sans text-[9px] font-bold not-italic text-ctl-yellow">
+          {i + 1}
+        </span>
+      )}
+    </span>
+  )
+}
 
 export function AutoIndexDemo({
   fields,
   labels,
 }: {
   fields: InvoiceField[]
-  labels: { document: string; run: string; running: string; done: string; reset: string; erpTitle: string; inbox: string }
+  labels: {
+    document: string
+    run: string
+    running: string
+    done: string
+    reset: string
+    erpTitle: string
+    inbox: string
+    steps: string[]
+  }
 }) {
-  const [phase, setPhase] = useState<"idle" | "running" | "done">("idle")
-  const [extracted, setExtracted] = useState(0)
+  const [phase, setPhase] = useState<Phase>("idle")
+  const [found, setFound] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
   const timers = useRef<number[]>([])
 
   useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
 
   const run = () => {
     timers.current.forEach(window.clearTimeout)
-    setPhase("running")
-    setExtracted(0)
-    fields.forEach((_, i) => {
-      timers.current.push(window.setTimeout(() => setExtracted(i + 1), 500 + i * 320))
-    })
-    timers.current.push(window.setTimeout(() => setPhase("done"), 600 + fields.length * 320))
+    timers.current = []
+    setFound(0)
+    setPhase("scanning")
+    timers.current.push(window.setTimeout(() => setPhase("reading"), 1600))
+    fields.forEach((_, i) => timers.current.push(window.setTimeout(() => setFound(i + 1), 1900 + i * 420)))
+    timers.current.push(window.setTimeout(() => setPhase("done"), 2100 + fields.length * 420))
   }
 
   const reset = () => {
     timers.current.forEach(window.clearTimeout)
     setPhase("idle")
-    setExtracted(0)
+    setFound(0)
   }
 
+  const stepReached = [phase !== "idle", phase === "reading" || phase === "done", found > 0, phase === "done"]
+
+  const fp = { found, hovered, onHover: setHovered }
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      {/* Incoming document */}
+    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.05fr_1fr]">
+      {/* Scanned paper invoice */}
       <div>
         <div className="flex items-center gap-2 text-sm text-white/60">
           <Mail className="h-4 w-4 text-ctl-yellow" />
           {labels.inbox}
-        </div>
-        <div className="relative mt-3 overflow-hidden rounded-3xl bg-white p-7 text-ctl-black shadow-2xl" dir="ltr">
-          {phase === "running" && (
-            <div className="animate-ctl-scan pointer-events-none absolute inset-x-0 h-16 -translate-y-1/2 bg-gradient-to-b from-transparent via-ctl-yellow/50 to-transparent" />
-          )}
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="font-display text-2xl font-bold">FACTURE</p>
-              <p className="text-sm text-black/50">{labels.document}</p>
-            </div>
-            <FileText className="h-8 w-8 text-black/20" />
-          </div>
-          <dl className="mt-6 space-y-2.5 text-sm">
-            {fields.map((f, i) => (
-              <div
-                key={f.label}
-                className={`flex justify-between gap-4 rounded-lg px-2 py-1 transition-colors duration-300 ${
-                  i < extracted ? "bg-ctl-yellow/30" : ""
-                }`}
-              >
-                <dt className="text-black/55">{f.label}</dt>
-                <dd className="font-semibold text-end">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <span className="ms-auto rounded-md border border-white/15 px-2 py-0.5 font-mono text-[11px] text-white/50">scan_0418.pdf</span>
         </div>
 
-        <div className="mt-5">
+        {/* Scanner bed: dark edges like a real scan */}
+        <div className="relative mt-3 overflow-hidden rounded-xl bg-[#1d1d1d] p-3 sm:p-4" dir="ltr">
+          <div
+            className="relative origin-center -rotate-[1.2deg] bg-[#f7f5ef] px-5 py-6 text-[#1f1f1f] shadow-[0_0_0_1px_rgba(0,0,0,0.25),6px_8px_0_-2px_rgba(0,0,0,0.35)] sm:px-8 sm:py-8"
+            style={{ backgroundImage: grain, fontFamily: "Arial, Helvetica, sans-serif", textShadow: "0 0 0.6px rgba(0,0,0,0.55)" }}
+            aria-label={labels.document}
+          >
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 text-[10.5px] leading-snug sm:text-[12px]">
+              <div>
+                <p className="text-[13px] font-bold sm:text-[15px]">
+                  <F i={0} {...fp}>ATLAS DISTRIBUTION SARL</F>
+                </p>
+                <p>Fournitures de bureau et consommables</p>
+                <p>Zone industrielle, lot 47 – Meknès</p>
+                <p className="mt-1 text-[9.5px] text-[#444] sm:text-[10.5px]">ICE 001526789000045 · RC 41235 · IF 50123456</p>
+              </div>
+              <div className="text-end">
+                <p className="text-[22px] font-black tracking-tight sm:text-[28px]">FACTURE</p>
+                <p className="font-bold">
+                  N° <F i={1} {...fp}>FA-2026-0418</F>
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-start justify-between gap-4 text-[10.5px] leading-snug sm:text-[12px]">
+              <div>
+                <p className="text-[#555]">Facturé à :</p>
+                <p className="font-bold">MAISON ATLAS SARL</p>
+                <p>Avenue des FAR – Meknès</p>
+              </div>
+              <table className="text-[10.5px] sm:text-[12px]">
+                <tbody>
+                  <tr>
+                    <td className="pe-3 text-end text-[#555]">Date :</td>
+                    <td className="font-bold">
+                      <F i={2} {...fp}>12/11/2026</F>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pe-3 pt-1 text-end text-[#555]">Votre BC :</td>
+                    <td className="pt-1 font-bold">
+                      <F i={3} {...fp}>BC-7731</F>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pe-3 pt-1 text-end text-[#555]">Échéance :</td>
+                    <td className="pt-1">30 jours</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Lines */}
+            <table className="mt-5 w-full text-[10px] sm:text-[11.5px]">
+              <thead>
+                <tr className="border-b-2 border-[#1f1f1f] text-start italic">
+                  <th className="pb-1 text-start font-bold">Désignation</th>
+                  <th className="pb-1 text-end font-bold">Qté</th>
+                  <th className="pb-1 text-end font-bold">P.U. HT</th>
+                  <th className="pb-1 text-end font-bold">Montant HT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="pt-2">Ramettes papier A4 80 g (carton de 5)</td>
+                  <td className="pt-2 text-end">40</td>
+                  <td className="pt-2 text-end">265,00</td>
+                  <td className="pt-2 text-end">10 600,00</td>
+                </tr>
+                <tr>
+                  <td className="pt-1">Cartouches toner noir</td>
+                  <td className="pt-1 text-end">12</td>
+                  <td className="pt-1 text-end">650,00</td>
+                  <td className="pt-1 text-end">7 800,00</td>
+                </tr>
+              </tbody>
+            </table>
+
+            {/* Totals */}
+            <div className="mt-5 flex justify-end">
+              <table className="text-[10.5px] sm:text-[12px]">
+                <tbody>
+                  <tr>
+                    <td className="pe-4 text-end">Total HT :</td>
+                    <td className="text-end font-bold">
+                      <F i={4} {...fp}>18 400,00</F>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="pe-4 pt-1.5 text-end">TVA 20 % :</td>
+                    <td className="pt-1.5 text-end font-bold">
+                      <F i={5} {...fp}>3 680,00</F>
+                    </td>
+                  </tr>
+                  <tr className="text-[12px] sm:text-[14px]">
+                    <td className="pe-4 pt-1.5 text-end font-bold">Total TTC (MAD) :</td>
+                    <td className="pt-1.5 text-end font-black">
+                      <F i={6} {...fp}>22 080,00</F>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-5 text-[9.5px] leading-snug sm:text-[11px]">
+              Arrêtée la présente facture à la somme de :{" "}
+              <span className="font-bold">vingt-deux mille quatre-vingts dirhams TTC.</span>
+            </p>
+
+            {/* Stamp + signature */}
+            <div className="relative mt-3 h-16 sm:h-20">
+              <svg viewBox="0 0 120 120" className="absolute bottom-0 end-24 h-16 w-16 rotate-[14deg] opacity-75 sm:h-20 sm:w-20" aria-hidden="true">
+                <defs>
+                  <path id="stamp-arc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#2b4aa8" strokeWidth="3" />
+                <circle cx="60" cy="60" r="34" fill="none" stroke="#2b4aa8" strokeWidth="1.5" />
+                <text fill="#2b4aa8" fontSize="11.5" fontWeight="700" fontFamily="Arial" letterSpacing="1.5">
+                  <textPath href="#stamp-arc">ATLAS DISTRIBUTION · MEKNÈS ·</textPath>
+                </text>
+                <text x="60" y="64" textAnchor="middle" fill="#2b4aa8" fontSize="12" fontWeight="700" fontFamily="Arial">
+                  SARL
+                </text>
+              </svg>
+              <svg viewBox="0 0 140 50" className="absolute bottom-1 end-2 h-10 w-28 sm:h-12 sm:w-32" aria-hidden="true">
+                <path
+                  d="M4 34 C 18 6, 26 44, 36 26 S 52 10, 58 30 C 62 42, 70 16, 82 22 S 98 40, 108 18 C 112 10, 120 30, 136 20"
+                  fill="none"
+                  stroke="#1c2a63"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            {/* Scan light */}
+            {phase === "scanning" && (
+              <div className="animate-ctl-scan pointer-events-none absolute inset-x-0 h-20 -translate-y-1/2 bg-gradient-to-b from-transparent via-ctl-yellow/45 to-transparent" />
+            )}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           {phase === "idle" && (
             <button
               type="button"
               onClick={run}
-              className="inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-6 py-3 font-bold text-ctl-black hover:-translate-y-0.5 transition-transform"
+              className="inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-6 py-3 font-bold text-ctl-black transition-transform hover:-translate-y-0.5"
             >
               <Play className="h-4 w-4" />
               {labels.run}
             </button>
           )}
-          {phase === "running" && <p className="py-3 font-semibold text-ctl-yellow">{labels.running}</p>}
+          {(phase === "scanning" || phase === "reading") && <p className="py-3 font-semibold text-ctl-yellow">{labels.running}</p>}
           {phase === "done" && (
             <button
               type="button"
@@ -89,41 +261,70 @@ export function AutoIndexDemo({
               {labels.reset}
             </button>
           )}
+          <span className="text-sm text-white/45">{labels.document}</span>
         </div>
       </div>
 
-      {/* ERP screen */}
-      <div className="rounded-3xl border border-white/10 bg-ctl-charcoal p-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <p className="font-semibold text-white">{labels.erpTitle}</p>
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-ctl-yellow" />
-          </span>
-        </div>
-        <ul className="mt-4 space-y-2" dir="ltr">
-          {fields.map((f, i) => (
-            <li
-              key={f.label}
-              className={`flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm transition-all duration-500 ${
-                i < extracted ? "bg-white/10 opacity-100 translate-x-0" : "bg-white/[0.03] opacity-40"
-              }`}
-            >
-              <span className="text-white/60">{f.label}</span>
-              <span className="flex items-center gap-2 font-mono text-white">
-                {i < extracted ? f.value : "—"}
-                {i < extracted && <Check className="h-4 w-4 text-emerald-400" />}
-              </span>
+      {/* Pipeline + ERP screen */}
+      <div>
+        <ol className="grid grid-cols-4 gap-2">
+          {labels.steps.map((step, i) => (
+            <li key={step}>
+              <div className={`h-1.5 rounded-full transition-colors duration-500 ${stepReached[i] ? "bg-ctl-yellow" : "bg-white/10"}`} />
+              <p className={`mt-2 flex items-start gap-1 text-[11px] font-semibold leading-tight sm:text-xs ${stepReached[i] ? "text-white" : "text-white/40"}`}>
+                {stepReached[i] && <Check className="h-3.5 w-3.5 flex-shrink-0 text-ctl-yellow" />}
+                {step}
+              </p>
             </li>
           ))}
-        </ul>
-        {phase === "done" && (
-          <p className="animate-ctl-pop mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-300">
-            <Check className="h-4 w-4" />
-            {labels.done}
-          </p>
-        )}
+        </ol>
+
+        <div className="mt-6 rounded-3xl border border-white/10 bg-ctl-charcoal p-6 shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <p className="font-semibold text-white">{labels.erpTitle}</p>
+            <span className="flex gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ctl-yellow" />
+            </span>
+          </div>
+          <ul className="mt-4 space-y-2">
+            {fields.map((f, i) => {
+              const on = i < found
+              return (
+                <li
+                  key={f.label}
+                  onMouseEnter={() => on && setHovered(i)}
+                  onMouseLeave={() => setHovered(null)}
+                  className={`flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm transition-all duration-500 ${
+                    on ? (hovered === i ? "bg-ctl-yellow/20 ring-1 ring-ctl-yellow" : "bg-white/10") : "bg-white/[0.03] opacity-40"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 text-white/60">
+                    <span
+                      className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                        on ? "bg-ctl-yellow text-ctl-black" : "bg-white/10 text-white/40"
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    {f.label}
+                  </span>
+                  <span className="flex items-center gap-2 font-mono text-white" dir="ltr">
+                    {on ? f.value : "—"}
+                    {on && <Check className="h-4 w-4 text-emerald-400" />}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          {phase === "done" && (
+            <p className="animate-ctl-pop mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-300">
+              <Check className="h-4 w-4" />
+              {labels.done}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )

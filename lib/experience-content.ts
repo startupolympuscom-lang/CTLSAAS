@@ -126,6 +126,7 @@ interface ExperienceCopy {
       reset: string
       erpTitle: string
       inbox: string
+      steps: string[]
       fields: InvoiceField[]
     }
     reviewSamples: ReviewSample[]
@@ -162,7 +163,8 @@ const fr: ExperienceCopy = {
       posted: "Réponse publiée sur Google",
     },
     autoindex: {
-      document: "Facture reçue par email",
+      document: "Facture papier scannée, reçue par e-mail",
+      steps: ["Scan reçu", "Lecture du texte", "Champs repérés", "Saisie dans l'ERP"],
       run: "Lancer l'extraction",
       running: "Lecture du document…",
       done: "Envoyé dans l'ERP",
@@ -242,7 +244,8 @@ const en: ExperienceCopy = {
       posted: "Reply posted on Google",
     },
     autoindex: {
-      document: "Invoice received by email",
+      document: "Scanned paper invoice, received by email",
+      steps: ["Scan received", "Text read", "Fields found", "Entered in the ERP"],
       run: "Run extraction",
       running: "Reading the document…",
       done: "Sent to the ERP",
@@ -321,7 +324,8 @@ const ar: ExperienceCopy = {
       posted: "تم نشر الرد على Google",
     },
     autoindex: {
-      document: "فاتورة واردة عبر البريد الإلكتروني",
+      document: "فاتورة ورقية ممسوحة ضوئيا، وردت عبر البريد الإلكتروني",
+      steps: ["استلام النسخة الممسوحة", "قراءة النص", "تحديد الحقول", "الإدخال في ERP"],
       run: "ابدأ الاستخراج",
       running: "قراءة الوثيقة…",
       done: "أُرسلت إلى نظام ERP",
