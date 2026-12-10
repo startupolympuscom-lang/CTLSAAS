@@ -6,8 +6,8 @@ import { useSiteContent } from "@/lib/use-site-content"
 
 const clients: { name: string; logo?: string }[] = [
   { name: "Electroplanet", logo: "/images/logos/electroplanet.png" },
-  // No Salidor logo file yet: shown as a wordmark until one is added to /public/images/logos.
-  { name: "Salidor" },
+  { name: "Salidor", logo: "/images/logos/salidor.png" },
+  { name: "École Nationale d'Agriculture de Meknès", logo: "/images/logos/ena-meknes.jpg" },
   { name: "Al Akhawayn University", logo: "/images/logos/al-akhawayn.png" },
   { name: "Startup Olympus", logo: "/images/logos/startup-olympus.jpeg" },
   ...(approvals.saudorLogo ? [{ name: "SAUDOR", logo: "/images/logos/saudor.jpeg" }] : []),

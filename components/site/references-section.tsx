@@ -13,7 +13,7 @@ export function ReferencesSection({ showHeading = true }: { showHeading?: boolea
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeading && <SectionHeading eyebrow={c.references.eyebrow} title={c.references.title} />}
 
-        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${showHeading ? "mt-16" : ""}`}>
+        <div className={`grid grid-cols-1 lg:grid-cols-3 gap-8 ${showHeading ? "mt-16" : ""}`}>
           {c.references.items.map((ref) => {
             const testimonial = testimonials[ref.id as keyof typeof testimonials]
             const showFigures = ref.figuresApproved && ref.figures.length > 0
@@ -28,7 +28,7 @@ export function ReferencesSection({ showHeading = true }: { showHeading?: boolea
                     <h3 className="text-2xl font-display font-bold text-moroccan-charcoal">{ref.client}</h3>
                     <p className="mt-1 text-sm text-gray-500">{ref.sector}</p>
                   </div>
-                  {ref.logo && <img src={ref.logo} alt={ref.client} className="h-12 w-auto max-w-[8rem] object-contain" />}
+                  {ref.logo && <img src={ref.logo} alt={ref.client} className="h-14 w-auto max-w-[8rem] flex-shrink-0 object-contain" />}
                 </div>
 
                 <span className="mt-6 inline-flex w-fit rounded-full bg-moroccan-yellow/20 px-3 py-1 text-xs font-bold text-moroccan-charcoal">

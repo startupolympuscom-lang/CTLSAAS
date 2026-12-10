@@ -11,8 +11,8 @@ interface ClientLogo {
 
 const clients: ClientLogo[] = [
   { name: "Electroplanet", logo: "/images/logos/electroplanet.png" },
-  // No Salidor logo file in the repo yet: shown as a wordmark until one is added to /public/images/logos.
-  { name: "Salidor" },
+  { name: "Salidor", logo: "/images/logos/salidor.png" },
+  { name: "École Nationale d'Agriculture de Meknès", logo: "/images/logos/ena-meknes.jpg" },
   { name: "Al Akhawayn University", logo: "/images/logos/al-akhawayn.png" },
   { name: "Startup Olympus", logo: "/images/logos/startup-olympus.jpeg" },
   ...(approvals.saudorLogo ? [{ name: "SAUDOR", logo: "/images/logos/saudor.jpeg", className: "scale-125" }] : []),
@@ -27,7 +27,7 @@ export function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-bold tracking-widest text-moroccan-charcoal/60 uppercase">{c.logos.title}</p>
 
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4 items-center">
           {clients.map((client) => (
             <div
               key={client.name}

@@ -43,7 +43,7 @@ export interface ServiceCopy {
 }
 
 export interface ReferenceCopy {
-  id: "electroplanet" | "salidor" | "startupOlympus" | "aui"
+  id: "electroplanet" | "salidor" | "startupOlympus" | "aui" | "ena"
   client: string
   sector: string
   service: string
@@ -207,6 +207,18 @@ const fr = {
           "Notre premier client. Un agent IA sur salidor.com conseille les clients sur les produits, les conditions de vente et le suivi de commande, avec un rapport de performance chaque mois.",
         figures: ["Près de 900 visiteurs accompagnés en un an", "Plus de 3 800 messages", "Abonnement renouvelé"],
         figuresApproved: approvals.salidorFigures,
+        logo: "/images/logos/salidor.png",
+      },
+      {
+        id: "ena",
+        client: "École Nationale d'Agriculture de Meknès",
+        sector: "Enseignement supérieur agricole",
+        service: "Site web conçu avec l'IA",
+        description:
+          "Des membres de l'École nationale d'agriculture de Meknès ont confié à CTL le développement d'un site web. Nous l'avons conçu et livré en nous appuyant sur des outils d'IA.",
+        figures: [],
+        figuresApproved: false,
+        logo: "/images/logos/ena-meknes.jpg",
       },
     ] as ReferenceCopy[],
   },
@@ -400,6 +412,18 @@ const en: SiteContent = {
           "Our first client. An AI agent on salidor.com advises customers on products, terms of sale and order tracking, with a performance report every month.",
         figures: ["Nearly 900 visitors helped in a year", "3,800+ messages", "Subscription renewed"],
         figuresApproved: approvals.salidorFigures,
+        logo: "/images/logos/salidor.png",
+      },
+      {
+        id: "ena",
+        client: "École Nationale d'Agriculture de Meknès",
+        sector: "Agricultural higher education",
+        service: "Website built with AI",
+        description:
+          "Members of the National School of Agriculture of Meknes trusted CTL to develop a website. We designed and delivered it using AI tools.",
+        figures: [],
+        figuresApproved: false,
+        logo: "/images/logos/ena-meknes.jpg",
       },
     ],
   },
@@ -590,6 +614,18 @@ const ar: SiteContent = {
           "أول عملائنا. وكيل ذكاء اصطناعي على salidor.com ينصح العملاء حول المنتجات وشروط البيع ومتابعة الطلبات، مع تقرير أداء كل شهر.",
         figures: ["قرابة 900 زائر في سنة", "أكثر من 3 800 رسالة", "تجديد الاشتراك"],
         figuresApproved: approvals.salidorFigures,
+        logo: "/images/logos/salidor.png",
+      },
+      {
+        id: "ena",
+        client: "المدرسة الوطنية للفلاحة بمكناس",
+        sector: "التعليم العالي الفلاحي",
+        service: "موقع إلكتروني مصمم بالذكاء الاصطناعي",
+        description:
+          "أوكل أعضاء من المدرسة الوطنية للفلاحة بمكناس إلى CTL تطوير موقع إلكتروني. صممناه وسلمناه بالاعتماد على أدوات الذكاء الاصطناعي.",
+        figures: [],
+        figuresApproved: false,
+        logo: "/images/logos/ena-meknes.jpg",
       },
     ],
   },

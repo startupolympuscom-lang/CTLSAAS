@@ -16,7 +16,7 @@ export function ReferencesDark() {
           <h2 className="mt-4 font-display text-4xl md:text-6xl font-semibold leading-[1.05] text-ctl-black">{c.references.title}</h2>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {c.references.items.map((ref, i) => {
             const testimonial = testimonials[ref.id as keyof typeof testimonials]
             const showFigures = ref.figuresApproved && ref.figures.length > 0
@@ -29,7 +29,7 @@ export function ReferencesDark() {
                       <h3 className="font-display text-3xl font-semibold text-ctl-black">{ref.client}</h3>
                       <p className="mt-1 text-sm text-black/50">{ref.sector}</p>
                     </div>
-                    {ref.logo && <img src={ref.logo} alt="" className="h-12 w-auto max-w-[7rem] object-contain" />}
+                    {ref.logo && <img src={ref.logo} alt="" className="h-14 w-auto max-w-[8rem] flex-shrink-0 object-contain" />}
                   </div>
                   <span className="relative mt-6 inline-flex rounded-full bg-ctl-black px-3 py-1 text-xs font-bold text-ctl-yellow">
                     {ref.service}
