@@ -73,22 +73,21 @@ export function FounderSection() {
         <div className="relative h-[420px] sm:h-[520px] lg:h-[600px]">
           <div
             className="absolute inset-y-0 -end-[30vw] start-[2%] bg-ctl-yellow"
-            style={{ clipPath: "polygon(30% 0, 100% 0, 100% 100%, 8% 100%)" }}
+            style={{ clipPath: "polygon(24% 0, 100% 0, 100% 100%, 0 100%)" }}
             aria-hidden="true"
           />
-          <Dots className="end-4 top-28 h-28 w-32 opacity-60" />
-          {/* Cut-out portrait standing over the yellow panel, as on the brand visuals */}
-          <div className="absolute bottom-0 end-0 start-[4%] top-[6%]">
+          <div className="absolute bottom-0 top-[9%] -end-4 start-[20%] overflow-hidden rounded-tr-[2.5rem] sm:-end-6 lg:-end-8" style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }}>
             <Image
-              src="/images/hamza-benthami-cutout.png"
+              src="/images/hamza-benthami-original.png"
               alt="Mohamed Hamza Benthami, fondateur de CTL, à la CCIS Rabat-Salé-Kénitra"
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
-              className="object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.18)]"
+              className="object-cover object-top"
             />
           </div>
+          <Dots className="end-2 top-24 h-24 w-28 opacity-70" />
           {/* Speech bubble */}
-          <div className="absolute end-4 top-16 flex h-16 w-16 sm:end-8 items-center justify-center rounded-full rounded-bl-md bg-ctl-black shadow-xl sm:h-20 sm:w-20" aria-hidden="true">
+          <div className="absolute end-6 top-10 flex h-16 w-16 items-center justify-center rounded-full rounded-bl-md bg-ctl-black shadow-xl sm:h-20 sm:w-20" aria-hidden="true">
             <Quote className="h-7 w-7 fill-ctl-yellow text-ctl-yellow sm:h-8 sm:w-8" />
           </div>
         </div>
