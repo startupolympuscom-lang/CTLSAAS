@@ -48,7 +48,7 @@ const homeFAQs = [
   {
     question: "Comment démarrer avec CTL ?",
     answer:
-      "Par un atelier découverte de 2 heures avec vos équipes, pour repérer les tâches à automatiser. Le premier atelier est offert.",
+      "Par un atelier découverte de 2 heures avec vos équipes, pour repérer les tâches à automatiser.",
   },
 ]
 

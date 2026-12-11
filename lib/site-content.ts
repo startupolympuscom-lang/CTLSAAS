@@ -170,7 +170,7 @@ const fr = {
         solution:
           "Un atelier avec vos employés pour repérer les tâches à automatiser, puis construire les solutions avec eux, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
-        audience: "2 heures, sur site ou en ligne. Premier atelier offert.",
+        audience: "2 heures, sur site ou en ligne.",
         points: [
           "Écoute des équipes et de leurs tâches",
           "Repérage de ce que l'IA peut prendre en charge",
@@ -227,14 +227,14 @@ const fr = {
     eyebrow: "MÉTHODE",
     title: "De l'idée à la production, en 3 étapes",
     steps: [
-      { title: "On cible les gains", text: "En 2 heures d'atelier offert, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
+      { title: "On cible les gains", text: "En 2 heures d'atelier, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
       { title: "On le prouve sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de leur choix. Vous jugez sur pièce, avant tout engagement." },
       { title: "On déploie, on mesure", text: "Nous mettons la solution en production et mesurons chaque mois le temps réellement gagné. Puis nous attaquons le cas suivant." },
     ],
   },
   workshops: {
     eyebrow: "ATELIERS",
-    title: "Votre premier atelier IA est offert.",
+    title: "Un atelier IA pour trouver vos premiers cas d'usage.",
     intro:
       "En 2 heures, avec vos équipes, nous repérons les tâches que l'IA peut prendre en charge et nous choisissons les premiers cas d'usage. Sans engagement.",
     facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement"],
@@ -376,7 +376,7 @@ const en: SiteContent = {
         solution:
           "A workshop with your employees to spot the tasks worth automating, then build the solutions with them, on the tool of their choice (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
-        audience: "2 hours, on site or online. First workshop free.",
+        audience: "2 hours, on site or online.",
         points: [
           "Listening to your teams and their tasks",
           "Spotting what AI can take over",
@@ -433,14 +433,14 @@ const en: SiteContent = {
     eyebrow: "METHOD",
     title: "From idea to production, in 3 steps",
     steps: [
-      { title: "We pinpoint the gains", text: "In a free 2-hour workshop, your teams identify the tasks that cost them the most time. You leave with 2 to 3 scored use cases, ranked by impact, and a clear roadmap." },
+      { title: "We pinpoint the gains", text: "In a 2-hour workshop, your teams identify the tasks that cost them the most time. You leave with 2 to 3 scored use cases, ranked by impact, and a clear roadmap." },
       { title: "We prove it on your data", text: "We build the top-priority case with your teams, on your real data and in the tool they choose. You judge the result before committing to anything." },
       { title: "We deploy and measure", text: "We put the solution into production and measure the time actually saved, every month. Then we tackle the next case." },
     ],
   },
   workshops: {
     eyebrow: "WORKSHOPS",
-    title: "Your first AI workshop is free.",
+    title: "An AI workshop to find your first use cases.",
     intro:
       "In 2 hours, with your teams, we spot the tasks AI can take over and choose the first use cases. No commitment.",
     facts: ["2 hours", "With your teams", "On site or online", "No commitment"],
@@ -579,7 +579,7 @@ const ar: SiteContent = {
         solution:
           "ورشة مع موظفيك لتحديد المهام القابلة للأتمتة، ثم بناء الحلول معهم على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
-        audience: "ساعتان، حضوريا أو عن بعد. الورشة الأولى مجانية.",
+        audience: "ساعتان، حضوريا أو عن بعد.",
         points: [
           "الاستماع إلى فرقك ومهامها",
           "تحديد ما يمكن للذكاء الاصطناعي التكفل به",
@@ -636,14 +636,14 @@ const ar: SiteContent = {
     eyebrow: "المنهجية",
     title: "من الفكرة إلى التشغيل، في 3 مراحل",
     steps: [
-      { title: "نحدد المكاسب", text: "في ورشة مجانية مدتها ساعتان، تحدد فرقك المهام التي تستنزف أكبر قدر من وقتها. وتغادر بـ2 إلى 3 حالات استخدام مقيّمة ومرتبة حسب الأثر، مع خارطة طريق واضحة." },
+      { title: "نحدد المكاسب", text: "في ورشة مدتها ساعتان، تحدد فرقك المهام التي تستنزف أكبر قدر من وقتها. وتغادر بـ2 إلى 3 حالات استخدام مقيّمة ومرتبة حسب الأثر، مع خارطة طريق واضحة." },
       { title: "نثبت النتيجة على بياناتك", text: "نبني الحالة ذات الأولوية مع فرقك، على بياناتك الحقيقية وبالأداة التي يختارونها. تحكم على النتيجة قبل أي التزام." },
       { title: "ننشر ونقيس", text: "نضع الحل في الإنتاج ونقيس كل شهر الوقت الموفر فعلا. ثم ننتقل إلى الحالة التالية." },
     ],
   },
   workshops: {
     eyebrow: "الورشات",
-    title: "ورشتك الأولى في الذكاء الاصطناعي مجانية.",
+    title: "ورشة في الذكاء الاصطناعي لتحديد حالات الاستخدام الأولى.",
     intro: "في ساعتين، ومع فرقك، نحدد المهام التي يمكن للذكاء الاصطناعي التكفل بها ونختار حالات الاستخدام الأولى. دون أي التزام.",
     facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "دون التزام"],
     stepsTitle: "ساعتان، 3 مراحل",

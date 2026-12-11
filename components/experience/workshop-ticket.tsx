@@ -8,7 +8,7 @@ import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { Reveal } from "./reveal"
 
-/** The free-workshop offer as a tilting yellow ticket with a tear-off stub. */
+/** The discovery-workshop offer as a tilting yellow ticket with a tear-off stub. */
 export function WorkshopTicket() {
   const { language } = useSiteContent()
   const t = experienceContent[language].ticket

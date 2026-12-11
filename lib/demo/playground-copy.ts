@@ -158,7 +158,7 @@ const fr: PlaygroundCopy = {
   cta: {
     title: "Vous voulez la même chose sur vos données ?",
     text: "Ces démos tournent sur une boutique fictive. En atelier, nous partons de vos vrais processus.",
-    button: "Réserver un atelier offert",
+    button: "Réserver un atelier",
   },
 }
 
@@ -267,7 +267,7 @@ const en: PlaygroundCopy = {
   cta: {
     title: "Want the same on your data?",
     text: "These demos run on a fictional store. In a workshop, we start from your real processes.",
-    button: "Book a free workshop",
+    button: "Book a workshop",
   },
 }
 

@@ -79,8 +79,8 @@ const fr: WorkshopCopy = {
     eyebrow: "ATELIER DÉCOUVERTE AGENTS IA",
     title: "2 heures pour trouver où un agent IA fera gagner du temps à vos équipes.",
     intro:
-      "Un atelier structuré, avec une méthode éprouvée : vos équipes repartent avec des cas d'usage notés, priorisés et prêts à être prototypés. Le premier atelier est offert.",
-    facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Premier atelier offert"],
+      "Un atelier structuré, avec une méthode éprouvée : vos équipes repartent avec des cas d'usage notés, priorisés et prêts à être prototypés.",
+    facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Méthode éprouvée"],
     cta: "Réserver un atelier",
     programme: "Voir le programme",
   },
@@ -264,7 +264,7 @@ const fr: WorkshopCopy = {
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "Méthode adaptée des outils de design thinking publics de SAP AppHaus.",
-  cta: { title: "Prêt à trouver votre premier cas d'usage ?", button: "Réserver mon atelier offert" },
+  cta: { title: "Prêt à trouver votre premier cas d'usage ?", button: "Réserver mon atelier" },
 }
 
 const en: WorkshopCopy = {
@@ -272,8 +272,8 @@ const en: WorkshopCopy = {
     eyebrow: "AI AGENTS DISCOVERY WORKSHOP",
     title: "2 hours to find where an AI agent will save your teams time.",
     intro:
-      "A structured workshop with a proven method: your teams leave with scored, prioritized use cases ready to prototype. The first workshop is free.",
-    facts: ["2 hours", "With your teams", "On site or online", "First workshop free"],
+      "A structured workshop with a proven method: your teams leave with scored, prioritized use cases ready to prototype.",
+    facts: ["2 hours", "With your teams", "On site or online", "Proven method"],
     cta: "Book a workshop",
     programme: "See the programme",
   },
@@ -453,15 +453,15 @@ const en: WorkshopCopy = {
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "Method adapted from SAP AppHaus' public design-thinking toolkit.",
-  cta: { title: "Ready to find your first use case?", button: "Book my free workshop" },
+  cta: { title: "Ready to find your first use case?", button: "Book my workshop" },
 }
 
 const ar: WorkshopCopy = {
   hero: {
     eyebrow: "ورشة استكشاف وكلاء الذكاء الاصطناعي",
     title: "ساعتان لمعرفة أين سيوفر وكيل ذكاء اصطناعي الوقت لفرقك.",
-    intro: "ورشة منظمة بمنهجية مجربة: تغادر فرقك بحالات استخدام مقيّمة ومرتبة وجاهزة للنموذج الأولي. الورشة الأولى مجانية.",
-    facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "الورشة الأولى مجانية"],
+    intro: "ورشة منظمة بمنهجية مجربة: تغادر فرقك بحالات استخدام مقيّمة ومرتبة وجاهزة للنموذج الأولي.",
+    facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "منهجية مجربة"],
     cta: "احجز ورشة",
     programme: "اطلع على البرنامج",
   },
@@ -627,7 +627,7 @@ const ar: WorkshopCopy = {
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "منهجية مقتبسة من أدوات التفكير التصميمي العمومية لـ SAP AppHaus.",
-  cta: { title: "مستعد لإيجاد أول حالة استخدام؟", button: "احجز ورشتي المجانية" },
+  cta: { title: "مستعد لإيجاد أول حالة استخدام؟", button: "احجز ورشتي" },
 }
 
 export const workshopContent: Record<Language, WorkshopCopy> = { fr, en, ar }
