@@ -4,7 +4,7 @@ import type { Language } from "./translations"
  * Copy for the "Ateliers" page: the real 2-hour workshop programme.
  * The method is adapted from SAP AppHaus' public design-thinking toolkit
  * (Agentic AI ideation cards, agentic potential cards, use case and
- * automation scenario canvases) and CTL's own introduction to AI agents.
+ * scenario canvases) and CTL's own introduction to AI agents.
  */
 
 export interface AgendaStep {
@@ -44,6 +44,8 @@ interface WorkshopCopy {
     intro: string
     columns: string[]
     rows: { label: string; values: string[] }[]
+    /** Shown when the assistant column is selected: one assistant, several agents. */
+    assistant: { label: string; agents: string[] }
     keyMessage: string
   }
   ideation: { eyebrow: string; title: string; intro: string; flip: string; back: string; cards: IdeationCard[] }
@@ -92,7 +94,7 @@ const fr: WorkshopCopy = {
       {
         time: "0:00 – 0:20",
         title: "Qu'est-ce qu'un agent IA ?",
-        text: "Les 4 capacités d'un agent, la différence avec un chatbot ou une automatisation classique, et des exemples concrets par département.",
+        text: "Les 4 capacités d'un agent, la différence avec un chatbot, un assistant IA ou un workflow classique, et des exemples concrets par département.",
         output: "Un vocabulaire commun pour toute l'équipe",
       },
       {
@@ -123,19 +125,25 @@ const fr: WorkshopCopy = {
   },
   agent: {
     eyebrow: "PARTIE 1",
-    title: "Un chatbot répond. Un agent accomplit une mission.",
+    title: "Un chatbot répond. Un agent agit. Un assistant coordonne.",
     intro:
-      "Un agent IA planifie les étapes, utilise vos outils, vérifie son travail et demande une validation humaine quand c'est nécessaire.",
-    columns: ["Automatisation classique", "Chatbot simple", "Copilote IA", "Agent IA"],
+      "Un agent IA accomplit une tâche précise : il planifie les étapes, utilise vos logiciels et demande une validation humaine quand c'est nécessaire. Un assistant IA réunit plusieurs agents et confie chaque demande au bon.",
+    columns: ["Workflow classique", "Chatbot", "Agent IA", "Assistant IA"],
     rows: [
-      { label: "Fonctionne avec", values: ["Des règles fixes", "Des réponses toutes faites", "Une demande de l'utilisateur", "Un objectif à atteindre"] },
-      { label: "Face à l'imprévu", values: ["Bloque", "Ne comprend pas", "Aide l'humain à décider", "S'adapte et se corrige"] },
-      { label: "Qui agit ?", values: ["Le système, toujours pareil", "Personne : il répond", "L'humain, aidé par l'IA", "L'agent ; l'humain valide"] },
+      { label: "Fonctionne avec", values: ["Des règles fixes, écrites à l'avance", "Des réponses toutes faites", "Un objectif précis à atteindre", "Plusieurs agents IA, chacun spécialisé"] },
+      { label: "Face à l'imprévu", values: ["Bloque : il est rigide", "Ne comprend pas", "S'adapte et se corrige", "Oriente la demande vers le bon agent"] },
+      { label: "Ce qu'il fait", values: ["Répète toujours les mêmes étapes", "Répond, mais n'agit pas", "Exécute une tâche dans vos logiciels", "Prend en charge un métier entier, de bout en bout"] },
       {
         label: "Exemple",
-        values: ["Envoyer une facture chaque fin de mois", "« Quels sont vos horaires ? »", "Résumer un e-mail", "Traiter une réclamation de A à Z"],
+        values: [
+          "Envoyer une facture chaque fin de mois",
+          "« Quels sont vos horaires ? »",
+          "Traiter une réclamation de A à Z",
+          "Un assistant service client : un agent pour les commandes, un pour les retours, un pour le conseil produit",
+        ],
       },
     ],
+    assistant: { label: "Assistant service client", agents: ["Agent commandes", "Agent retours", "Agent conseil produit"] },
     keyMessage: "L'agent fait le travail répétitif, l'humain garde la décision.",
   },
   ideation: {
@@ -221,7 +229,7 @@ const fr: WorkshopCopy = {
     verdicts: {
       priority: "Candidat prioritaire : un agent IA, avec validation humaine sur les actions sensibles.",
       assist: "Bon candidat pour une IA qui propose et un humain qui valide.",
-      rules: "Une automatisation classique suffit : inutile d'ajouter un agent.",
+      rules: "Un workflow classique suffit : inutile d'ajouter un agent.",
       later: "Gain limité pour l'instant : à garder pour plus tard.",
     },
   },
@@ -285,7 +293,7 @@ const en: WorkshopCopy = {
       {
         time: "0:00 – 0:20",
         title: "What is an AI agent?",
-        text: "The 4 capabilities of an agent, how it differs from a chatbot or classic automation, and concrete examples by department.",
+        text: "The 4 capabilities of an agent, how it differs from a chatbot, an AI assistant or a rule-based workflow, and concrete examples by department.",
         output: "A shared vocabulary for the whole team",
       },
       {
@@ -316,15 +324,25 @@ const en: WorkshopCopy = {
   },
   agent: {
     eyebrow: "PART 1",
-    title: "A chatbot answers. An agent completes a mission.",
-    intro: "An AI agent plans the steps, uses your tools, checks its own work and asks a human to approve when needed.",
-    columns: ["Classic automation", "Simple chatbot", "AI copilot", "AI agent"],
+    title: "A chatbot answers. An agent acts. An assistant coordinates.",
+    intro:
+      "An AI agent completes a specific task: it plans the steps, uses your software and asks a human to approve when needed. An AI assistant brings several agents together and hands each request to the right one.",
+    columns: ["Rule-based workflow", "Chatbot", "AI agent", "AI assistant"],
     rows: [
-      { label: "Works with", values: ["Fixed rules", "Canned answers", "A user's request", "A goal to reach"] },
-      { label: "When something unexpected happens", values: ["Stops", "Doesn't understand", "Helps the human decide", "Adapts and corrects itself"] },
-      { label: "Who acts?", values: ["The system, always the same", "Nobody: it answers", "The human, helped by AI", "The agent; the human approves"] },
-      { label: "Example", values: ["Send an invoice every month end", "“What are your opening hours?”", "Summarize an email", "Handle a complaint end to end"] },
+      { label: "Works with", values: ["Fixed rules, written in advance", "Canned answers", "A specific goal to reach", "Several AI agents, each specialized"] },
+      { label: "When something unexpected happens", values: ["Stops: it is rigid", "Doesn't understand", "Adapts and corrects itself", "Routes the request to the right agent"] },
+      { label: "What it does", values: ["Always repeats the same steps", "Answers, but doesn't act", "Carries out a task in your software", "Handles a whole function, end to end"] },
+      {
+        label: "Example",
+        values: [
+          "Send an invoice every month end",
+          "“What are your opening hours?”",
+          "Handle a complaint end to end",
+          "A customer service assistant: one agent for orders, one for returns, one for product advice",
+        ],
+      },
     ],
+    assistant: { label: "Customer service assistant", agents: ["Orders agent", "Returns agent", "Product advice agent"] },
     keyMessage: "The agent does the repetitive work; the human keeps the decision.",
   },
   ideation: {
@@ -410,7 +428,7 @@ const en: WorkshopCopy = {
     verdicts: {
       priority: "Top candidate: an AI agent, with human approval on sensitive actions.",
       assist: "Good candidate for AI that suggests and a human who approves.",
-      rules: "Classic automation is enough: no need for an agent.",
+      rules: "A rule-based workflow is enough: no need for an agent.",
       later: "Limited gain for now: keep it for later.",
     },
   },
@@ -473,7 +491,7 @@ const ar: WorkshopCopy = {
       {
         time: "0:00 – 0:20",
         title: "ما هو وكيل الذكاء الاصطناعي؟",
-        text: "القدرات الأربع للوكيل، والفرق بينه وبين روبوت المحادثة أو الأتمتة الكلاسيكية، وأمثلة ملموسة حسب كل قسم.",
+        text: "القدرات الأربع للوكيل، والفرق بينه وبين روبوت المحادثة والمساعد الذكي وسير العمل الكلاسيكي، وأمثلة ملموسة حسب كل قسم.",
         output: "لغة مشتركة لكل الفريق",
       },
       {
@@ -504,15 +522,25 @@ const ar: WorkshopCopy = {
   },
   agent: {
     eyebrow: "الجزء 1",
-    title: "روبوت المحادثة يجيب. الوكيل ينجز مهمة.",
-    intro: "يخطط وكيل الذكاء الاصطناعي للخطوات، ويستخدم أدواتك، ويراجع عمله، ويطلب موافقة بشرية عند الحاجة.",
-    columns: ["الأتمتة الكلاسيكية", "روبوت محادثة بسيط", "مساعد ذكي", "وكيل ذكاء اصطناعي"],
+    title: "روبوت المحادثة يجيب. الوكيل يتصرف. المساعد ينسق.",
+    intro:
+      "ينجز وكيل الذكاء الاصطناعي مهمة محددة: يخطط للخطوات، ويستخدم برامجك، ويطلب موافقة بشرية عند الحاجة. أما المساعد الذكي فيجمع عدة وكلاء ويوجه كل طلب إلى الوكيل المناسب.",
+    columns: ["سير عمل كلاسيكي", "روبوت محادثة", "وكيل ذكاء اصطناعي", "مساعد ذكي"],
     rows: [
-      { label: "يعمل بـ", values: ["قواعد ثابتة", "أجوبة جاهزة", "طلب المستخدم", "هدف يجب بلوغه"] },
-      { label: "أمام غير المتوقع", values: ["يتوقف", "لا يفهم", "يساعد الإنسان على القرار", "يتكيف ويصحح نفسه"] },
-      { label: "من يتصرف؟", values: ["النظام، دائما بنفس الطريقة", "لا أحد: يجيب فقط", "الإنسان بمساعدة الذكاء الاصطناعي", "الوكيل، والإنسان يصادق"] },
-      { label: "مثال", values: ["إرسال فاتورة كل نهاية شهر", "« ما هي أوقات العمل؟ »", "تلخيص بريد إلكتروني", "معالجة شكاية من البداية إلى النهاية"] },
+      { label: "يعمل بـ", values: ["قواعد ثابتة مكتوبة مسبقا", "أجوبة جاهزة", "هدف محدد يجب بلوغه", "عدة وكلاء، لكل منهم تخصصه"] },
+      { label: "أمام غير المتوقع", values: ["يتوقف: إنه جامد", "لا يفهم", "يتكيف ويصحح نفسه", "يوجه الطلب إلى الوكيل المناسب"] },
+      { label: "ماذا يفعل", values: ["يكرر دائما نفس الخطوات", "يجيب ولا يتصرف", "ينفذ مهمة داخل برامجك", "يتكفل بوظيفة كاملة من البداية إلى النهاية"] },
+      {
+        label: "مثال",
+        values: [
+          "إرسال فاتورة كل نهاية شهر",
+          "« ما هي أوقات العمل؟ »",
+          "معالجة شكاية من البداية إلى النهاية",
+          "مساعد لخدمة العملاء: وكيل للطلبيات، وآخر للإرجاع، وثالث لنصائح المنتجات",
+        ],
+      },
     ],
+    assistant: { label: "مساعد خدمة العملاء", agents: ["وكيل الطلبيات", "وكيل الإرجاع", "وكيل نصائح المنتجات"] },
     keyMessage: "الوكيل يقوم بالعمل المتكرر، والإنسان يحتفظ بالقرار.",
   },
   ideation: {
@@ -594,7 +622,7 @@ const ar: WorkshopCopy = {
     verdicts: {
       priority: "مرشح ذو أولوية: وكيل ذكاء اصطناعي، مع موافقة بشرية على الإجراءات الحساسة.",
       assist: "مرشح جيد لذكاء اصطناعي يقترح وإنسان يصادق.",
-      rules: "الأتمتة الكلاسيكية تكفي: لا حاجة إلى وكيل.",
+      rules: "سير العمل الكلاسيكي يكفي: لا حاجة إلى وكيل.",
       later: "فائدة محدودة حاليا: تُترك لوقت لاحق.",
     },
   },

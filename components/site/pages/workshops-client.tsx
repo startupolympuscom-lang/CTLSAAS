@@ -83,7 +83,7 @@ function Agenda({ w }: { w: (typeof workshopContent)["fr"] }) {
 
 /* -------------------------- What is an agent -------------------------- */
 function AgentCompare({ w }: { w: (typeof workshopContent)["fr"] }) {
-  const [col, setCol] = useState(3)
+  const [col, setCol] = useState(2)
   const a = w.agent
   return (
     <section className="bg-ctl-black py-24 lg:py-32 text-white">
@@ -115,13 +115,27 @@ function AgentCompare({ w }: { w: (typeof workshopContent)["fr"] }) {
           {a.rows.map((row) => (
             <div
               key={row.label}
-              className={`rounded-3xl p-6 ${col === 3 ? "bg-ctl-yellow text-ctl-black" : "border border-white/10 bg-white/5"}`}
+              className={`rounded-3xl p-6 ${col >= 2 ? "bg-ctl-yellow text-ctl-black" : "border border-white/10 bg-white/5"}`}
             >
-              <p className={`text-xs font-bold uppercase tracking-wider ${col === 3 ? "text-ctl-black/60" : "text-white/50"}`}>{row.label}</p>
+              <p className={`text-xs font-bold uppercase tracking-wider ${col >= 2 ? "text-ctl-black/60" : "text-white/50"}`}>{row.label}</p>
               <p className="mt-3 font-display text-xl font-semibold leading-snug">{row.values[col]}</p>
             </div>
           ))}
         </div>
+
+        {col === 3 && (
+          <div className="animate-ctl-pop mt-6 flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 md:flex-row md:justify-center">
+            <span className="rounded-full bg-ctl-yellow px-5 py-2.5 font-bold text-ctl-black">{a.assistant.label}</span>
+            <ArrowRight className="h-5 w-5 rotate-90 text-ctl-yellow md:rotate-0 rtl:md:rotate-180" aria-hidden="true" />
+            <ul className="flex flex-wrap justify-center gap-2">
+              {a.assistant.agents.map((agent) => (
+                <li key={agent} className="rounded-full border border-ctl-yellow/40 px-4 py-2 text-sm font-semibold">
+                  {agent}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="mt-10 border-s-4 border-ctl-yellow ps-5 font-display text-2xl font-semibold">{a.keyMessage}</p>
       </div>

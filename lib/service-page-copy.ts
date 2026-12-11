@@ -90,7 +90,7 @@ const fr: ServicePages = {
   ateliers: {
     tag: "ATELIER",
     capabilities: [
-      { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot ou d'une automatisation classique." },
+      { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot, d'un assistant IA ou d'un workflow classique." },
       { title: "Repérer", text: "Avec les cartes d'idéation, vos équipes listent les tâches où elles perdent le plus de temps." },
       { title: "Noter et prioriser", text: "Niveau d'autonomie, note sur 4 critères, puis choix du premier cas à prototyper." },
       { title: "Sur site ou en ligne", text: "2 heures avec vos équipes, dans vos locaux ou à distance." },
@@ -103,7 +103,7 @@ const fr: ServicePages = {
       "Des cas d'usage choisis par vos propres équipes",
       "Un premier cas prioritaire prêt à prototyper",
       "Des équipes qui comprennent ce que l'IA peut faire",
-      "Des automatisations qu'elles savent faire évoluer",
+      "Des agents et des workflows qu'elles savent faire évoluer",
       "Une feuille de route claire",
     ],
   },
@@ -173,7 +173,7 @@ const en: ServicePages = {
   ateliers: {
     tag: "WORKSHOP",
     capabilities: [
-      { title: "Understand", text: "What an AI agent is, and how it differs from a chatbot or a classic automation." },
+      { title: "Understand", text: "What an AI agent is, and how it differs from a chatbot, an AI assistant or a rule-based workflow." },
       { title: "Spot", text: "With the ideation cards, your teams list the tasks where they lose the most time." },
       { title: "Score and prioritize", text: "Autonomy level, a score on 4 criteria, then the first case to prototype." },
       { title: "On site or online", text: "2 hours with your teams, at your premises or remotely." },
@@ -186,7 +186,7 @@ const en: ServicePages = {
       "Use cases chosen by your own teams",
       "A first priority case ready to prototype",
       "Teams who understand what AI can do",
-      "Automations they can keep improving",
+      "Agents and workflows they can keep improving",
       "A clear roadmap",
     ],
   },

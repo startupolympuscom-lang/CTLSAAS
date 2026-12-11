@@ -170,7 +170,7 @@ const fr = {
         short: "Un atelier avec vos équipes pour savoir où l'IA vous fera gagner du temps.",
         problem: "Vos équipes savent que l'IA peut aider, mais pas par où commencer.",
         solution:
-          "Un atelier avec vos employés pour repérer les tâches à automatiser, puis construire les solutions avec eux, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
+          "Un atelier avec vos employés pour repérer les tâches à confier à l'IA, puis construire les solutions avec eux, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 heures, sur site ou en ligne.",
         points: [
@@ -242,13 +242,13 @@ const fr = {
     facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement"],
     stepsTitle: "2 heures, 3 étapes",
     steps: [
-      { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot ou d'une automatisation classique." },
+      { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot, d'un assistant IA ou d'un workflow classique." },
       { title: "Repérer", text: "Avec les cartes d'idéation, vos équipes listent les tâches où elles perdent le plus de temps." },
       { title: "Noter et prioriser", text: "Niveau d'autonomie, note sur 4 critères, puis choix du premier cas à prototyper." },
     ],
     afterTitle: "Et après l'atelier ?",
     afterText:
-      "Nous construisons les solutions avec vos équipes, sur l'outil de leur choix. Vos employés repartent avec des automatisations qu'ils comprennent et savent faire évoluer.",
+      "Nous construisons les solutions avec vos équipes, sur l'outil de leur choix. Vos employés repartent avec des agents et des workflows qu'ils comprennent et savent faire évoluer.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "Réserver un atelier",
   },
@@ -376,7 +376,7 @@ const en: SiteContent = {
         short: "A workshop with your teams to find where AI will save you time.",
         problem: "Your teams know AI can help, but not where to start.",
         solution:
-          "A workshop with your employees to spot the tasks worth automating, then build the solutions with them, on the tool of their choice (n8n, Power Automate, SAP Joule).",
+          "A workshop with your employees to spot the tasks to hand over to AI, then build the solutions with them, on the tool of their choice (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 hours, on site or online.",
         points: [
@@ -448,13 +448,13 @@ const en: SiteContent = {
     facts: ["2 hours", "With your teams", "On site or online", "No commitment"],
     stepsTitle: "2 hours, 3 steps",
     steps: [
-      { title: "Understand", text: "What an AI agent is, and how it differs from a chatbot or a classic automation." },
+      { title: "Understand", text: "What an AI agent is, and how it differs from a chatbot, an AI assistant or a rule-based workflow." },
       { title: "Spot", text: "With the ideation cards, your teams list the tasks where they lose the most time." },
       { title: "Score and prioritize", text: "Autonomy level, a score on 4 criteria, then the first case to prototype." },
     ],
     afterTitle: "What happens after the workshop?",
     afterText:
-      "We build the solutions with your teams, on the tool of their choice. Your employees leave with automations they understand and can keep improving.",
+      "We build the solutions with your teams, on the tool of their choice. Your employees leave with agents and workflows they understand and can keep improving.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "Book a workshop",
   },
@@ -579,7 +579,7 @@ const ar: SiteContent = {
         short: "ورشة مع فرقك لمعرفة أين سيوفر لكم الذكاء الاصطناعي الوقت.",
         problem: "تعرف فرقك أن الذكاء الاصطناعي يمكن أن يساعد، لكنها لا تعرف من أين تبدأ.",
         solution:
-          "ورشة مع موظفيك لتحديد المهام القابلة للأتمتة، ثم بناء الحلول معهم على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
+          "ورشة مع موظفيك لتحديد المهام التي يمكن إسنادها للذكاء الاصطناعي، ثم بناء الحلول معهم على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
         audience: "ساعتان، حضوريا أو عن بعد.",
         points: [
@@ -650,12 +650,12 @@ const ar: SiteContent = {
     facts: ["ساعتان", "مع فرقك", "حضوريا أو عن بعد", "دون التزام"],
     stepsTitle: "ساعتان، 3 مراحل",
     steps: [
-      { title: "الفهم", text: "ما هو الوكيل الذكي، وما الذي يميزه عن روبوت المحادثة أو الأتمتة التقليدية." },
+      { title: "الفهم", text: "ما هو الوكيل الذكي، وما الذي يميزه عن روبوت المحادثة والمساعد الذكي وسير العمل الكلاسيكي." },
       { title: "التحديد", text: "بفضل بطاقات توليد الأفكار، تحدد فرقك المهام التي تضيع فيها أكبر وقت." },
       { title: "التقييم والترتيب", text: "مستوى الاستقلالية، وتقييم على 4 معايير، ثم اختيار الحالة الأولى للنموذج الأولي." },
     ],
     afterTitle: "وماذا بعد الورشة؟",
-    afterText: "نبني الحلول مع فرقك على الأداة التي يختارونها. يغادر موظفوك بأتمتة يفهمونها ويستطيعون تطويرها.",
+    afterText: "نبني الحلول مع فرقك على الأداة التي يختارونها. يغادر موظفوك بوكلاء وسير عمل يفهمونها ويستطيعون تطويرها.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "احجز ورشة",
   },
