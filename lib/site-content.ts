@@ -698,7 +698,7 @@ export const articles: ArticleCopy[] = [
     excerpt:
       "Mohamed Hamza Benthami, fondateur de CTL, a partagé son parcours devant les membres de la Chambre et a reçu un certificat d'honneur.",
     paragraphs: [
-      "Mohamed Hamza Benthami, fondateur de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK) lors d'un événement consacré à l'entrepreneuriat des jeunes.",
+      "Mohamed Hamza Benthami, fondateur de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK), présidée par M. Hassan Sakhi, lors d'un événement consacré à l'entrepreneuriat des jeunes.",
       "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
       "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
     ],
