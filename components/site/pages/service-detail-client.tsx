@@ -11,6 +11,8 @@ import { InvoiceDemo } from "@/components/demos/invoice-demo"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { servicePageCopy } from "@/lib/service-page-copy"
 import { Dots, ServiceHero, TeamsSection } from "@/components/site/service-sections"
+import { AgentCompare } from "@/components/site/pages/workshops-client"
+import { workshopContent } from "@/lib/workshop-content"
 
 const demos: Record<string, () => React.ReactNode> = {
   "agent-service-client": () => <AgentPlayground compact />,
@@ -91,6 +93,9 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
           </ol>
         </div>
       </section>
+
+      {/* Workshops: chatbot vs workflow vs agent vs assistant */}
+      {slug === "ateliers" && <AgentCompare w={workshopContent[language]} eyebrow={language === "en" ? "THE RIGHT WORDS" : "LE BON VOCABULAIRE"} />}
 
       {page && (
         <TeamsSection eyebrow={labels.teamsEyebrow} title={labels.teamsTitle} intro={page.impactIntro} benefits={page.benefits} />

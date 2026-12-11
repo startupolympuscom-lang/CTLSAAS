@@ -82,14 +82,14 @@ function Agenda({ w }: { w: (typeof workshopContent)["fr"] }) {
 }
 
 /* -------------------------- What is an agent -------------------------- */
-function AgentCompare({ w }: { w: (typeof workshopContent)["fr"] }) {
+export function AgentCompare({ w, eyebrow }: { w: (typeof workshopContent)["fr"]; eyebrow?: string }) {
   const [col, setCol] = useState(2)
   const a = w.agent
   return (
     <section className="bg-ctl-black py-24 lg:py-32 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
-          <Eyebrow dark>{a.eyebrow}</Eyebrow>
+          <Eyebrow dark>{eyebrow ?? a.eyebrow}</Eyebrow>
           <Title dark>{a.title}</Title>
           <p className="mt-5 text-lg text-white/65">{a.intro}</p>
         </Reveal>

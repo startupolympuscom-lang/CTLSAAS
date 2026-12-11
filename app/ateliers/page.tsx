@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import WorkshopsClient from "@/components/site/pages/workshops-client"
+import ServiceDetailClient from "@/components/site/pages/service-detail-client"
 
 export const metadata: Metadata = {
   title: "Ateliers découverte IA | CTL",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function WorkshopsPage() {
-  return <WorkshopsClient />
+  return <ServiceDetailClient slug="ateliers" />
 }
