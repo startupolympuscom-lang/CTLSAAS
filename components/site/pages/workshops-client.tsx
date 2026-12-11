@@ -122,22 +122,6 @@ export function AgentCompare({ w, eyebrow }: { w: (typeof workshopContent)["fr"]
             </div>
           ))}
         </div>
-
-        {col === 3 && (
-          <div className="animate-ctl-pop mt-6 flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 md:flex-row md:justify-center">
-            <span className="rounded-full bg-ctl-yellow px-5 py-2.5 font-bold text-ctl-black">{a.assistant.label}</span>
-            <ArrowRight className="h-5 w-5 rotate-90 text-ctl-yellow md:rotate-0 rtl:md:rotate-180" aria-hidden="true" />
-            <ul className="flex flex-wrap justify-center gap-2">
-              {a.assistant.agents.map((agent) => (
-                <li key={agent} className="rounded-full border border-ctl-yellow/40 px-4 py-2 text-sm font-semibold">
-                  {agent}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <p className="mt-10 border-s-4 border-ctl-yellow ps-5 font-display text-2xl font-semibold">{a.keyMessage}</p>
       </div>
     </section>
   )
