@@ -82,7 +82,7 @@ export default function AboutPageClient() {
             <div className="flex-1 flex justify-center lg:justify-end">
               <div className="relative">
                 <Image
-                  src="/images/hamza-benthami-original.png"
+                  src="/images/hamza-benthami-hd.jpg"
                   alt="Mohamed Hamza Benthami, fondateur de CTL"
                   width={450}
                   height={450}

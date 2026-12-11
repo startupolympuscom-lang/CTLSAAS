@@ -78,7 +78,7 @@ export function FounderSection() {
           />
           <div className="absolute bottom-0 top-[9%] -end-4 start-[20%] overflow-hidden rounded-tr-[2.5rem] sm:-end-6 lg:-end-8" style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }}>
             <Image
-              src="/images/hamza-benthami-original.png"
+              src="/images/hamza-benthami-hd.jpg"
               alt="Mohamed Hamza Benthami, fondateur de CTL, à la CCIS Rabat-Salé-Kénitra"
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
