@@ -3,7 +3,6 @@
 import { useSiteContent } from "@/lib/use-site-content"
 import { SectionHeading } from "@/components/site/section-heading"
 import { ServicesGrid } from "@/components/site/services-grid"
-import { ProcessSection } from "@/components/site/process-section"
 import { ContactSection } from "@/components/contact-section"
 
 export default function ServicesClient() {
@@ -17,7 +16,6 @@ export default function ServicesClient() {
         </div>
       </section>
       <ServicesGrid showHeading={false} />
-      <ProcessSection />
       <ContactSection />
     </>
   )
