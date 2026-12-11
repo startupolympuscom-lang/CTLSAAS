@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server"
 
 /**
  * Contact form handler.
- * 1. Emails the message to CTL through Resend (needs RESEND_API_KEY on the server).
+ * 1. Emails the message to CTL: through Resend when RESEND_API_KEY is set, otherwise through FormSubmit.
  * 2. Still forwards it to the existing automation webhook.
  * The visitor sees success if at least one of the two worked.
  */
@@ -51,6 +51,33 @@ async function sendEmail(data: { name: string; email: string; company: string; m
   if (!response.ok) throw new Error(`Resend responded with ${response.status}: ${await response.text()}`)
 }
 
+/**
+ * Fallback when RESEND_API_KEY is not set: FormSubmit relays the message to CONTACT_TO
+ * with no account or key. The very first message triggers a one-time "Activate Form"
+ * email to that address; once the link is clicked, every message is delivered.
+ */
+async function sendViaFormSubmit(data: { name: string; email: string; company: string; message: string }) {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ctlsolution.org"
+  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_TO)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json", Origin: site, Referer: `${site}/contact` },
+    body: JSON.stringify({
+      _subject: `Contact site CTL : ${data.name}${data.company ? ` (${data.company})` : ""}`,
+      _replyto: data.email,
+      _template: "table",
+      _captcha: "false",
+      Nom: data.name,
+      email: data.email,
+      Entreprise: data.company || "—",
+      Message: data.message,
+    }),
+  })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok || String(result.success) !== "true") {
+    throw new Error(`FormSubmit responded with ${response.status}: ${JSON.stringify(result)}`)
+  }
+}
+
 async function forwardToWebhook(data: { name: string; email: string; company: string; message: string }) {
   const response = await fetch(WEBHOOK_URL, {
     method: "POST",
@@ -78,7 +105,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: false, message: "Please fill in your name, a valid email and a message." }, { status: 400 })
   }
 
-  const [email, webhook] = await Promise.allSettled([sendEmail(data), forwardToWebhook(data)])
+  const [email, webhook] = await Promise.allSettled([
+    process.env.RESEND_API_KEY ? sendEmail(data) : sendViaFormSubmit(data),
+    forwardToWebhook(data),
+  ])
   if (email.status === "rejected") console.error("Contact form email error:", email.reason)
   if (webhook.status === "rejected") console.error("Contact form webhook error:", webhook.reason)
 
