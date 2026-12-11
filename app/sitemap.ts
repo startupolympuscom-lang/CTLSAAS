@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
-    ...siteContent.fr.services.items.map((service) => ({
+    ...siteContent.fr.services.items.filter((service) => service.slug !== "ateliers").map((service) => ({
       path: `/services/${service.slug}`,
       priority: 0.8,
       changeFrequency: 'monthly' as const,

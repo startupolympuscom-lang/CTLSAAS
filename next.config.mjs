@@ -14,6 +14,7 @@ const nextConfig = {
       { source: "/product", destination: "/services", permanent: true },
       { source: "/services/autoindex", destination: "/services/indexation-documents", permanent: true },
       { source: "/blog", destination: "/actualites", permanent: false },
+      { source: "/services/ateliers", destination: "/ateliers", permanent: true },
     ]
   },
 }

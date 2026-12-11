@@ -1,15 +1,15 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { ArrowRight, Check, ChevronDown, RotateCcw, User } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
 import { workshopContent } from "@/lib/workshop-content"
-import { DotField } from "@/components/experience/dot-field"
 import { GlowCurve } from "@/components/experience/glow-curve"
 import { Reveal } from "@/components/experience/reveal"
 import { ToolLogo } from "@/components/site/tool-logo"
+import { ServiceHero, TeamsSection } from "@/components/site/service-sections"
+import { servicePageCopy } from "@/lib/service-page-copy"
 
 function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return <span className={`text-xs font-bold tracking-[0.25em] ${dark ? "text-ctl-yellow" : "text-ctl-black/60"}`}>{children}</span>
@@ -394,57 +394,28 @@ function Canvas({ w }: { w: (typeof workshopContent)["fr"] }) {
 
 /* ------------------------------ Page ------------------------------ */
 export default function WorkshopsClient() {
-  const { language } = useSiteContent()
+  const { c, language } = useSiteContent()
   const w = workshopContent[language]
+  const service = c.services.items.find((item) => item.slug === "ateliers")
+  const { pages, labels } = servicePageCopy(language)
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative -mt-24 md:-mt-28 overflow-hidden bg-ctl-black pt-36 md:pt-44 pb-20 lg:pb-28 text-white">
-        <DotField />
-        <GlowCurve className="inset-x-0 bottom-0 h-[60%] w-full opacity-70" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 items-center">
-          <div>
-            <Eyebrow dark>{w.hero.eyebrow}</Eyebrow>
-            <h1 className="mt-6 font-display text-4xl md:text-6xl font-semibold leading-[1.03] text-balance">{w.hero.title}</h1>
-            <p className="mt-6 text-lg md:text-xl text-white/70 leading-relaxed">{w.hero.intro}</p>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {w.hero.facts.map((fact) => (
-                <li key={fact} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold">
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-ctl-yellow px-8 py-4 font-bold text-ctl-black shadow-[0_0_40px_-8px_rgba(244,210,31,0.7)] transition-transform hover:-translate-y-0.5"
-              >
-                {w.hero.cta}
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
-              </Link>
-              <a
-                href="#programme"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 font-semibold hover:border-ctl-yellow hover:text-ctl-yellow"
-              >
-                {w.hero.programme}
-                <ChevronDown className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-          <div className="relative mx-auto aspect-square w-full max-w-md">
-            <div className="absolute inset-[10%] rounded-full bg-ctl-yellow" />
-            <Image
-              src="/images/neo-mascot.png"
-              alt="Neo, la mascotte de CTL"
-              width={460}
-              height={460}
-              priority
-              className="animate-hero-float relative mx-auto w-[78%] pt-[6%] h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
-            />
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        underNav
+        slug="ateliers"
+        tag={w.hero.eyebrow}
+        title={w.hero.title}
+        lead={w.hero.intro}
+        text={service?.solution ?? ""}
+        facts={w.hero.facts}
+        cta={{ href: "/contact", label: w.hero.cta }}
+        secondary={{ href: "#programme", label: w.hero.programme }}
+        problemLabel={labels.problemLabel}
+        problem={service?.problem ?? ""}
+        audienceLabel={service?.audienceLabel ?? ""}
+        audience={service?.audience ?? ""}
+      />
 
       <Agenda w={w} />
       <AgentCompare w={w} />
@@ -452,6 +423,12 @@ export default function WorkshopsClient() {
       <Autonomy w={w} />
       <Scoring w={w} />
       <Canvas w={w} />
+      <TeamsSection
+        eyebrow={labels.teamsEyebrow}
+        title={labels.teamsTitle}
+        intro={pages.ateliers.impactIntro}
+        benefits={pages.ateliers.benefits}
+      />
 
       {/* Deliverables */}
       <section className="bg-white py-24 lg:py-32">
