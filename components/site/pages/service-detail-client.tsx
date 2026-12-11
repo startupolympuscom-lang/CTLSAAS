@@ -51,8 +51,6 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
         secondary={{ href: "/contact", label: labels.write }}
         problemLabel={labels.problemLabel}
         problem={service.problem}
-        audienceLabel={service.audienceLabel}
-        audience={service.audience}
       />
 
       {/* Live demo */}

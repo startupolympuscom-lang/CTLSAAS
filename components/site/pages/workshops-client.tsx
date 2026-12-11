@@ -411,8 +411,6 @@ export default function WorkshopsClient() {
         secondary={{ href: "#programme", label: w.hero.programme }}
         problemLabel={labels.problemLabel}
         problem={service?.problem ?? ""}
-        audienceLabel={service?.audienceLabel ?? ""}
-        audience={service?.audience ?? ""}
       />
 
       <Agenda w={w} />

@@ -31,8 +31,6 @@ interface ServiceHeroProps {
   secondary: { href: string; label: string }
   problemLabel: string
   problem: string
-  audienceLabel: string
-  audience: string
   /** Pull the hero under the fixed navigation (pages without top padding). */
   underNav?: boolean
 }
@@ -112,10 +110,6 @@ export function ServiceHero(props: ServiceHeroProps) {
             </div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-ctl-coral">{props.problemLabel}</p>
             <p className="mt-3 text-lg font-medium leading-relaxed">{props.problem}</p>
-            <div className="mt-6 border-t border-gray-100 pt-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-ctl-black/50">{props.audienceLabel}</p>
-              <p className="mt-2 leading-relaxed text-gray-600">{props.audience}</p>
-            </div>
           </div>
           <Image
             src="/images/neo-mascot.png"
