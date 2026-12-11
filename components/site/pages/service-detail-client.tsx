@@ -46,7 +46,12 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
         tag={page?.tag}
         title={service.title}
         lead={service.short}
-        text={service.solution}
+        text={slug === "ateliers" ? service.solution.replace(/\s*\([^)]*\)(?=\.?$)/, "") : service.solution}
+        tools={
+          slug === "ateliers"
+            ? { label: language === "en" ? "On the tool your teams choose" : "Sur l'outil choisi par vos équipes", items: c.workshops.tools }
+            : undefined
+        }
         cta={{ href: service.ctaHref, label: service.cta }}
         secondary={{ href: "/contact", label: labels.write }}
         problemLabel={labels.problemLabel}

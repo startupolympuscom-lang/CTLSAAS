@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { ServiceIcon } from "@/components/site/service-icon"
+import { ToolLogo } from "@/components/site/tool-logo"
 import type { ServiceSlug } from "@/lib/site-content"
 
 export function Dots({ className, light = false }: { className: string; light?: boolean }) {
@@ -19,6 +20,13 @@ export function Dots({ className, light = false }: { className: string; light?: 
   )
 }
 
+/** Brand colours of the tools, used for their logo tiles. */
+const toolColors: Record<string, string> = {
+  n8n: "#EA4B71",
+  "Power Automate": "#0066FF",
+  "SAP Joule": "#0070F2",
+}
+
 interface ServiceHeroProps {
   slug: ServiceSlug
   back?: { href: string; label: string }
@@ -27,6 +35,8 @@ interface ServiceHeroProps {
   lead: string
   text: string
   facts?: string[]
+  /** Tools shown as brand tiles under the text (workshops). */
+  tools?: { label: string; items: string[] }
   cta: { href: string; label: string }
   secondary: { href: string; label: string }
   problemLabel: string
@@ -75,6 +85,28 @@ export function ServiceHero(props: ServiceHeroProps) {
             {props.lead}
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{props.text}</p>
+
+          {props.tools && (
+            <div className="mt-8">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">{props.tools.label}</p>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {props.tools.items.map((tool) => (
+                  <li
+                    key={tool}
+                    className="flex items-center gap-3 rounded-2xl bg-white py-2.5 ps-2.5 pe-5 text-ctl-black shadow-[0_10px_30px_-12px_rgba(244,210,31,0.6)] transition-transform hover:-translate-y-0.5"
+                  >
+                    <span
+                      className="flex h-10 w-10 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: `${toolColors[tool] ?? "#1A1A1A"}14`, color: toolColors[tool] ?? "#1A1A1A" }}
+                    >
+                      <ToolLogo name={tool} className="h-6 w-6" />
+                    </span>
+                    <span className="font-bold">{tool}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {props.facts && (
             <ul className="mt-8 flex flex-wrap gap-2">
