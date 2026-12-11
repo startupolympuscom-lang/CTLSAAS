@@ -705,7 +705,7 @@ export const articles: ArticleCopy[] = [
     image: {
       src: "/images/news/ccis-certificat.jpg",
       alt: "Mohamed Hamza Benthami reçoit son certificat d'honneur à la CCIS Rabat-Salé-Kénitra",
-      caption: "Remise du certificat d'honneur à Mohamed Hamza Benthami, au siège de la CCIS Rabat-Salé-Kénitra.",
+      caption: "Remise du certificat d'honneur à Mohamed Hamza Benthami (au centre), en présence de M. Hassan Sakhi (à gauche), président de la CCIS Rabat-Salé-Kénitra.",
       focus: "center 30%",
     },
   },
