@@ -62,6 +62,8 @@ export interface ArticleCopy {
   title: string
   excerpt: string
   paragraphs: string[]
+  /** Optional photo shown on the article and its card. focus = CSS object-position for crops. */
+  image?: { src: string; alt: string; caption?: string; focus?: string }
   bullets?: { intro: string; items: string[] }
   closing?: string
 }
@@ -700,6 +702,12 @@ export const articles: ArticleCopy[] = [
       "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
       "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
     ],
+    image: {
+      src: "/images/news/ccis-certificat.jpg",
+      alt: "Mohamed Hamza Benthami reçoit son certificat d'honneur à la CCIS Rabat-Salé-Kénitra",
+      caption: "Remise du certificat d'honneur à Mohamed Hamza Benthami, au siège de la CCIS Rabat-Salé-Kénitra.",
+      focus: "center 30%",
+    },
   },
   {
     slug: "salidor-premier-client",

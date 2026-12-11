@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
@@ -45,6 +46,25 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         <h1 className="mt-5 text-3xl md:text-5xl font-display font-bold text-moroccan-charcoal leading-tight text-balance">
           {article.title}
         </h1>
+
+        {article.image && (
+          <figure className="mt-10">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gray-100 shadow-medium">
+              <Image
+                src={article.image.src}
+                alt={article.image.alt}
+                fill
+                priority
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: article.image.focus }}
+              />
+            </div>
+            {article.image.caption && (
+              <figcaption className="mt-3 text-sm text-gray-500">{article.image.caption}</figcaption>
+            )}
+          </figure>
+        )}
 
         <div className="mt-10 space-y-6 text-lg text-gray-700 leading-relaxed">
           {article.paragraphs.map((paragraph) => (

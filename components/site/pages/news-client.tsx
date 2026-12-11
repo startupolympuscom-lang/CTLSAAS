@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { publishedArticles } from "@/lib/site-content"
@@ -23,8 +24,21 @@ export default function NewsClient() {
               <Link
                 key={article.slug}
                 href={`/actualites/${article.slug}`}
-                className="group block rounded-2xl border border-gray-100 p-8 shadow-subtle hover:shadow-medium transition-shadow"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 shadow-subtle hover:shadow-medium transition-shadow md:flex-row"
               >
+                {article.image && (
+                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden md:aspect-auto md:w-72">
+                    <Image
+                      src={article.image.src}
+                      alt={article.image.alt}
+                      fill
+                      sizes="(min-width: 768px) 288px, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      style={{ objectPosition: article.image.focus }}
+                    />
+                  </div>
+                )}
+                <div className="p-8">
                 <div className="flex items-center gap-3 text-sm text-gray-500">
                   <span className="rounded-full bg-moroccan-yellow/20 px-3 py-1 text-xs font-bold text-moroccan-charcoal">
                     {article.tag}
@@ -37,6 +51,7 @@ export default function NewsClient() {
                   {c.common.readArticle}
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </span>
+                </div>
               </Link>
             ))}
           </div>
