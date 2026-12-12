@@ -200,7 +200,7 @@ const fr = {
         sector: "Distribution d'électroménager et d'électronique",
         service: "Agent service client IA",
         description:
-          "Un projet d'envergure : un agent IA de service client, en 4 langues, en relais du centre d'appel.",
+          "Un grand projet, mené sur plus d'un an et demi : un agent IA de service client en 4 langues, en relais du centre d'appel. Il conseille les clients, explique le crédit et suit les commandes.",
         figures: ["10 000 tickets traités par mois", "Réponse en moins de 2 secondes", "24h/24, en 4 langues"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -211,7 +211,7 @@ const fr = {
         sector: "Literie, marque marocaine depuis 1993",
         service: "Agent service client IA",
         description:
-          "Notre premier client, et une étape décisive pour CTL. Un agent IA accompagne leurs clients au quotidien.",
+          "Notre premier client, et une étape décisive pour CTL. Un agent IA conseille leurs clients sur les produits et suit les commandes, avec un rapport de performance chaque mois.",
         figures: ["Près de 900 visiteurs accompagnés en un an", "Plus de 3 800 messages", "Abonnement renouvelé"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
@@ -222,7 +222,7 @@ const fr = {
         sector: "Enseignement supérieur agricole",
         service: "Site web conçu avec l'IA",
         description:
-          "Le site web d'une structure affiliée, conçu avec l'IA. Le projet qui a ouvert CTL à de nouveaux terrains.",
+          "Le site web d'une structure affiliée, conçu avec des outils IA. Le projet qui a ouvert CTL à de nouveaux terrains, et ouvert la voie à Neo Docs.",
         figures: [],
         figuresApproved: false,
         logo: "/images/logos/ena-meknes-trim.png",
@@ -406,7 +406,7 @@ const en: SiteContent = {
         sector: "Home appliance and electronics retail",
         service: "AI customer service agent",
         description:
-          "A large-scale project: an AI customer service agent, in 4 languages, backing up the call center.",
+          "A big project, carried over more than a year and a half: an AI customer service agent in 4 languages, backing up the call center. It advises customers, explains credit options and tracks orders.",
         figures: ["10,000 tickets handled a month", "Replies in under 2 seconds", "24/7, in 4 languages"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -417,7 +417,7 @@ const en: SiteContent = {
         sector: "Bedding, Moroccan brand since 1993",
         service: "AI customer service agent",
         description:
-          "Our first client, and a decisive step for CTL. An AI agent supports their customers every day.",
+          "Our first client, and a decisive step for CTL. An AI agent advises their customers on products and tracks orders, with a performance report every month.",
         figures: ["Nearly 900 visitors helped in a year", "3,800+ messages", "Subscription renewed"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
@@ -428,7 +428,7 @@ const en: SiteContent = {
         sector: "Agricultural higher education",
         service: "Website built with AI",
         description:
-          "The website of an affiliated organization, built with AI. The project that opened CTL to new ground.",
+          "The website of an affiliated organization, built with AI tools. The project that opened CTL to new ground and paved the way for Neo Docs.",
         figures: [],
         figuresApproved: false,
         logo: "/images/logos/ena-meknes-trim.png",
@@ -609,7 +609,7 @@ const ar: SiteContent = {
         sector: "توزيع الأجهزة المنزلية والإلكترونيات",
         service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
         description:
-          "مشروع كبير: وكيل خدمة عملاء بأربع لغات، داعم لمركز الاتصال.",
+          "مشروع كبير امتد لأكثر من سنة ونصف: وكيل خدمة عملاء بأربع لغات، داعم لمركز الاتصال. ينصح العملاء، يشرح القروض ويتابع الطلبات.",
         figures: ["10 000 تذكرة تتم معالجتها شهريا", "رد في أقل من ثانيتين", "على مدار الساعة، بأربع لغات"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -620,7 +620,7 @@ const ar: SiteContent = {
         sector: "أفرشة، علامة مغربية منذ 1993",
         service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
         description:
-          "أول عملائنا، وخطوة حاسمة في مسار CTL. وكيل ذكاء اصطناعي يرافق عملاءهم يوميا.",
+          "أول عملائنا، وخطوة حاسمة في مسار CTL. وكيل ذكاء اصطناعي ينصح عملاءهم حول المنتجات ويتابع الطلبات، مع تقرير أداء كل شهر.",
         figures: ["قرابة 900 زائر في سنة", "أكثر من 3 800 رسالة", "تجديد الاشتراك"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
@@ -631,7 +631,7 @@ const ar: SiteContent = {
         sector: "التعليم العالي الفلاحي",
         service: "موقع إلكتروني مصمم بالذكاء الاصطناعي",
         description:
-          "الموقع الإلكتروني لمؤسسة تابعة، صُمم بالذكاء الاصطناعي. المشروع الذي فتح أمام CTL آفاقا جديدة.",
+          "الموقع الإلكتروني لمؤسسة تابعة، صُمم بأدوات الذكاء الاصطناعي. المشروع الذي فتح أمام CTL آفاقا جديدة ومهد الطريق لـ Neo Docs.",
         figures: [],
         figuresApproved: false,
         logo: "/images/logos/ena-meknes-trim.png",
