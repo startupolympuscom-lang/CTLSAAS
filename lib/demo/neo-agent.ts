@@ -295,10 +295,10 @@ const r = {
     darija: "Lmagasin dyalna f Meknès m7loul men tnin l sebt, men 9 l 20. W service client online kayjawb 24/24.",
   } as Phrases,
   human: {
-    fr: (ticket: string) => `Je comprends votre mécontentement, et je suis désolé. Je vous transfère à un conseiller : le dossier ${ticket} est ouvert en priorité, avec l'historique de notre échange, pour que vous n'ayez rien à répéter. Il vous rappelle dans les 2 heures (9 h – 19 h).`,
-    en: (ticket: string) => `I understand your frustration, and I'm sorry. I'm handing you over to an advisor: case ${ticket} is open as a priority, with our conversation attached, so you won't have to repeat anything. They'll call you back within 2 hours (9 am – 7 pm).`,
-    ar: (ticket: string) => `أتفهم استياءك، ونعتذر عن ذلك. سأحولك إلى مستشار: فتحت الملف ${ticket} بأولوية، مع سجل محادثتنا، حتى لا تضطر إلى إعادة أي شيء. سيتصل بك خلال ساعتين (من 9 إلى 19).`,
-    darija: (ticket: string) => `Fhemtek, w smeh lina. Ghadi n7awlek l conseiller: 7elit dossier ${ticket} b priorité, m3a l'historique dyal hadchi li tkellemna fih, bach ma t3awed walo. Ghadi y3iyet lik f 2 d sa3at (men 9 l 19).`,
+    fr: (ticket: string) => `Je comprends votre mécontentement, et je suis désolé. Je vous transfère à un conseiller : le dossier ${ticket} est ouvert en priorité, avec l'historique de notre échange, pour que vous n'ayez rien à répéter. Il vous rappelle dans les 2 heures.`,
+    en: (ticket: string) => `I understand your frustration, and I'm sorry. I'm handing you over to an advisor: case ${ticket} is open as a priority, with our conversation attached, so you won't have to repeat anything. They'll call you back within 2 hours.`,
+    ar: (ticket: string) => `أتفهم استياءك، ونعتذر عن ذلك. سأحولك إلى مستشار: فتحت الملف ${ticket} بأولوية، مع سجل محادثتنا، حتى لا تضطر إلى إعادة أي شيء. سيتصل بك خلال ساعتين.`,
+    darija: (ticket: string) => `Fhemtek, w smeh lina. Ghadi n7awlek l conseiller: 7elit dossier ${ticket} b priorité, m3a l'historique dyal hadchi li tkellemna fih, bach ma t3awed walo. Ghadi y3iyet lik f 2 d sa3at.`,
   },
   sav: {
     fr: (ticket: string) => `Désolé pour ce souci. Votre appareil est couvert par la garantie de 2 ans. J'ai ouvert la demande d'intervention ${ticket} : un technicien vous appelle sous 24 h pour fixer un rendez-vous à domicile.`,
