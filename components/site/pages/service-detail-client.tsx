@@ -49,7 +49,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
         text={slug === "ateliers" ? service.solution.replace(/\s*\([^)]*\)(?=\.?$)/, "") : service.solution}
         tools={
           slug === "ateliers"
-            ? { label: language === "en" ? "On the tool your teams choose" : "Sur l'outil choisi par vos équipes", items: c.workshops.tools }
+            ? { label: language === "en" ? "On the tool of your choice" : "Sur l'outil de votre choix", items: c.workshops.tools }
             : undefined
         }
         cta={{ href: service.ctaHref, label: service.cta }}

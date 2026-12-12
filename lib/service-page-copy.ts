@@ -95,14 +95,14 @@ const fr: ServicePages = {
       { title: "Noter et prioriser", text: "Niveau d'autonomie, note sur 4 critères, puis choix du premier cas à prototyper." },
       { title: "Sur site ou en ligne", text: "2 heures avec vos équipes, dans vos locaux ou à distance." },
       { title: "Construire ensemble", text: "Après l'atelier, nous construisons les solutions avec vos équipes." },
-      { title: "Sur vos outils", text: "n8n, Power Automate ou SAP Joule : l'outil que vos équipes choisissent." },
+      { title: "Sur vos outils", text: "n8n, Power Automate ou SAP Joule : l'outil de votre choix." },
     ],
     impactIntro:
       "Vos équipes repartent avec la liste des tâches qui leur coûtent le plus de temps, notées et priorisées, et un premier cas prêt à prototyper.",
     benefits: [
       "Des cas d'usage choisis par vos propres équipes",
       "Un premier cas prioritaire prêt à prototyper",
-      "Moins de ressaisies, de relances et de rapports faits à la main",
+      "Moins de saisie manuelle, de relances et de rapports faits à la main",
       "Des agents et des workflows qu'elles savent faire évoluer",
       "Une feuille de route claire",
     ],
@@ -178,14 +178,14 @@ const en: ServicePages = {
       { title: "Score and prioritize", text: "Autonomy level, a score on 4 criteria, then the first case to prototype." },
       { title: "On site or online", text: "2 hours with your teams, at your premises or remotely." },
       { title: "Build together", text: "After the workshop, we build the solutions with your teams." },
-      { title: "On your tools", text: "n8n, Power Automate or SAP Joule: the tool your teams choose." },
+      { title: "On your tools", text: "n8n, Power Automate or SAP Joule: the tool of your choice." },
     ],
     impactIntro:
       "Your teams leave with the list of tasks that cost them the most time, scored and prioritized, and a first case ready to prototype.",
     benefits: [
       "Use cases chosen by your own teams",
       "A first priority case ready to prototype",
-      "Less re-keying, chasing and manual reporting",
+      "Less manual data entry, chasing and manual reporting",
       "Agents and workflows they can keep improving",
       "A clear roadmap",
     ],

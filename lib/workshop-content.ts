@@ -268,7 +268,7 @@ const fr: WorkshopCopy = {
   },
   after: {
     title: "Et après l'atelier ?",
-    text: "Nous construisons les solutions avec vos équipes, sur l'outil de leur choix, puis nous mesurons le temps gagné.",
+    text: "Nous construisons les solutions avec vos équipes, sur l'outil de votre choix, puis nous mesurons le temps gagné.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "Méthode adaptée des outils de design thinking publics de SAP AppHaus.",
@@ -467,7 +467,7 @@ const en: WorkshopCopy = {
   },
   after: {
     title: "What happens after the workshop?",
-    text: "We build the solutions with your teams, on the tool of their choice, then measure the time saved.",
+    text: "We build the solutions with your teams, on the tool of your choice, then measure the time saved.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "Method adapted from SAP AppHaus' public design-thinking toolkit.",
@@ -651,7 +651,7 @@ const ar: WorkshopCopy = {
   },
   after: {
     title: "وماذا بعد الورشة؟",
-    text: "نبني الحلول مع فرقك على الأداة التي يختارونها، ثم نقيس الوقت الذي تم توفيره.",
+    text: "نبني الحلول مع فرقك على الأداة التي تختارها، ثم نقيس الوقت الذي تم توفيره.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
   },
   credit: "منهجية مقتبسة من أدوات التفكير التصميمي العمومية لـ SAP AppHaus.",

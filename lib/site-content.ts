@@ -171,10 +171,10 @@ const fr = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "Ressaisies, copier-coller entre fichiers, relances par email : en 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
-        problem: "Vos équipes passent des heures à ressaisir des données, relancer des validations et compiler des rapports à la main.",
+        short: "Saisie manuelle, copier-coller entre fichiers, relances par email : en 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
+        problem: "Vos équipes passent des heures en saisie manuelle, à relancer des validations et à compiler des rapports à la main.",
         solution:
-          "Un atelier avec vos employés pour identifier les tâches répétitives qui ralentissent leur quotidien, puis construire avec eux les agents et les workflows qui les prennent en charge, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
+          "Un atelier avec vos employés pour identifier les tâches répétitives qui ralentissent leur quotidien, puis construire avec eux les agents IA et les workflows qui les prennent en charge, sur l'outil de votre choix (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 heures, sur site ou en ligne.",
         points: [
@@ -234,7 +234,7 @@ const fr = {
     title: "De l'idée à la production, en 3 étapes",
     steps: [
       { title: "On cible les gains", text: "En 2 heures d'atelier, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
-      { title: "On le prouve sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de leur choix. Vous jugez sur pièce, avant tout engagement." },
+      { title: "On le prouve sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de votre choix. Vous jugez sur pièce, avant tout engagement." },
       { title: "On déploie, on mesure", text: "Nous mettons la solution en production et mesurons chaque mois le temps réellement gagné. Puis nous attaquons le cas suivant." },
     ],
   },
@@ -252,7 +252,7 @@ const fr = {
     ],
     afterTitle: "Et après l'atelier ?",
     afterText:
-      "Nous construisons les solutions avec vos équipes, sur l'outil de leur choix. Vos employés repartent avec des agents et des workflows qu'ils comprennent et savent faire évoluer.",
+      "Nous construisons les solutions avec vos équipes, sur l'outil de votre choix. Vos employés repartent avec des agents et des workflows qu'ils comprennent et savent faire évoluer.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "Réserver un atelier",
   },
@@ -377,10 +377,10 @@ const en: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "Re-keying data, copy-pasting between files, chasing approvals by email: in 2 hours, we pinpoint with your teams what eats up their time.",
-        problem: "Your teams spend hours re-entering data, chasing approvals and building reports by hand.",
+        short: "Manual data entry, copy-pasting between files, chasing approvals by email: in 2 hours, we pinpoint with your teams what eats up their time.",
+        problem: "Your teams spend hours on manual data entry, chasing approvals and building reports by hand.",
         solution:
-          "A workshop with your employees to identify the repetitive tasks that slow down their day, then build with them the agents and workflows that take them over, on the tool of their choice (n8n, Power Automate, SAP Joule).",
+          "A workshop with your employees to identify the repetitive tasks that slow down their day, then build with them the AI agents and workflows that take them over, on the tool of your choice (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 hours, on site or online.",
         points: [
@@ -440,7 +440,7 @@ const en: SiteContent = {
     title: "From idea to production, in 3 steps",
     steps: [
       { title: "We pinpoint the gains", text: "In a 2-hour workshop, your teams identify the tasks that cost them the most time. You leave with 2 to 3 scored use cases, ranked by impact, and a clear roadmap." },
-      { title: "We prove it on your data", text: "We build the top-priority case with your teams, on your real data and in the tool they choose. You judge the result before committing to anything." },
+      { title: "We prove it on your data", text: "We build the top-priority case with your teams, on your real data and in the tool you choose. You judge the result before committing to anything." },
       { title: "We deploy and measure", text: "We put the solution into production and measure the time actually saved, every month. Then we tackle the next case." },
     ],
   },
@@ -458,7 +458,7 @@ const en: SiteContent = {
     ],
     afterTitle: "What happens after the workshop?",
     afterText:
-      "We build the solutions with your teams, on the tool of their choice. Your employees leave with agents and workflows they understand and can keep improving.",
+      "We build the solutions with your teams, on the tool of your choice. Your employees leave with agents and workflows they understand and can keep improving.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "Book a workshop",
   },
@@ -580,10 +580,10 @@ const ar: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "إعادة إدخال البيانات، النسخ واللصق بين الملفات، المتابعة عبر البريد: في ساعتين نحدد مع فرقك ما يستهلك معظم وقتها.",
-        problem: "تقضي فرقك ساعات في إعادة إدخال البيانات ومتابعة الموافقات وإعداد التقارير يدويا.",
+        short: "الإدخال اليدوي للبيانات، النسخ واللصق بين الملفات، المتابعة عبر البريد: في ساعتين نحدد مع فرقك ما يستهلك معظم وقتها.",
+        problem: "تقضي فرقك ساعات في الإدخال اليدوي للبيانات ومتابعة الموافقات وإعداد التقارير يدويا.",
         solution:
-          "ورشة مع موظفيك لتحديد المهام المتكررة التي تبطئ عملهم اليومي، ثم بناء الوكلاء ومسارات العمل التي تتكفل بها معهم، على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
+          "ورشة مع موظفيك لتحديد المهام المتكررة التي تبطئ عملهم اليومي، ثم بناء وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بها معهم، على الأداة التي تختارها (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
         audience: "ساعتان، حضوريا أو عن بعد.",
         points: [
@@ -643,7 +643,7 @@ const ar: SiteContent = {
     title: "من الفكرة إلى التشغيل، في 3 مراحل",
     steps: [
       { title: "نحدد المكاسب", text: "في ورشة مدتها ساعتان، تحدد فرقك المهام التي تستنزف أكبر قدر من وقتها. وتغادر بـ2 إلى 3 حالات استخدام مقيّمة ومرتبة حسب الأثر، مع خارطة طريق واضحة." },
-      { title: "نثبت النتيجة على بياناتك", text: "نبني الحالة ذات الأولوية مع فرقك، على بياناتك الحقيقية وبالأداة التي يختارونها. تحكم على النتيجة قبل أي التزام." },
+      { title: "نثبت النتيجة على بياناتك", text: "نبني الحالة ذات الأولوية مع فرقك، على بياناتك الحقيقية وبالأداة التي تختارها. تحكم على النتيجة قبل أي التزام." },
       { title: "ننشر ونقيس", text: "نضع الحل في الإنتاج ونقيس كل شهر الوقت الموفر فعلا. ثم ننتقل إلى الحالة التالية." },
     ],
   },
@@ -659,7 +659,7 @@ const ar: SiteContent = {
       { title: "التقييم والترتيب", text: "مستوى الاستقلالية، وتقييم على 4 معايير، ثم اختيار الحالة الأولى للنموذج الأولي." },
     ],
     afterTitle: "وماذا بعد الورشة؟",
-    afterText: "نبني الحلول مع فرقك على الأداة التي يختارونها. يغادر موظفوك بوكلاء وسير عمل يفهمونها ويستطيعون تطويرها.",
+    afterText: "نبني الحلول مع فرقك على الأداة التي تختارها. يغادر موظفوك بوكلاء وسير عمل يفهمونها ويستطيعون تطويرها.",
     tools: ["n8n", "Power Automate", "SAP Joule"],
     cta: "احجز ورشة",
   },
