@@ -140,7 +140,7 @@ const fr = {
         solution:
           "Un agent IA sur votre site, WhatsApp et Google Maps répond en darija, français et arabe, suit les commandes et passe la main à un humain quand il le faut.",
         audienceLabel: "Preuve",
-        audience: "En production chez Electroplanet et Salidor, avec un rapport de performance mensuel.",
+        audience: "Déployé chez Electroplanet et Salidor, avec un rapport de performance mensuel.",
         points: [
           "Disponible 24h/24, 7j/7",
           "Conseil produit, prix, crédit et moyens de paiement",
@@ -200,7 +200,7 @@ const fr = {
         sector: "Distribution d'électroménager et d'électronique",
         service: "Agent service client IA",
         description:
-          "Un agent IA de service client sur le site e-commerce, en relais du centre d'appel. Il conseille les clients, explique le crédit et les moyens de paiement, et suit les commandes.",
+          "Un agent IA de service client, en relais du centre d'appel. Il conseille les clients, explique le crédit et les moyens de paiement, et suit les commandes.",
         figures: ["10 000 tickets traités par mois", "Réponse en moins de 2 secondes", "24h/24, en 4 langues"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -346,7 +346,7 @@ const en: SiteContent = {
         solution:
           "An AI agent on your website, WhatsApp and Google Maps answers in Darija, French and Arabic, tracks orders and hands over to a person when needed.",
         audienceLabel: "Proof",
-        audience: "Live at Electroplanet and Salidor, with a monthly performance report.",
+        audience: "Deployed at Electroplanet and Salidor, with a monthly performance report.",
         points: [
           "Available 24/7",
           "Product advice, prices, credit and payment options",
@@ -406,7 +406,7 @@ const en: SiteContent = {
         sector: "Home appliance and electronics retail",
         service: "AI customer service agent",
         description:
-          "An AI customer service agent on the e-commerce site, backing up the call center. It advises customers, explains credit and payment options, and tracks orders.",
+          "An AI customer service agent, backing up the call center. It advises customers, explains credit and payment options, and tracks orders.",
         figures: ["10,000 tickets handled a month", "Replies in under 2 seconds", "24/7, in 4 languages"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -549,7 +549,7 @@ const ar: SiteContent = {
         solution:
           "وكيل ذكاء اصطناعي على موقعك وواتساب وخرائط Google يجيب بالدارجة والفرنسية والعربية، يتابع الطلبات ويحيل إلى موظف عند الحاجة.",
         audienceLabel: "الدليل",
-        audience: "يعمل لدى Electroplanet وSalidor، مع تقرير أداء شهري.",
+        audience: "تم نشره لدى Electroplanet وSalidor، مع تقرير أداء شهري.",
         points: [
           "متاح على مدار الساعة طوال الأسبوع",
           "نصائح حول المنتجات والأسعار والقروض وطرق الدفع",
@@ -609,7 +609,7 @@ const ar: SiteContent = {
         sector: "توزيع الأجهزة المنزلية والإلكترونيات",
         service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
         description:
-          "وكيل خدمة عملاء على موقع التجارة الإلكترونية، داعم لمركز الاتصال. ينصح العملاء، يشرح القروض وطرق الدفع، ويتابع الطلبات.",
+          "وكيل خدمة عملاء، داعم لمركز الاتصال. ينصح العملاء، يشرح القروض وطرق الدفع، ويتابع الطلبات.",
         figures: ["10 000 تذكرة تتم معالجتها شهريا", "رد في أقل من ثانيتين", "على مدار الساعة، بأربع لغات"],
         figuresApproved: approvals.electroplanetFigures,
         logo: "/images/logos/electroplanet-trim.png",
@@ -723,8 +723,8 @@ export const articles: ArticleCopy[] = [
     excerpt:
       "Avec Electroplanet, CTL a changé d'échelle : un agent IA qui traite 10 000 tickets par mois, 24h/24, en 4 langues.",
     paragraphs: [
-      "Avec Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, CTL a changé d'échelle. Le défi : un agent IA de service client sur leur site e-commerce, capable de traiter 10 000 tickets par mois. Un projet exigeant : il nous a fallu plus d'un an et demi pour faire valider le projet et le mettre en production. Un long chemin, qui nous a appris la patience et nous a poussés à aller plus loin à chaque étape.",
-      "Aujourd'hui, l'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
+      "Avec Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, CTL a changé d'échelle. Le défi : un agent IA de service client capable de traiter 10 000 tickets par mois. Un projet exigeant : il nous a fallu plus d'un an et demi pour faire valider le projet et le mettre en production. Un long chemin, qui nous a appris la patience et nous a poussés à aller plus loin à chaque étape.",
+      "L'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
     ],
     bullets: {
       intro: "Les résultats, chaque mois :",
