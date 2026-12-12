@@ -11,6 +11,51 @@ import { DotField } from "./dot-field"
 import { GlowCurve } from "./glow-curve"
 import { usePrefersReducedMotion } from "./hooks"
 
+const liveLogs = {
+  fr: [
+    { agent: "agent_avis", action: "réponse publiée", detail: "1,2 s" },
+    { agent: "agent_client", action: "commande suivie", detail: "darija" },
+    { agent: "neo_docs", action: "facture → ERP", detail: "via API" },
+    { agent: "agent_sav", action: "ticket créé", detail: "TCK-1042" },
+  ],
+  en: [
+    { agent: "review_agent", action: "reply posted", detail: "1.2 s" },
+    { agent: "service_agent", action: "order tracked", detail: "darija" },
+    { agent: "neo_docs", action: "invoice → ERP", detail: "via API" },
+    { agent: "support_agent", action: "ticket created", detail: "TCK-1042" },
+  ],
+}
+
+function LiveLog({ language, reduced }: { language: string; reduced: boolean }) {
+  const logs = language === "en" ? liveLogs.en : liveLogs.fr
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    if (reduced) return
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % logs.length), 2600)
+    return () => window.clearInterval(id)
+  }, [reduced, logs.length])
+  const log = logs[index]
+  return (
+    <div
+      dir="ltr"
+      className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs text-white/70 backdrop-blur"
+      aria-hidden="true"
+    >
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+      </span>
+      <span className="text-white/40">live</span>
+      <span key={index} className="animate-ctl-pop whitespace-nowrap">
+        <span className="text-ctl-yellow">{log.agent}</span>
+        <span className="text-white/40"> › </span>
+        {log.action}
+        <span className="text-emerald-400"> · {log.detail}</span>
+      </span>
+    </div>
+  )
+}
+
 const chipPositions = [
   "top-[20%] -left-6",
   "top-[14%] -right-4",
@@ -66,7 +111,9 @@ export function ExperienceHero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] items-center gap-12 lg:gap-6">
           <div className="text-center lg:text-start">
-            <h1 className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.25rem] font-semibold tracking-tight text-balance">
+            <LiveLog language={language} reduced={reduced} />
+
+            <h1 className="mt-8 font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.25rem] font-semibold tracking-tight text-balance">
               {c.hero.titlePrefix} <span className="text-ctl-yellow">{c.hero.titleHighlight}</span>
             </h1>
             <p className="mt-7 text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mx-auto lg:mx-0 text-pretty">
