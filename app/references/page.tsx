@@ -3,7 +3,7 @@ import ReferencesClient from "@/components/site/pages/references-client"
 
 export const metadata: Metadata = {
   title: "Références | CTL",
-  description: "Agents IA de service client en production chez Electroplanet et Salidor.",
+  description: "Les clients de CTL et les structures qui l'ont incubée : Université Al Akhawayn et Startup Olympus.",
   alternates: { canonical: "https://www.ctlsolution.org/references" },
 }
 

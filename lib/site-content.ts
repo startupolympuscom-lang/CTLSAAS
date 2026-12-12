@@ -186,8 +186,9 @@ const fr = {
   },
   references: {
     eyebrow: "RÉFÉRENCES",
-    title: "Ce que nos clients en disent",
-    pageIntro: "Des projets en production chez des entreprises marocaines, suivis chaque mois.",
+    title: "Ils avancent avec CTL",
+    pageIntro:
+      "Les entreprises qui utilisent nos agents IA au quotidien, et les structures qui ont incubé CTL : l'Université Al Akhawayn et Startup Olympus.",
     figuresTitle: "Résultats",
     items: [
       {
@@ -392,8 +393,9 @@ const en: SiteContent = {
   },
   references: {
     eyebrow: "REFERENCES",
-    title: "What our clients say",
-    pageIntro: "Projects live at Moroccan companies, reviewed every month.",
+    title: "They move forward with CTL",
+    pageIntro:
+      "The companies that use our AI agents every day, and the organizations that incubated CTL: Al Akhawayn University and Startup Olympus.",
     figuresTitle: "Results",
     items: [
       {
@@ -595,8 +597,8 @@ const ar: SiteContent = {
   },
   references: {
     eyebrow: "المراجع",
-    title: "ماذا يقول عملاؤنا",
-    pageIntro: "مشاريع تعمل لدى شركات مغربية، وتُتابع كل شهر.",
+    title: "يتقدمون مع CTL",
+    pageIntro: "الشركات التي تستخدم وكلاءنا الأذكياء يوميا، والجهات التي احتضنت CTL: جامعة الأخوين وStartup Olympus.",
     figuresTitle: "النتائج",
     items: [
       {
