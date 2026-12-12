@@ -170,7 +170,7 @@ const fr = {
       },
       {
         slug: "ateliers",
-        title: "Ateliers agents IA & workflows",
+        title: "Ateliers IA & productivité",
         short: "Un atelier avec vos équipes pour savoir où l'IA vous fera gagner du temps.",
         problem: "Vos équipes savent que l'IA peut aider, mais pas par où commencer.",
         solution:
@@ -376,7 +376,7 @@ const en: SiteContent = {
       },
       {
         slug: "ateliers",
-        title: "AI agents & workflows workshops",
+        title: "AI & productivity workshops",
         short: "A workshop with your teams to find where AI will save you time.",
         problem: "Your teams know AI can help, but not where to start.",
         solution:
@@ -579,7 +579,7 @@ const ar: SiteContent = {
       },
       {
         slug: "ateliers",
-        title: "ورشات وكلاء الذكاء الاصطناعي ومسارات العمل",
+        title: "ورشات الذكاء الاصطناعي والإنتاجية",
         short: "ورشة مع فرقك لمعرفة أين سيوفر لكم الذكاء الاصطناعي الوقت.",
         problem: "تعرف فرقك أن الذكاء الاصطناعي يمكن أن يساعد، لكنها لا تعرف من أين تبدأ.",
         solution:

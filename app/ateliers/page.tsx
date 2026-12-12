@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import ServiceDetailClient from "@/components/site/pages/service-detail-client"
 
 export const metadata: Metadata = {
-  title: "Ateliers agents IA & workflows | CTL",
+  title: "Ateliers IA & productivité | CTL",
   description:
     "Un atelier de 2 heures avec vos équipes pour repérer les tâches que l'IA peut prendre en charge.",
   alternates: { canonical: "https://www.ctlsolution.org/ateliers" },
