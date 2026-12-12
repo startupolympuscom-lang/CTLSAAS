@@ -102,7 +102,7 @@ const fr = {
     titleHighlight: "Traités par l'IA, pilotés par vous.",
     description:
       "CTL conçoit et déploie des agents IA pour les enseignes et industriels marocains. Service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
-    primaryCta: "Réserver un atelier découverte",
+    primaryCta: "Réserver un atelier",
     secondaryCta: "Voir nos références",
   },
   logos: {
@@ -170,7 +170,7 @@ const fr = {
       },
       {
         slug: "ateliers",
-        title: "Ateliers découverte IA",
+        title: "Ateliers agents IA & workflows",
         short: "Un atelier avec vos équipes pour savoir où l'IA vous fera gagner du temps.",
         problem: "Vos équipes savent que l'IA peut aider, mais pas par où commencer.",
         solution:
@@ -308,7 +308,7 @@ const en: SiteContent = {
     titleHighlight: "Handled by AI, steered by you.",
     description:
       "CTL designs and deploys AI agents for Moroccan retailers and manufacturers. Customer service in Darija, French and Arabic, Google review management, and automatic data entry into your ERP.",
-    primaryCta: "Book a discovery workshop",
+    primaryCta: "Book a workshop",
     secondaryCta: "See our references",
   },
   logos: {
@@ -376,7 +376,7 @@ const en: SiteContent = {
       },
       {
         slug: "ateliers",
-        title: "AI discovery workshops",
+        title: "AI agents & workflows workshops",
         short: "A workshop with your teams to find where AI will save you time.",
         problem: "Your teams know AI can help, but not where to start.",
         solution:
@@ -579,7 +579,7 @@ const ar: SiteContent = {
       },
       {
         slug: "ateliers",
-        title: "ورشات استكشاف الذكاء الاصطناعي",
+        title: "ورشات وكلاء الذكاء الاصطناعي ومسارات العمل",
         short: "ورشة مع فرقك لمعرفة أين سيوفر لكم الذكاء الاصطناعي الوقت.",
         problem: "تعرف فرقك أن الذكاء الاصطناعي يمكن أن يساعد، لكنها لا تعرف من أين تبدأ.",
         solution:

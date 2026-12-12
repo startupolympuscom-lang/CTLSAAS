@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CTL | Agents IA pour les entreprises marocaines",
     description:
-      "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers découverte IA.",
+      "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers agents IA & workflows.",
     url: "https://www.ctlsolution.org",
     images: [
       {
@@ -35,7 +35,7 @@ const homeFAQs = [
   {
     question: "Quels services propose CTL ?",
     answer:
-      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, l'indexation automatique des documents financiers dans l'ERP (Neo Docs) et des ateliers découverte IA pour les équipes.",
+      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, l'indexation automatique des documents financiers dans l'ERP (Neo Docs) et des ateliers agents IA & workflows pour les équipes.",
   },
   {
     question: "Où est basée CTL ?",
@@ -48,7 +48,7 @@ const homeFAQs = [
   {
     question: "Comment démarrer avec CTL ?",
     answer:
-      "Par un atelier découverte de 2 heures avec vos équipes, pour repérer les tâches à confier à l'IA.",
+      "Par un atelier de 2 heures avec vos équipes, pour repérer les tâches à confier à l'IA.",
   },
 ]
 
