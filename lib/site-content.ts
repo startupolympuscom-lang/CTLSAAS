@@ -739,16 +739,16 @@ export const articles: ArticleCopy[] = [
     tag: "Projet client",
     title: "Salidor, notre premier client : une étape décisive pour CTL",
     excerpt:
-      "Premier client de CTL, Salidor a marqué une étape décisive dans la construction de CTL comme startup sur le marché marocain.",
+      "CTL n'était qu'une toute jeune startup quand Salidor a décidé de lui faire confiance. Une étape décisive dans notre construction sur le marché marocain.",
     paragraphs: [
-      "Salidor, marque marocaine de literie depuis 1993, a été le premier client de CTL. Une étape décisive dans notre parcours : la première entreprise à faire confiance à notre jeune startup, et la preuve que nos agents IA répondent à un vrai besoin sur le marché marocain.",
-      "Nous avons conçu et mis en ligne un agent IA de service client sur salidor.com, en ligne depuis septembre 2025. Disponible 24h/24 sur toutes les pages du site, il accueille les visiteurs avec un message proactif (« Besoin d'une réponse rapide ? »), conseille les produits, explique les conditions de vente et suit les commandes. Un rapport de performance est envoyé chaque mois.",
+      "CTL n'était encore qu'une toute jeune startup quand Salidor, marque marocaine de literie depuis 1993, a décidé de nous faire confiance. Notre premier client. Pour nous, c'était bien plus qu'un contrat : la preuve que nos agents IA répondaient à un vrai besoin sur le marché marocain, et une étape décisive dans la construction de CTL.",
+      "Premier projet, premiers défis : il a fallu tout construire en avançant. En septembre 2025, l'agent IA de service client était en ligne sur salidor.com. Disponible 24h/24 sur toutes les pages du site, il accueille les visiteurs avec un message proactif (« Besoin d'une réponse rapide ? »), conseille les produits, explique les conditions de vente et suit les commandes. Chaque mois, un rapport de performance permet de suivre ses progrès.",
     ],
     bullets: {
       intro: "Les résultats en un an :",
       items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
     },
-    closing: "Salidor a renouvelé son abonnement.",
+    closing: "Un an plus tard, Salidor a renouvelé son abonnement. La plus belle des validations.",
     image: {
       src: "/images/news/ctl-salidor.jpg",
       alt: "Logos de CTL et de Salidor",
@@ -762,10 +762,10 @@ export const articles: ArticleCopy[] = [
     tag: "Projet client",
     title: "Electroplanet : un agent IA de service client à grande échelle",
     excerpt:
-      "Un projet complexe mené de bout en bout : un agent IA qui répond aux clients d'Electroplanet 24h/24, en 4 langues.",
+      "Avec Electroplanet, CTL a changé d'échelle : un agent IA qui traite 10 000 tickets par mois, 24h/24, en 4 langues.",
     paragraphs: [
-      "Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, a confié à CTL un projet exigeant : un agent IA de service client sur son site e-commerce, capable de traiter 10 000 tickets par mois.",
-      "L'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
+      "Avec Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, CTL a changé d'échelle. Le défi : un agent IA de service client sur leur site e-commerce, capable de traiter 10 000 tickets par mois. Un projet exigeant, qui nous a poussés à aller plus loin à chaque étape.",
+      "Aujourd'hui, l'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
     ],
     bullets: {
       intro: "Les résultats, chaque mois :",
@@ -775,6 +775,7 @@ export const articles: ArticleCopy[] = [
         "Des réponses en moins de 2 secondes",
       ],
     },
+    closing: "Un projet complexe, des résultats concrets : exactement ce pour quoi CTL existe.",
     image: {
       src: "/images/news/ctl-electroplanet.jpg",
       alt: "Logos de CTL et d'Electroplanet",
@@ -783,21 +784,23 @@ export const articles: ArticleCopy[] = [
   },
   {
     slug: "ena-meknes",
-    published: false,
+    published: true,
     date: "",
     tag: "Projet",
-    title: "L'École nationale d'agriculture de Meknès fait confiance à CTL",
-    excerpt: "Un site web conçu et livré en s'appuyant sur des outils d'IA.",
+    title: "ENA Meknès : le projet qui nous a fait voir plus grand",
+    excerpt:
+      "Notre troisième projet : un site web conçu avec l'IA pour une structure affiliée à l'École nationale d'agriculture de Meknès. Un pari qui a donné confiance à toute l'équipe.",
     paragraphs: [
-      "Troisième projet pour CTL : des membres de l'École nationale d'agriculture de Meknès nous ont confié le développement d'un site web. Nous l'avons conçu et livré en nous appuyant sur des outils d'IA.",
+      "Quand l'École nationale d'agriculture de Meknès nous a confié le site web d'une de ses structures affiliées, on s'est posé la question. Jusque-là, CTL faisait une chose et la faisait bien : des agents IA de service client. Un site web, c'était un tout autre terrain.",
+      "On a dit oui, et on a choisi de le construire autrement : en nous appuyant sur des outils d'IA innovants à chaque étape, de la structure du site aux contenus, jusqu'à la mise en ligne. Il y a eu des imprévus, des allers-retours, des moments où il a fallu revoir notre façon de faire. À chaque fois, on a trouvé une solution, et le site a été livré.",
+      "Ce troisième projet a changé notre regard sur CTL. Il a donné confiance à l'équipe et nous a montré notre vraie force : savoir mettre l'IA au service d'un besoin, quel qu'il soit, bien au-delà de l'agent de service client.",
+      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents. Elle a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
     ],
-    bullets: {
-      intro: "Ce que l'IA a apporté :",
-      items: [
-        "Un développement plus rapide, de la maquette à la mise en ligne",
-        "Un design moderne et adapté au mobile",
-        "Des contenus rédigés et structurés plus vite",
-      ],
+    closing: "Et on ne compte pas s'arrêter là.",
+    image: {
+      src: "/images/news/ctl-ena-meknes.jpg",
+      alt: "Logos de CTL et de l'École nationale d'agriculture de Meknès",
+      focus: "center",
     },
   },
 ]
