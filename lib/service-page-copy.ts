@@ -54,7 +54,7 @@ const fr: ServicePages = {
       { title: "Le ton de votre marque", text: "Ton et règles de réponse définis et validés avec vous avant la mise en ligne." },
       { title: "Réponses sur mesure", text: "L'agent repère ce dont parle le client (attente, livraison, accueil, prix…) et y répond précisément." },
       { title: "Validation des avis négatifs", text: "Un avis à 1 ou 2 étoiles ? La réponse attend l'accord de votre équipe avant publication." },
-      { title: "Alerte immédiate", text: "Vos équipes sont prévenues dès qu'un avis négatif arrive." },
+      { title: "Alerte en temps réel", text: "Notification push à vos équipes dès qu'un avis négatif est publié." },
       { title: "Suivi par magasin", text: "La note de chaque magasin, suivie en temps réel dans un tableau de bord web conçu pour vous." },
     ],
     impactIntro:
@@ -137,7 +137,7 @@ const en: ServicePages = {
       { title: "Your brand's tone", text: "Tone and reply rules defined and approved with you before going live." },
       { title: "Tailored replies", text: "The agent spots what the customer talks about (waiting, delivery, staff, prices…) and answers precisely." },
       { title: "Approval for negative reviews", text: "A 1 or 2-star review? The reply waits for your team's approval before it is published." },
-      { title: "Instant alert", text: "Your teams are notified as soon as a negative review comes in." },
+      { title: "Real-time alert", text: "Push notification to your teams as soon as a negative review is posted." },
       { title: "Tracking per store", text: "Each store's rating, tracked live in a web dashboard built for you." },
     ],
     impactIntro:
