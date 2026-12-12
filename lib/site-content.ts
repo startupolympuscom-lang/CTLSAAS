@@ -116,7 +116,7 @@ const fr = {
     items: [
       {
         slug: "avis-google",
-        title: "Gestion automatisée des avis Google My Business",
+        title: "Gestion automatisée des avis Google Business",
         short: "Chaque avis reçoit une réponse, dans le ton de votre marque.",
         problem: "Vos magasins reçoivent des avis chaque jour. Beaucoup restent sans réponse et nuisent à votre présence digitale.",
         solution:
@@ -322,7 +322,7 @@ const en: SiteContent = {
     items: [
       {
         slug: "avis-google",
-        title: "Automated Google My Business review management",
+        title: "Automated Google Business review management",
         short: "Every review gets a reply, in your brand's voice.",
         problem: "Your stores receive reviews every day. Many go unanswered and hurt your digital presence.",
         solution:
@@ -525,7 +525,7 @@ const ar: SiteContent = {
     items: [
       {
         slug: "avis-google",
-        title: "إدارة آلية لتقييمات Google My Business",
+        title: "إدارة آلية لتقييمات Google Business",
         short: "كل تقييم يحصل على رد، بأسلوب علامتك.",
         problem: "تتلقى متاجرك تقييمات كل يوم. كثير منها يبقى دون رد ويضر بحضورك الرقمي.",
         solution:
