@@ -777,6 +777,8 @@ export const articles: ArticleCopy[] = [
       "L'objectif : aider les organisations à digitaliser rapidement leurs processus administratifs, en intégrant l'intelligence artificielle dans leurs systèmes, avec des solutions sur mesure et accessibles.",
       "Startup Olympus structure le programme et accompagne les organisations clientes. CTL conçoit et intègre les solutions d'IA, forme les équipes et assure le support technique.",
     ],
+    closing:
+      "Un partenariat qui ne doit rien au hasard : Abderahim Hamidine, CEO de Startup Olympus, et Mohamed Hamza Benthami, fondateur de CTL, se sont connus à l'Université Al Akhawayn. Quelques années plus tard, ils construisent ensemble.",
     image: {
       src: "/images/news/ctl-startup-olympus.jpg",
       alt: "Logos de CTL et de Startup Olympus",
