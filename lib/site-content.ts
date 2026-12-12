@@ -118,7 +118,7 @@ const fr = {
         slug: "avis-google",
         title: "Gestion automatisée des avis Google Business",
         short: "Chaque avis reçoit une réponse, dans le ton de votre marque.",
-        problem: "Vos magasins reçoivent des avis chaque jour. Beaucoup restent sans réponse et nuisent à votre présence digitale.",
+        problem: "Vos magasins reçoivent des avis chaque jour. Beaucoup restent sans réponse et freinent votre présence digitale.",
         solution:
           "Un agent IA s'en charge, magasin par magasin.",
         audienceLabel: "Pour qui",
@@ -324,7 +324,7 @@ const en: SiteContent = {
         slug: "avis-google",
         title: "Automated Google Business review management",
         short: "Every review gets a reply, in your brand's voice.",
-        problem: "Your stores receive reviews every day. Many go unanswered and hurt your digital presence.",
+        problem: "Your stores receive reviews every day. Many go unanswered and hold back your digital presence.",
         solution:
           "An AI agent handles it, store by store.",
         audienceLabel: "Who it's for",
@@ -527,7 +527,7 @@ const ar: SiteContent = {
         slug: "avis-google",
         title: "إدارة آلية لتقييمات Google Business",
         short: "كل تقييم يحصل على رد، بأسلوب علامتك.",
-        problem: "تتلقى متاجرك تقييمات كل يوم. كثير منها يبقى دون رد ويضر بحضورك الرقمي.",
+        problem: "تتلقى متاجرك تقييمات كل يوم. كثير منها يبقى دون رد ويعرقل حضورك الرقمي.",
         solution:
           "وكيل ذكاء اصطناعي يتكفل بذلك، متجرا بمتجر.",
         audienceLabel: "لمن",
