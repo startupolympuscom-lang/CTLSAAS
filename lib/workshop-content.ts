@@ -130,15 +130,15 @@ const fr: WorkshopCopy = {
       "Un agent IA accomplit une tâche précise : il planifie les étapes, utilise vos logiciels et demande une validation humaine quand c'est nécessaire. Un assistant IA réunit plusieurs agents et confie chaque demande au bon.",
     columns: ["Workflow classique", "Chatbot", "Agent IA", "Assistant IA"],
     rows: [
-      { label: "Fonctionne avec", values: ["Des règles fixes, écrites à l'avance", "Des réponses toutes faites", "Un objectif précis à atteindre", "Plusieurs agents IA, chacun spécialisé"] },
-      { label: "Face à l'imprévu", values: ["S'arrête : il est rigide", "Ne comprend pas", "S'adapte et se corrige", "Oriente la demande vers le bon agent"] },
-      { label: "Ce qu'il fait", values: ["Répète les mêmes étapes, dans le même ordre", "Répond, mais n'agit pas", "Exécute une tâche dans vos logiciels", "Prend en charge un métier entier, de bout en bout"] },
+      { label: "Fonctionne avec", values: ["Des règles fixes, définies à l'avance", "Des réponses standard, préparées à l'avance", "Un objectif précis et l'accès à vos logiciels", "Plusieurs agents, chacun sur sa tâche"] },
+      { label: "Face à l'imprévu", values: ["S'arrête : il est rigide", "Renvoie vers un conseiller", "Adapte son plan et demande validation si besoin", "Confie la demande à l'agent compétent"] },
+      { label: "Ce qu'il fait", values: ["Répète les mêmes étapes, dans le même ordre", "Répond aux questions fréquentes, sans agir", "Accomplit une tâche dans vos logiciels, de A à Z", "Prend en charge un service entier, de bout en bout"] },
       {
         label: "Exemple",
         values: [
           "Envoyer les factures clients le 25 de chaque mois à 9 h",
-          "« Quels sont vos horaires ? »",
-          "Traiter une réclamation de A à Z",
+          "« Quels sont vos horaires d'ouverture ? »",
+          "Traiter une réclamation : vérifier la commande, proposer une solution, informer le client",
           "Un assistant service client : un agent pour les commandes, un pour les retours, un pour le conseil produit",
         ],
       },
@@ -329,15 +329,15 @@ const en: WorkshopCopy = {
       "An AI agent completes a specific task: it plans the steps, uses your software and asks a human to approve when needed. An AI assistant brings several agents together and hands each request to the right one.",
     columns: ["Rule-based workflow", "Chatbot", "AI agent", "AI assistant"],
     rows: [
-      { label: "Works with", values: ["Fixed rules, written in advance", "Canned answers", "A specific goal to reach", "Several AI agents, each specialized"] },
-      { label: "When something unexpected happens", values: ["Stops: it is rigid", "Doesn't understand", "Adapts and corrects itself", "Routes the request to the right agent"] },
-      { label: "What it does", values: ["Repeats the same steps, in the same order", "Answers, but doesn't act", "Carries out a task in your software", "Handles a whole function, end to end"] },
+      { label: "Works with", values: ["Fixed rules, set in advance", "Standard answers, prepared in advance", "A specific goal and access to your software", "Several agents, each on its own task"] },
+      { label: "When something unexpected happens", values: ["Stops: it is rigid", "Hands over to a human advisor", "Adapts its plan and asks for approval when needed", "Hands the request to the right agent"] },
+      { label: "What it does", values: ["Repeats the same steps, in the same order", "Answers frequent questions, without acting", "Completes a task in your software, start to finish", "Runs a whole service, end to end"] },
       {
         label: "Example",
         values: [
           "Send customer invoices on the 25th of each month at 9 am",
           "“What are your opening hours?”",
-          "Handle a complaint end to end",
+          "Handle a complaint: check the order, offer a solution, inform the customer",
           "A customer service assistant: one agent for orders, one for returns, one for product advice",
         ],
       },
@@ -527,15 +527,15 @@ const ar: WorkshopCopy = {
       "ينجز وكيل الذكاء الاصطناعي مهمة محددة: يخطط للخطوات، ويستخدم برامجك، ويطلب موافقة بشرية عند الحاجة. أما المساعد الذكي فيجمع عدة وكلاء ويوجه كل طلب إلى الوكيل المناسب.",
     columns: ["سير عمل كلاسيكي", "روبوت محادثة", "وكيل ذكاء اصطناعي", "مساعد ذكي"],
     rows: [
-      { label: "يعمل بـ", values: ["قواعد ثابتة مكتوبة مسبقا", "أجوبة جاهزة", "هدف محدد يجب بلوغه", "عدة وكلاء، لكل منهم تخصصه"] },
-      { label: "أمام غير المتوقع", values: ["يتوقف: إنه جامد", "لا يفهم", "يتكيف ويصحح نفسه", "يوجه الطلب إلى الوكيل المناسب"] },
-      { label: "ماذا يفعل", values: ["يكرر نفس الخطوات بنفس الترتيب", "يجيب ولا يتصرف", "ينفذ مهمة داخل برامجك", "يتكفل بوظيفة كاملة من البداية إلى النهاية"] },
+      { label: "يعمل بـ", values: ["قواعد ثابتة محددة مسبقا", "أجوبة موحدة معدة مسبقا", "هدف محدد وولوج إلى برامجك", "عدة وكلاء، لكل منهم مهمته"] },
+      { label: "أمام غير المتوقع", values: ["يتوقف: إنه جامد", "يحيل إلى مستشار بشري", "يعدل خطته ويطلب الموافقة عند الحاجة", "يسند الطلب إلى الوكيل المختص"] },
+      { label: "ماذا يفعل", values: ["يكرر نفس الخطوات بنفس الترتيب", "يجيب عن الأسئلة المتكررة دون أن يتصرف", "ينجز مهمة داخل برامجك من البداية إلى النهاية", "يتكفل بخدمة كاملة من البداية إلى النهاية"] },
       {
         label: "مثال",
         values: [
           "إرسال فواتير العملاء يوم 25 من كل شهر على الساعة 9 صباحا",
           "« ما هي أوقات العمل؟ »",
-          "معالجة شكاية من البداية إلى النهاية",
+          "معالجة شكاية: التحقق من الطلبية، اقتراح حل، إخبار العميل",
           "مساعد لخدمة العملاء: وكيل للطلبيات، وآخر للإرجاع، وثالث لنصائح المنتجات",
         ],
       },
