@@ -714,7 +714,7 @@ export const articles: ArticleCopy[] = [
     published: true,
     date: "2025-09-20",
     tag: "Partenariat",
-    title: "CTL et Startup Olympus s'associent pour accélérer la transformation digitale des organisations",
+    title: "CTL et Startup Olympus s'associent pour accélérer la transformation digitale",
     excerpt:
       "CTL et l'incubateur Startup Olympus ont conclu un protocole d'accord pour lancer un programme de transformation digitale fondé sur l'IA.",
     paragraphs: [
