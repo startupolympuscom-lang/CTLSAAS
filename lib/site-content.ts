@@ -195,6 +195,26 @@ const fr = {
     title: "Ils avancent avec CTL",
     pageIntro: "",
     figuresTitle: "Résultats",
+    support: {
+      eyebrow: "ILS ACCOMPAGNENT CTL",
+      title: "Ils ont misé sur CTL",
+      items: [
+        {
+          name: "Université Al Akhawayn",
+          sector: "Incubateur universitaire, Ifrane",
+          tag: "Incubation",
+          description: "CTL a fait ses premiers pas dans l'incubateur de l'Université Al Akhawayn, qui a cru au projet dès le départ.",
+          logo: "/images/logos/al-akhawayn-trim.png",
+        },
+        {
+          name: "Startup Olympus",
+          sector: "Incubateur privé, Afrique et Moyen-Orient",
+          tag: "Incubation et partenariat",
+          description: "Startup Olympus a incubé CTL, puis en est devenu partenaire : un programme commun de transformation digitale, lancé en 2025.",
+          logo: "/images/logos/startup-olympus-trim.png",
+        },
+      ],
+    },
     items: [
       {
         id: "electroplanet",
@@ -401,6 +421,26 @@ const en: SiteContent = {
     title: "They move forward with CTL",
     pageIntro: "",
     figuresTitle: "Results",
+    support: {
+      eyebrow: "THEY SUPPORT CTL",
+      title: "They bet on CTL",
+      items: [
+        {
+          name: "Al Akhawayn University",
+          sector: "University incubator, Ifrane",
+          tag: "Incubation",
+          description: "CTL took its first steps in the Al Akhawayn University incubator, which believed in the project from the start.",
+          logo: "/images/logos/al-akhawayn-trim.png",
+        },
+        {
+          name: "Startup Olympus",
+          sector: "Private incubator, Africa and the Middle East",
+          tag: "Incubation and partnership",
+          description: "Startup Olympus incubated CTL, then became its partner: a joint digital transformation program, launched in 2025.",
+          logo: "/images/logos/startup-olympus-trim.png",
+        },
+      ],
+    },
     items: [
       {
         id: "electroplanet",
@@ -604,6 +644,26 @@ const ar: SiteContent = {
     title: "يتقدمون مع CTL",
     pageIntro: "",
     figuresTitle: "النتائج",
+    support: {
+      eyebrow: "يرافقون CTL",
+      title: "راهنوا على CTL",
+      items: [
+        {
+          name: "جامعة الأخوين",
+          sector: "حاضنة جامعية، إفران",
+          tag: "احتضان",
+          description: "خطت CTL خطواتها الأولى في حاضنة جامعة الأخوين، التي آمنت بالمشروع منذ البداية.",
+          logo: "/images/logos/al-akhawayn-trim.png",
+        },
+        {
+          name: "Startup Olympus",
+          sector: "حاضنة خاصة، إفريقيا والشرق الأوسط",
+          tag: "احتضان وشراكة",
+          description: "احتضنت Startup Olympus شركة CTL، ثم أصبحت شريكتها: برنامج مشترك للتحول الرقمي أُطلق سنة 2025.",
+          logo: "/images/logos/startup-olympus-trim.png",
+        },
+      ],
+    },
     items: [
       {
         id: "electroplanet",

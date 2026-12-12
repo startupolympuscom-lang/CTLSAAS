@@ -17,7 +17,7 @@ export default function ReferencesClient() {
         </div>
       </section>
       <TestimonialsSection />
-      <ReferencesSection showHeading={false} />
+      <ReferencesSection showHeading={false} showSupport />
       <ContactSection />
     </>
   )

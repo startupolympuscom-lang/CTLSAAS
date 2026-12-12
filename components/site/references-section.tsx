@@ -5,7 +5,7 @@ import { testimonials } from "@/lib/site-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { SectionHeading } from "./section-heading"
 
-export function ReferencesSection({ showHeading = true }: { showHeading?: boolean }) {
+export function ReferencesSection({ showHeading = true, showSupport = false }: { showHeading?: boolean; showSupport?: boolean }) {
   const { c } = useSiteContent()
 
   return (
@@ -65,6 +65,29 @@ export function ReferencesSection({ showHeading = true }: { showHeading?: boolea
             )
           })}
         </div>
+
+        {showSupport && (
+          <div className="mt-24">
+            <SectionHeading eyebrow={c.references.support.eyebrow} title={c.references.support.title} />
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {c.references.support.items.map((item) => (
+                <article key={item.name} className="flex flex-col rounded-3xl bg-white p-8 lg:p-10 shadow-medium border border-gray-100">
+                  <div className="flex items-center justify-between gap-6">
+                    <div>
+                      <h3 className="text-2xl font-display font-bold text-moroccan-charcoal">{item.name}</h3>
+                      <p className="mt-1 text-sm text-gray-500">{item.sector}</p>
+                    </div>
+                    <img src={item.logo} alt={item.name} className="h-14 w-auto max-w-[8rem] flex-shrink-0 object-contain" />
+                  </div>
+                  <span className="mt-6 inline-flex w-fit rounded-full bg-moroccan-charcoal px-3 py-1 text-xs font-bold text-moroccan-yellow">
+                    {item.tag}
+                  </span>
+                  <p className="mt-4 text-gray-600 leading-relaxed">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )
