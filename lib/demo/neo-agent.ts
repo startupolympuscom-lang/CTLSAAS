@@ -271,10 +271,10 @@ const r = {
     darija: "3ndek 14 youm men nhar twslek bach trje3 produit f lcarton dyalo. 3tini numéro dyal lcommande w n7el lik demande dyal rjou3.",
   } as Phrases,
   returnOpened: {
-    fr: (id: string) => `C'est fait : la demande de retour ${id} est ouverte. Un livreur passe récupérer le produit sous 72 h, et le remboursement suit la réception.`,
-    en: (id: string) => `Done: return request ${id} is open. A courier will pick up the product within 72 h, and the refund follows once we receive it.`,
-    ar: (id: string) => `تم فتح طلب الإرجاع ${id}. سيمر عامل التوصيل لاسترجاع المنتج خلال 72 ساعة، ويتم الاسترداد بعد التوصل به.`,
-    darija: (id: string) => `Safi, t7elat demande dyal rjou3 ${id}. Livreur ghadi ydouz yakhod produit f 72 sa3a, w flous kayrj3o mli kanwslo b produit.`,
+    fr: (id: string) => `Je crée un ticket pour votre demande de retour (${id}). Un conseiller vous contacte rapidement pour organiser la reprise du produit.`,
+    en: (id: string) => `I'm creating a ticket for your return request (${id}). An advisor will contact you shortly to arrange the pickup.`,
+    ar: (id: string) => `أفتح لك تذكرة لطلب الإرجاع (${id}). سيتصل بك مستشار قريبا لتنظيم استرجاع المنتج.`,
+    darija: (id: string) => `Ghadi n7el lik ticket l demande dyal rjou3 (${id}). Wa7ed l conseiller ghadi yttasel bik daba bach yndem m3ak rjou3 dyal produit.`,
   },
   askProduct: {
     fr: "Avec plaisir. Vous cherchez plutôt un matelas, un réfrigérateur ou un lave-linge ? Et quel est votre budget ?",
@@ -382,8 +382,8 @@ export function respond(message: string, state: AgentState): { turn: AgentTurn; 
       })
       if (intent === "returns") {
         const ret = "RET-" + id.slice(4)
-        tools.push({ name: "ouvrir_retour", args: id, result: ret })
-        tools.push({ name: "planifier_enlevement", args: ret, result: "sous 72 h" })
+        tools.push({ name: "creer_ticket", args: `retour ${id}`, result: ret })
+        tools.push({ name: "notifier_equipe", args: "service client", result: "envoyé" })
         return { turn: { lang, intent, reply: r.returnOpened[lang](ret), tools, handoff: false }, state: { awaiting: null } }
       }
       return { turn: { lang, intent: "order", reply: r.order[status][lang](id), tools, handoff: false }, state: { awaiting: null } }
