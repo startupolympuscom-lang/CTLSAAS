@@ -103,7 +103,7 @@ const fr = {
     titlePrefix: "Vos clients, vos avis, vos documents.",
     titleHighlight: "Traités par l'IA, pilotés par vous.",
     description:
-      "CTL conçoit et déploie des agents IA pour les enseignes et industriels marocains. Service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
+      "Des agents IA qui prennent le relais sur le travail répétitif. Vos équipes, elles, se concentrent sur l'essentiel.",
     primaryCta: "Réserver un atelier",
     secondaryCta: "Voir nos références",
   },
@@ -329,7 +329,7 @@ const en: SiteContent = {
     titlePrefix: "Your customers, your reviews, your documents.",
     titleHighlight: "Handled by AI, steered by you.",
     description:
-      "CTL designs and deploys AI agents for Moroccan retailers and manufacturers. Customer service in Darija, French and Arabic, Google review management, and automatic data entry into your ERP.",
+      "AI agents that take over the repetitive work. Your teams focus on what matters.",
     primaryCta: "Book a workshop",
     secondaryCta: "See our references",
   },
@@ -553,7 +553,7 @@ const ar: SiteContent = {
     titlePrefix: "عملاؤك، تقييماتك، وثائقك.",
     titleHighlight: "يعالجها الذكاء الاصطناعي، وتبقى أنت المتحكم.",
     description:
-      "تصمم CTL وتنشر وكلاء ذكاء اصطناعي للعلامات التجارية والمصنعين المغاربة: خدمة عملاء بالدارجة والفرنسية والعربية، إدارة تقييمات Google، وإدخال تلقائي للبيانات في نظام ERP الخاص بك.",
+      "وكلاء ذكاء اصطناعي يتكفلون بالعمل المتكرر، لتتفرغ فرقك لما هو أهم.",
     primaryCta: "احجز ورشة استكشافية",
     secondaryCta: "شاهد مراجعنا",
   },
