@@ -66,15 +66,7 @@ export function ExperienceHero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] items-center gap-12 lg:gap-6">
           <div className="text-center lg:text-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-white/80 backdrop-blur">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ctl-yellow opacity-75 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-ctl-yellow" />
-              </span>
-              {c.hero.eyebrow}
-            </span>
-
-            <h1 className="mt-8 font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.25rem] font-semibold tracking-tight text-balance">
+            <h1 className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.25rem] font-semibold tracking-tight text-balance">
               {c.hero.titlePrefix} <span className="text-ctl-yellow">{c.hero.titleHighlight}</span>
             </h1>
             <p className="mt-7 text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mx-auto lg:mx-0 text-pretty">
