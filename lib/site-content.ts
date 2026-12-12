@@ -13,9 +13,9 @@ export const approvals = {
   /** Show Salidor figures (≈900 visitors, 3 800+ messages, etc.) */
   salidorFigures: false,
   /** Publish the Electroplanet case-study article (figures included) */
-  electroplanetArticle: false,
+  electroplanetArticle: true,
   /** Publish the Salidor case-study article (figures included) */
-  salidorArticle: false,
+  salidorArticle: true,
   /** Show the Saudor logo on the client strip */
   saudorLogo: false,
 }
