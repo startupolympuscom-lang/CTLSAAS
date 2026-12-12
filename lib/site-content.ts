@@ -705,7 +705,7 @@ export const articles: ArticleCopy[] = [
       "Quand l'École nationale d'agriculture de Meknès nous a confié le site web d'une de ses structures affiliées, on s'est posé la question. Jusque-là, CTL faisait une chose et la faisait bien : des agents IA de service client. Un site web, c'était un tout autre terrain.",
       "On a dit oui, et on a choisi de le construire autrement : en nous appuyant sur des outils d'IA innovants à chaque étape, de la structure du site aux contenus, jusqu'à la mise en ligne. Il y a eu des imprévus, des allers-retours, des moments où il a fallu revoir notre façon de faire. À chaque fois, on a trouvé une solution, et le site a été livré.",
       "Ce troisième projet a changé notre regard sur CTL. Il a donné confiance à l'équipe et nous a montré notre vraie force : savoir mettre l'IA au service d'un besoin, quel qu'il soit, bien au-delà de l'agent de service client.",
-      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents : l'IA lit les factures et bons de commande, en extrait les informations clés, puis les envoie directement dans l'ERP du client via API. Neo Docs a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
+      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents : l'IA lit les factures et bons de commande, en extrait les informations clés, puis les envoie directement dans l'ERP du client via API. Neo Docs a tout de suite suscité l'intérêt de prospects, et de nouveaux projets sont en bonne voie.",
     ],
     closing: "Et on ne compte pas s'arrêter là.",
     image: {
