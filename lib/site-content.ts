@@ -68,6 +68,8 @@ export interface ArticleCopy {
   paragraphs: string[]
   /** Optional photo shown on the article and its card. focus = CSS object-position for crops. */
   image?: { src: string; alt: string; caption?: string; focus?: string }
+  /** Optional second photo, shown inside the article after the paragraphs. */
+  photo?: { src: string; alt: string; caption?: string }
   bullets?: { intro: string; items: string[] }
   closing?: string
 }
@@ -756,6 +758,11 @@ export const articles: ArticleCopy[] = [
     bullets: {
       intro: "Les résultats en un an :",
       items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
+    },
+    photo: {
+      src: "/images/news/salidor-deploiement.jpg",
+      alt: "Mohamed Hamza Benthami présente l'agent IA aux équipes de Salidor",
+      caption: "Jour du déploiement : prise en main de l'agent par les équipes de Salidor, avant la mise en ligne.",
     },
     image: {
       src: "/images/news/ctl-salidor.jpg",

@@ -71,6 +71,23 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             <p key={paragraph}>{paragraph}</p>
           ))}
 
+          {article.photo && (
+            <figure className="not-prose">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-gray-100 shadow-medium">
+                <Image
+                  src={article.photo.src}
+                  alt={article.photo.alt}
+                  fill
+                  sizes="(min-width: 768px) 768px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              {article.photo.caption && (
+                <figcaption className="mt-3 text-sm text-gray-500">{article.photo.caption}</figcaption>
+              )}
+            </figure>
+          )}
+
           {article.bullets && (
             <div>
               <p className="font-semibold text-moroccan-charcoal">{article.bullets.intro}</p>
