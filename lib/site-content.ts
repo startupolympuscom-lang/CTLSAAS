@@ -694,23 +694,74 @@ export const siteContent: Record<Language, SiteContent> = { fr, en, ar }
 
 export const articles: ArticleCopy[] = [
   {
-    slug: "ccis-rabat-sale-kenitra",
+    slug: "ena-meknes",
     published: true,
-    date: "2025-02-27",
-    tag: "Intervention",
-    title: "CTL invitée par la CCIS Rabat-Salé-Kénitra pour encourager les jeunes à entreprendre",
+    date: "",
+    tag: "Projet",
+    title: "ENA Meknès : le projet qui nous a fait voir plus grand",
     excerpt:
-      "Mohamed Hamza Benthami, fondateur de CTL, a partagé son parcours devant les membres de la Chambre et a reçu un certificat d'honneur.",
+      "Notre troisième projet : un site web conçu avec l'IA pour une structure affiliée à l'École nationale d'agriculture de Meknès. Un pari qui a donné confiance à toute l'équipe.",
     paragraphs: [
-      "Mohamed Hamza Benthami, fondateur de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK), présidée par M. Hassan Sakhi, lors d'un événement consacré à l'entrepreneuriat des jeunes.",
-      "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
-      "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
+      "Quand l'École nationale d'agriculture de Meknès nous a confié le site web d'une de ses structures affiliées, on s'est posé la question. Jusque-là, CTL faisait une chose et la faisait bien : des agents IA de service client. Un site web, c'était un tout autre terrain.",
+      "On a dit oui, et on a choisi de le construire autrement : en nous appuyant sur des outils d'IA innovants à chaque étape, de la structure du site aux contenus, jusqu'à la mise en ligne. Il y a eu des imprévus, des allers-retours, des moments où il a fallu revoir notre façon de faire. À chaque fois, on a trouvé une solution, et le site a été livré.",
+      "Ce troisième projet a changé notre regard sur CTL. Il a donné confiance à l'équipe et nous a montré notre vraie force : savoir mettre l'IA au service d'un besoin, quel qu'il soit, bien au-delà de l'agent de service client.",
+      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents : l'IA lit les factures et bons de commande, en extrait les informations clés, puis les envoie directement dans l'ERP du client via API. Neo Docs a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
     ],
+    closing: "Et on ne compte pas s'arrêter là.",
     image: {
-      src: "/images/news/ccis-certificat.jpg",
-      alt: "Mohamed Hamza Benthami reçoit son certificat d'honneur à la CCIS Rabat-Salé-Kénitra",
-      caption: "Remise du certificat d'honneur à Mohamed Hamza Benthami (au centre), en présence de M. Hassan Sakhi (à gauche), président de la CCIS Rabat-Salé-Kénitra.",
-      focus: "center 30%",
+      src: "/images/news/ctl-ena-meknes.jpg",
+      alt: "Logos de CTL et de l'École nationale d'agriculture de Meknès",
+      focus: "center",
+    },
+  },
+  {
+    slug: "electroplanet-agent-service-client",
+    published: approvals.electroplanetArticle,
+    date: "",
+    tag: "Projet client",
+    title: "Electroplanet : un agent IA de service client à grande échelle",
+    excerpt:
+      "Avec Electroplanet, CTL a changé d'échelle : un agent IA qui traite 10 000 tickets par mois, 24h/24, en 4 langues.",
+    paragraphs: [
+      "Avec Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, CTL a changé d'échelle. Le défi : un agent IA de service client sur leur site e-commerce, capable de traiter 10 000 tickets par mois. Un projet exigeant : il nous a fallu plus d'un an et demi pour faire valider le projet et le mettre en production. Un long chemin, qui nous a appris la patience et nous a poussés à aller plus loin à chaque étape.",
+      "Aujourd'hui, l'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
+    ],
+    bullets: {
+      intro: "Les résultats, chaque mois :",
+      items: [
+        "10 000 tickets traités par mois",
+        "Près de 80 000 messages échangés",
+        "Des réponses en moins de 2 secondes",
+      ],
+    },
+    closing: "Un projet complexe, des résultats concrets : exactement ce pour quoi CTL existe.",
+    image: {
+      src: "/images/news/ctl-electroplanet.jpg",
+      alt: "Logos de CTL et d'Electroplanet",
+      focus: "center",
+    },
+  },
+  {
+    slug: "salidor-premier-client",
+    published: approvals.salidorArticle,
+    date: "",
+    tag: "Projet client",
+    title: "Salidor, notre premier client : une étape décisive pour CTL",
+    excerpt:
+      "CTL n'était qu'une toute jeune startup quand Salidor a décidé de lui faire confiance. Une étape décisive dans notre construction sur le marché marocain.",
+    paragraphs: [
+      "CTL n'était encore qu'une toute jeune startup quand Salidor, marque marocaine de literie depuis 1993, a décidé de nous faire confiance. Notre premier client. Pour nous, c'était bien plus qu'un contrat : la preuve que nos agents IA répondaient à un vrai besoin sur le marché marocain, et une étape décisive dans la construction de CTL.",
+      "Premier projet, premiers défis : il a fallu tout construire en avançant. En septembre 2025, l'agent IA de service client était en ligne sur salidor.com. Disponible 24h/24 sur toutes les pages du site, il accueille les visiteurs, conseille les produits, explique les conditions de vente et suit les commandes. Chaque mois, un rapport de performance permet de suivre ses progrès.",
+    ],
+    bullets: {
+      intro: "Les résultats en un an :",
+      items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
+    },
+    closing: "Un an plus tard, Salidor a renouvelé son abonnement.",
+    image: {
+      src: "/images/news/ctl-salidor.jpg",
+      alt: "Logos de CTL et de Salidor",
+      focus: "center",
     },
   },
   {
@@ -733,74 +784,23 @@ export const articles: ArticleCopy[] = [
     },
   },
   {
-    slug: "salidor-premier-client",
-    published: approvals.salidorArticle,
-    date: "",
-    tag: "Projet client",
-    title: "Salidor, notre premier client : une étape décisive pour CTL",
-    excerpt:
-      "CTL n'était qu'une toute jeune startup quand Salidor a décidé de lui faire confiance. Une étape décisive dans notre construction sur le marché marocain.",
-    paragraphs: [
-      "CTL n'était encore qu'une toute jeune startup quand Salidor, marque marocaine de literie depuis 1993, a décidé de nous faire confiance. Notre premier client. Pour nous, c'était bien plus qu'un contrat : la preuve que nos agents IA répondaient à un vrai besoin sur le marché marocain, et une étape décisive dans la construction de CTL.",
-      "Premier projet, premiers défis : il a fallu tout construire en avançant. En septembre 2025, l'agent IA de service client était en ligne sur salidor.com. Disponible 24h/24 sur toutes les pages du site, il accueille les visiteurs avec un message proactif (« Besoin d'une réponse rapide ? »), conseille les produits, explique les conditions de vente et suit les commandes. Chaque mois, un rapport de performance permet de suivre ses progrès.",
-    ],
-    bullets: {
-      intro: "Les résultats en un an :",
-      items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
-    },
-    closing: "Un an plus tard, Salidor a renouvelé son abonnement. La plus belle des validations.",
-    image: {
-      src: "/images/news/ctl-salidor.jpg",
-      alt: "Logos de CTL et de Salidor",
-      focus: "center",
-    },
-  },
-  {
-    slug: "electroplanet-agent-service-client",
-    published: approvals.electroplanetArticle,
-    date: "",
-    tag: "Projet client",
-    title: "Electroplanet : un agent IA de service client à grande échelle",
-    excerpt:
-      "Avec Electroplanet, CTL a changé d'échelle : un agent IA qui traite 10 000 tickets par mois, 24h/24, en 4 langues.",
-    paragraphs: [
-      "Avec Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, CTL a changé d'échelle. Le défi : un agent IA de service client sur leur site e-commerce, capable de traiter 10 000 tickets par mois. Un projet exigeant, qui nous a poussés à aller plus loin à chaque étape.",
-      "Aujourd'hui, l'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
-    ],
-    bullets: {
-      intro: "Les résultats, chaque mois :",
-      items: [
-        "10 000 tickets traités par mois",
-        "Près de 80 000 messages échangés",
-        "Des réponses en moins de 2 secondes",
-      ],
-    },
-    closing: "Un projet complexe, des résultats concrets : exactement ce pour quoi CTL existe.",
-    image: {
-      src: "/images/news/ctl-electroplanet.jpg",
-      alt: "Logos de CTL et d'Electroplanet",
-      focus: "center",
-    },
-  },
-  {
-    slug: "ena-meknes",
+    slug: "ccis-rabat-sale-kenitra",
     published: true,
-    date: "",
-    tag: "Projet",
-    title: "ENA Meknès : le projet qui nous a fait voir plus grand",
+    date: "2025-02-27",
+    tag: "Intervention",
+    title: "CTL invitée par la CCIS Rabat-Salé-Kénitra pour encourager les jeunes à entreprendre",
     excerpt:
-      "Notre troisième projet : un site web conçu avec l'IA pour une structure affiliée à l'École nationale d'agriculture de Meknès. Un pari qui a donné confiance à toute l'équipe.",
+      "Mohamed Hamza Benthami, fondateur de CTL, a partagé son parcours devant les membres de la Chambre et a reçu un certificat d'honneur.",
     paragraphs: [
-      "Quand l'École nationale d'agriculture de Meknès nous a confié le site web d'une de ses structures affiliées, on s'est posé la question. Jusque-là, CTL faisait une chose et la faisait bien : des agents IA de service client. Un site web, c'était un tout autre terrain.",
-      "On a dit oui, et on a choisi de le construire autrement : en nous appuyant sur des outils d'IA innovants à chaque étape, de la structure du site aux contenus, jusqu'à la mise en ligne. Il y a eu des imprévus, des allers-retours, des moments où il a fallu revoir notre façon de faire. À chaque fois, on a trouvé une solution, et le site a été livré.",
-      "Ce troisième projet a changé notre regard sur CTL. Il a donné confiance à l'équipe et nous a montré notre vraie force : savoir mettre l'IA au service d'un besoin, quel qu'il soit, bien au-delà de l'agent de service client.",
-      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents : l'IA lit les factures et bons de commande, en extrait les informations clés, puis les envoie directement dans l'ERP du client via API. Neo Docs a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
+      "Mohamed Hamza Benthami, fondateur de CTL, a été invité par la Chambre de Commerce, d'Industrie et de Services de la région Rabat-Salé-Kénitra (CCIS-RSK), présidée par M. Hassan Sakhi, lors d'un événement consacré à l'entrepreneuriat des jeunes.",
+      "Devant les membres de la Chambre, il a partagé son parcours : ses études à l'Université Al Akhawayn, la création de CTL à Meknès, et le choix de construire une entreprise d'IA marocaine au service des entreprises marocaines. L'objectif de la rencontre : montrer aux jeunes qu'il est possible de créer une petite entreprise et de la faire grandir.",
+      "À l'issue de l'événement, la CCIS-RSK lui a remis un certificat d'honneur pour sa contribution.",
     ],
-    closing: "Et on ne compte pas s'arrêter là.",
     image: {
-      src: "/images/news/ctl-ena-meknes.jpg",
-      alt: "Logos de CTL et de l'École nationale d'agriculture de Meknès",
-      focus: "center",
+      src: "/images/news/ccis-certificat.jpg",
+      alt: "Mohamed Hamza Benthami reçoit son certificat d'honneur à la CCIS Rabat-Salé-Kénitra",
+      caption: "Remise du certificat d'honneur à Mohamed Hamza Benthami (au centre), en présence de M. Hassan Sakhi (à gauche), président de la CCIS Rabat-Salé-Kénitra.",
+      focus: "center 30%",
     },
   },
 ]
