@@ -172,7 +172,7 @@ const fr = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "Saisie manuelle, copier-coller entre fichiers, relances par email : en 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
-        problem: "Vos équipes passent des heures en saisie manuelle de factures, à relancer des validations par email et à répondre aux mêmes questions clients.",
+        problem: "Vos équipes passent des heures en saisie manuelle, à relancer par email et à répondre aux mêmes questions.",
         solution:
           "Un atelier avec vos employés pour identifier les tâches répétitives qui ralentissent leur quotidien, puis construire avec eux les agents IA et les workflows qui les prennent en charge, sur l'outil de votre choix (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
@@ -378,7 +378,7 @@ const en: SiteContent = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "Manual data entry, copy-pasting between files, chasing approvals by email: in 2 hours, we pinpoint with your teams what eats up their time.",
-        problem: "Your teams spend hours manually entering invoices, chasing approvals by email and answering the same customer questions.",
+        problem: "Your teams spend hours on manual data entry, chasing people by email and answering the same questions.",
         solution:
           "A workshop with your employees to identify the repetitive tasks that slow down their day, then build with them the AI agents and workflows that take them over, on the tool of your choice (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
@@ -581,7 +581,7 @@ const ar: SiteContent = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "الإدخال اليدوي للبيانات، النسخ واللصق بين الملفات، المتابعة عبر البريد: في ساعتين نحدد مع فرقك ما يستهلك معظم وقتها.",
-        problem: "تقضي فرقك ساعات في الإدخال اليدوي للفواتير، ومتابعة الموافقات عبر البريد، والإجابة عن نفس أسئلة العملاء.",
+        problem: "تقضي فرقك ساعات في الإدخال اليدوي، والمتابعة عبر البريد، والإجابة عن نفس الأسئلة.",
         solution:
           "ورشة مع موظفيك لتحديد المهام المتكررة التي تبطئ عملهم اليومي، ثم بناء وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بها معهم، على الأداة التي تختارها (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
