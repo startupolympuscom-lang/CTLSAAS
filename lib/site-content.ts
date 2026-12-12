@@ -187,8 +187,7 @@ const fr = {
   references: {
     eyebrow: "RÉFÉRENCES",
     title: "Ils avancent avec CTL",
-    pageIntro:
-      "Les entreprises qui utilisent nos agents IA au quotidien, et les structures qui ont incubé CTL : l'Université Al Akhawayn et Startup Olympus.",
+    pageIntro: "",
     figuresTitle: "Résultats",
     items: [
       {
@@ -394,8 +393,7 @@ const en: SiteContent = {
   references: {
     eyebrow: "REFERENCES",
     title: "They move forward with CTL",
-    pageIntro:
-      "The companies that use our AI agents every day, and the organizations that incubated CTL: Al Akhawayn University and Startup Olympus.",
+    pageIntro: "",
     figuresTitle: "Results",
     items: [
       {
@@ -598,7 +596,7 @@ const ar: SiteContent = {
   references: {
     eyebrow: "المراجع",
     title: "يتقدمون مع CTL",
-    pageIntro: "الشركات التي تستخدم وكلاءنا الأذكياء يوميا، والجهات التي احتضنت CTL: جامعة الأخوين وStartup Olympus.",
+    pageIntro: "",
     figuresTitle: "النتائج",
     items: [
       {
