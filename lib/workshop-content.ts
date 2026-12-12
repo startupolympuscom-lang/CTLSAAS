@@ -131,12 +131,12 @@ const fr: WorkshopCopy = {
     columns: ["Workflow classique", "Chatbot", "Agent IA", "Assistant IA"],
     rows: [
       { label: "Fonctionne avec", values: ["Des règles fixes, écrites à l'avance", "Des réponses toutes faites", "Un objectif précis à atteindre", "Plusieurs agents IA, chacun spécialisé"] },
-      { label: "Face à l'imprévu", values: ["Bloque : il est rigide", "Ne comprend pas", "S'adapte et se corrige", "Oriente la demande vers le bon agent"] },
-      { label: "Ce qu'il fait", values: ["Répète toujours les mêmes étapes", "Répond, mais n'agit pas", "Exécute une tâche dans vos logiciels", "Prend en charge un métier entier, de bout en bout"] },
+      { label: "Face à l'imprévu", values: ["S'arrête : il est rigide", "Ne comprend pas", "S'adapte et se corrige", "Oriente la demande vers le bon agent"] },
+      { label: "Ce qu'il fait", values: ["Répète les mêmes étapes, dans le même ordre", "Répond, mais n'agit pas", "Exécute une tâche dans vos logiciels", "Prend en charge un métier entier, de bout en bout"] },
       {
         label: "Exemple",
         values: [
-          "Envoyer une facture chaque fin de mois",
+          "Envoyer les factures clients le 25 de chaque mois à 9 h",
           "« Quels sont vos horaires ? »",
           "Traiter une réclamation de A à Z",
           "Un assistant service client : un agent pour les commandes, un pour les retours, un pour le conseil produit",
@@ -331,11 +331,11 @@ const en: WorkshopCopy = {
     rows: [
       { label: "Works with", values: ["Fixed rules, written in advance", "Canned answers", "A specific goal to reach", "Several AI agents, each specialized"] },
       { label: "When something unexpected happens", values: ["Stops: it is rigid", "Doesn't understand", "Adapts and corrects itself", "Routes the request to the right agent"] },
-      { label: "What it does", values: ["Always repeats the same steps", "Answers, but doesn't act", "Carries out a task in your software", "Handles a whole function, end to end"] },
+      { label: "What it does", values: ["Repeats the same steps, in the same order", "Answers, but doesn't act", "Carries out a task in your software", "Handles a whole function, end to end"] },
       {
         label: "Example",
         values: [
-          "Send an invoice every month end",
+          "Send customer invoices on the 25th of each month at 9 am",
           "“What are your opening hours?”",
           "Handle a complaint end to end",
           "A customer service assistant: one agent for orders, one for returns, one for product advice",
@@ -529,11 +529,11 @@ const ar: WorkshopCopy = {
     rows: [
       { label: "يعمل بـ", values: ["قواعد ثابتة مكتوبة مسبقا", "أجوبة جاهزة", "هدف محدد يجب بلوغه", "عدة وكلاء، لكل منهم تخصصه"] },
       { label: "أمام غير المتوقع", values: ["يتوقف: إنه جامد", "لا يفهم", "يتكيف ويصحح نفسه", "يوجه الطلب إلى الوكيل المناسب"] },
-      { label: "ماذا يفعل", values: ["يكرر دائما نفس الخطوات", "يجيب ولا يتصرف", "ينفذ مهمة داخل برامجك", "يتكفل بوظيفة كاملة من البداية إلى النهاية"] },
+      { label: "ماذا يفعل", values: ["يكرر نفس الخطوات بنفس الترتيب", "يجيب ولا يتصرف", "ينفذ مهمة داخل برامجك", "يتكفل بوظيفة كاملة من البداية إلى النهاية"] },
       {
         label: "مثال",
         values: [
-          "إرسال فاتورة كل نهاية شهر",
+          "إرسال فواتير العملاء يوم 25 من كل شهر على الساعة 9 صباحا",
           "« ما هي أوقات العمل؟ »",
           "معالجة شكاية من البداية إلى النهاية",
           "مساعد لخدمة العملاء: وكيل للطلبيات، وآخر للإرجاع، وثالث لنصائح المنتجات",
