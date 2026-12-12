@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!service) return {}
   return {
     title: `${service.title} | CTL`,
-    description: service.solution,
+    description: `${service.short} ${service.solution}`,
     alternates: { canonical: `https://www.ctlsolution.org/services/${service.slug}` },
   }
 }
