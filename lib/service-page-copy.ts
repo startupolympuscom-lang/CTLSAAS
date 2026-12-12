@@ -55,7 +55,7 @@ const fr: ServicePages = {
       { title: "Réponses sur mesure", text: "L'agent repère ce dont parle le client (attente, livraison, accueil, prix…) et y répond précisément." },
       { title: "Validation des avis négatifs", text: "Un avis à 1 ou 2 étoiles ? La réponse attend l'accord de votre équipe avant publication." },
       { title: "Alerte immédiate", text: "Vos équipes sont prévenues dès qu'un avis négatif arrive." },
-      { title: "Suivi par magasin", text: "La note de chaque magasin est suivie dans le temps." },
+      { title: "Suivi par magasin", text: "La note de chaque magasin, suivie en temps réel dans un tableau de bord web conçu pour vous." },
     ],
     impactIntro:
       "Plus aucun avis ne reste sans réponse. Vos clients voient une marque qui les écoute, magasin par magasin.",
@@ -138,7 +138,7 @@ const en: ServicePages = {
       { title: "Tailored replies", text: "The agent spots what the customer talks about (waiting, delivery, staff, prices…) and answers precisely." },
       { title: "Approval for negative reviews", text: "A 1 or 2-star review? The reply waits for your team's approval before it is published." },
       { title: "Instant alert", text: "Your teams are notified as soon as a negative review comes in." },
-      { title: "Tracking per store", text: "Each store's rating is tracked over time." },
+      { title: "Tracking per store", text: "Each store's rating, tracked live in a web dashboard built for you." },
     ],
     impactIntro:
       "No review goes unanswered anymore. Your customers see a brand that listens, store by store.",
