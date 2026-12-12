@@ -12,6 +12,10 @@ export const approvals = {
   electroplanetFigures: false,
   /** Show Salidor figures (≈900 visitors, 3 800+ messages, etc.) */
   salidorFigures: false,
+  /** Publish the Electroplanet case-study article (figures included) */
+  electroplanetArticle: false,
+  /** Publish the Salidor case-study article (figures included) */
+  salidorArticle: false,
   /** Show the Saudor logo on the client strip */
   saudorLogo: false,
 }
@@ -730,48 +734,52 @@ export const articles: ArticleCopy[] = [
   },
   {
     slug: "salidor-premier-client",
-    published: false,
+    published: approvals.salidorArticle,
     date: "",
     tag: "Projet client",
-    title: "Salidor, notre premier client",
-    excerpt: "Un agent IA de service client sur salidor.com, en ligne depuis septembre 2025.",
+    title: "Salidor, notre premier client : une étape décisive pour CTL",
+    excerpt:
+      "Premier client de CTL, Salidor a marqué une étape décisive dans la construction de CTL comme startup sur le marché marocain.",
     paragraphs: [
-      "Salidor, marque marocaine de literie depuis 1993, a été le premier client de CTL. Après la signature, nous avons conçu et mis en ligne un agent IA de service client sur salidor.com.",
+      "Salidor, marque marocaine de literie depuis 1993, a été le premier client de CTL. Une étape décisive dans notre parcours : la première entreprise à faire confiance à notre jeune startup, et la preuve que nos agents IA répondent à un vrai besoin sur le marché marocain.",
+      "Nous avons conçu et mis en ligne un agent IA de service client sur salidor.com, en ligne depuis septembre 2025. Disponible 24h/24 sur toutes les pages du site, il accueille les visiteurs avec un message proactif (« Besoin d'une réponse rapide ? »), conseille les produits, explique les conditions de vente et suit les commandes. Un rapport de performance est envoyé chaque mois.",
     ],
     bullets: {
-      intro: "L'agent en bref :",
-      items: [
-        "Disponible 24h/24 sur toutes les pages du site",
-        "Message d'accueil proactif : « Besoin d'une réponse rapide ? »",
-        "Conseil produit, conditions de vente et suivi de commande",
-        "Rapport de performance envoyé chaque mois",
-      ],
+      intro: "Les résultats en un an :",
+      items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
     },
-    closing:
-      "En un an : près de 900 visiteurs accompagnés, plus de 3 800 messages échangés, des réponses en moins de 2 secondes. Salidor a renouvelé son abonnement.",
+    closing: "Salidor a renouvelé son abonnement.",
+    image: {
+      src: "/images/news/ctl-salidor.jpg",
+      alt: "Logos de CTL et de Salidor",
+      focus: "center",
+    },
   },
   {
-    slug: "electroplanet-deuxieme-client",
-    published: false,
+    slug: "electroplanet-agent-service-client",
+    published: approvals.electroplanetArticle,
     date: "",
     tag: "Projet client",
-    title: "Electroplanet, notre deuxième client",
-    excerpt: "Un agent IA de service client sur le site e-commerce d'Electroplanet, 24h/24 et en 4 langues.",
+    title: "Electroplanet : un agent IA de service client à grande échelle",
+    excerpt:
+      "Un projet complexe mené de bout en bout : un agent IA qui répond aux clients d'Electroplanet 24h/24, en 4 langues.",
     paragraphs: [
-      "Après Salidor, Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, a choisi CTL. Après la signature, nous avons conçu et mis en ligne un agent IA de service client sur le site e-commerce d'Electroplanet.",
+      "Electroplanet, l'un des grands distributeurs d'électroménager et d'électronique au Maroc, a confié à CTL un projet exigeant : un agent IA de service client sur son site e-commerce, capable de suivre le rythme de milliers de clients chaque mois.",
+      "L'agent répond 24h/24 en français, darija, arabe et anglais, en relais du centre d'appel. Il recommande des produits selon le besoin et le budget, explique le crédit et les moyens de paiement, oriente vers le bon magasin, suit les commandes et accompagne les réclamations.",
     ],
     bullets: {
-      intro: "L'agent en bref :",
+      intro: "Les résultats, chaque mois :",
       items: [
-        "Disponible 24h/24 et 7j/7, en relais du centre d'appel",
-        "Répond en français, darija, arabe et anglais",
-        "Recommande des produits selon le besoin et le budget, avec les prix",
-        "Explique le crédit, les moyens de paiement et oriente vers le bon magasin",
-        "Suit les commandes et accompagne les réclamations",
+        "Plus de 10 000 demandes clients prises en charge",
+        "Près de 80 000 messages échangés",
+        "Des réponses en moins de 2 secondes",
       ],
     },
-    closing:
-      "Chaque mois : plus de 10 000 demandes clients prises en charge, près de 80 000 messages échangés, des réponses en moins de 2 secondes.",
+    image: {
+      src: "/images/news/ctl-electroplanet.jpg",
+      alt: "Logos de CTL et d'Electroplanet",
+      focus: "center",
+    },
   },
   {
     slug: "ena-meknes",
