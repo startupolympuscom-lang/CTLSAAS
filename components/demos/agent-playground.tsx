@@ -2,8 +2,8 @@
 
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
-import { Cog, Headset, RotateCcw, Send, Sparkles } from "lucide-react"
-import { agentGreeting, initialAgentState, respond, type AgentState, type AgentTurn } from "@/lib/demo/neo-agent"
+import { BedDouble, Cog, ExternalLink, Headset, Refrigerator, RotateCcw, Send, Sparkles, WashingMachine } from "lucide-react"
+import { agentGreeting, initialAgentState, respond, type AgentState, type AgentTurn, type ProductCard } from "@/lib/demo/neo-agent"
 import { playgroundCopy } from "@/lib/demo/playground-copy"
 import { useSiteContent } from "@/lib/use-site-content"
 import { useTypewriter } from "@/components/experience/hooks"
@@ -12,6 +12,46 @@ interface Message {
   from: "user" | "neo"
   text: string
   rtl?: boolean
+  products?: ProductCard[]
+}
+
+const productIcons = { mattress: BedDouble, fridge: Refrigerator, washer: WashingMachine }
+
+function ProductCarousel({ products, recommendedLabel }: { products: ProductCard[]; recommendedLabel: string }) {
+  return (
+    <div className="mt-2 flex max-w-full snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
+      {products.map((product) => {
+        const Icon = productIcons[product.category]
+        return (
+          <a
+            key={product.name}
+            href="#"
+            onClick={(e) => e.preventDefault()}
+            className={`w-52 flex-shrink-0 snap-start overflow-hidden rounded-2xl border bg-white text-ctl-black ${
+              product.recommended ? "border-ctl-yellow ring-2 ring-ctl-yellow/60" : "border-white/10"
+            }`}
+          >
+            <div className="relative flex h-24 items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+              <Icon className="h-10 w-10 text-gray-500" strokeWidth={1.5} />
+              {product.recommended && (
+                <span className="absolute start-2 top-2 rounded-full bg-ctl-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">
+                  {recommendedLabel}
+                </span>
+              )}
+            </div>
+            <div className="p-3">
+              <p className="line-clamp-2 text-sm font-semibold leading-snug">{product.name}</p>
+              <p className="mt-1 text-sm font-bold">{product.price}</p>
+              <p className="mt-2 flex items-center gap-1 truncate text-[11px] text-blue-600">
+                <ExternalLink className="h-3 w-3 flex-shrink-0" />
+                <span className="truncate">{product.url}</span>
+              </p>
+            </div>
+          </a>
+        )
+      })}
+    </div>
+  )
 }
 
 function Typed({ text }: { text: string }) {
@@ -56,7 +96,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
     timer.current = window.setTimeout(() => {
       setTyping(false)
       setTurns((t) => [...t, { ...turn, message: text }])
-      setMessages((m) => [...m, { from: "neo", text: turn.reply, rtl: turn.lang === "ar" }])
+      setMessages((m) => [...m, { from: "neo", text: turn.reply, rtl: turn.lang === "ar", products: turn.products }])
     }, 700 + Math.min(text.length * 15, 900))
   }
 
@@ -98,7 +138,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
 
         <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-5" aria-live="polite">
           {messages.map((m, i) => (
-            <div key={i} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"} animate-ctl-pop`}>
+            <div key={i} className={`flex flex-col ${m.from === "user" ? "items-end" : "items-start"} animate-ctl-pop`}>
               <div
                 dir={m.rtl ? "rtl" : "ltr"}
                 className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
@@ -107,6 +147,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
               >
                 {m.from === "neo" && i === messages.length - 1 && i > 0 ? <Typed text={m.text} /> : m.text}
               </div>
+              {m.products && <ProductCarousel products={m.products} recommendedLabel={language === "en" ? "Recommended" : "Conseillé"} />}
             </div>
           ))}
           {typing && (

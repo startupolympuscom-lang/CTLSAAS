@@ -16,6 +16,7 @@ export type Intent =
   | "product"
   | "price"
   | "hours"
+  | "sav"
   | "human"
   | "fallback"
 
@@ -31,6 +32,16 @@ export interface AgentTurn {
   reply: string
   tools: ToolCall[]
   handoff: boolean
+  /** Product cards shown under the reply (fictional catalogue and links). */
+  products?: ProductCard[]
+}
+
+export interface ProductCard {
+  name: string
+  price: string
+  url: string
+  category: "mattress" | "fridge" | "washer"
+  recommended: boolean
 }
 
 export interface AgentState {
@@ -84,6 +95,11 @@ export function detectLanguage(raw: string): CustomerLang {
 }
 
 const keywords: Record<Exclude<Intent, "fallback">, string[]> = {
+  sav: [
+    "garantie", "panne", "ne marche plus", "ne fonctionne plus", "ne refroidit", "ne chauffe", "ne demarre", "repar",
+    "technicien", "sav", "apres-vente", "apres vente", "warranty", "broken", "not working", "stopped working", "repair",
+    "tkhser", "tkhsrat", "khasra", "ma khdamach", "ma bqatch khdama", "ضمان", "عطل", "معطل", "إصلاح", "اصلاح", "تقني",
+  ],
   human: [
     "conseiller", "humain", "quelqu un", "reclamation", "plainte", "probleme", "pas content", "inadmissible",
     "human", "someone", "complaint", "problem", "manager", "angry", "agent humain",
@@ -123,7 +139,7 @@ const keywords: Record<Exclude<Intent, "fallback">, string[]> = {
 }
 
 const priority: Exclude<Intent, "fallback">[] = [
-  "human", "order", "returns", "payment", "delivery", "price", "product", "hours", "thanks", "greeting",
+  "sav", "human", "order", "returns", "payment", "delivery", "price", "product", "hours", "thanks", "greeting",
 ]
 
 export function detectIntent(raw: string): Intent {
@@ -236,6 +252,18 @@ const r = {
     ar: "يمكنك الدفع بالبطاقة البنكية، أو عند الاستلام، أو على 3 أو 6 أو 12 شهرا للمشتريات التي تفوق 2000 درهم (بعد قبول الملف).",
     darija: "T9der tkhles b lkarta, f lbab mli twslek, wla b kridi 3la 3, 6 wla 12 chhar ila kan l'achat fo9 2000 DH (ila tqbel dossier).",
   } as Phrases,
+  deliveryCity: {
+    fr: (city: string, eta: string) => `Oui, nous livrons à ${city}, sous ${eta}. La livraison est offerte dès 1 000 DH d'achat, sinon 39 DH.`,
+    en: (city: string, eta: string) => `Yes, we deliver to ${city}, within ${eta}. Free from 1,000 DH, otherwise 39 DH.`,
+    ar: (city: string, eta: string) => `نعم، نوصل إلى ${city} خلال ${eta}. التوصيل مجاني ابتداء من 1000 درهم، وإلا فثمنه 39 درهما.`,
+    darija: (city: string, eta: string) => `Ah, kanwslo l ${city} f ${eta}. Tawsil fabor men 1000 DH, w ila la 39 DH.`,
+  },
+  instalments: {
+    fr: "Oui, en 3, 6 ou 12 mensualités pour les achats de plus de 2 000 DH, sous réserve d'acceptation du dossier. Vous pouvez aussi payer par carte ou à la livraison.",
+    en: "Yes, in 3, 6 or 12 monthly instalments for purchases over 2,000 DH, subject to approval. You can also pay by card or cash on delivery.",
+    ar: "نعم، على 3 أو 6 أو 12 شهرا للمشتريات التي تفوق 2000 درهم، بعد قبول الملف. ويمكنك أيضا الدفع بالبطاقة البنكية أو عند الاستلام.",
+    darija: "Ah, b kridi 3la 3, 6 wla 12 chhar ila kan l'achat fo9 2000 DH (ila tqbel dossier). W t9der tkhles b lkarta wla f lbab.",
+  } as Phrases,
   returns: {
     fr: "Vous avez 14 jours après la livraison pour retourner un produit dans son emballage. Donnez-moi votre numéro de commande et j'ouvre la demande de retour.",
     en: "You have 14 days after delivery to return a product in its packaging. Give me your order number and I'll open the return request.",
@@ -255,10 +283,10 @@ const r = {
     darija: "Mr7ba. Katgelleb 3la ponja, tlaja wla machina dyal sabon? W ch7al l budget dyalek?",
   } as Phrases,
   recommend: {
-    fr: (name: string, price: string) => `Je vous conseille le ${name}, à ${price}. Il est en stock à Meknès et livrable sous 48 h. Je vous envoie le lien ?`,
-    en: (name: string, price: string) => `I'd recommend the ${name}, at ${price}. It's in stock in Meknes and can be delivered within 48 h. Shall I send you the link?`,
-    ar: (name: string, price: string) => `أنصحك بـ ${name} بثمن ${price}. متوفر في مكناس ويمكن توصيله خلال 48 ساعة. هل أرسل لك الرابط؟`,
-    darija: (name: string, price: string) => `Nnsa7ek b ${name}, b ${price}. Kayn f stock f Meknès w kaywsel f 48 sa3a. Nsifet lik lien?`,
+    fr: (name: string, price: string) => `Je vous conseille le ${name}, à ${price}. Il est en stock à Meknès et livrable sous 48 h. Voici le lien, avec deux autres options :`,
+    en: (name: string, price: string) => `I'd recommend the ${name}, at ${price}. It's in stock in Meknes and can be delivered within 48 h. Here's the link, with two other options:`,
+    ar: (name: string, price: string) => `أنصحك بـ ${name} بثمن ${price}. متوفر في مكناس ويمكن توصيله خلال 48 ساعة. إليك الرابط، مع خيارين آخرين:`,
+    darija: (name: string, price: string) => `Nnsa7ek b ${name}, b ${price}. Kayn f stock f Meknès w kaywsel f 48 sa3a. Ha lien, m3a jouj d les options khrin:`,
   },
   hours: {
     fr: "Notre magasin de Meknès est ouvert du lundi au samedi, de 9 h à 20 h. Le service client en ligne, lui, répond 24 h/24.",
@@ -267,10 +295,16 @@ const r = {
     darija: "Lmagasin dyalna f Meknès m7loul men tnin l sebt, men 9 l 20. W service client online kayjawb 24/24.",
   } as Phrases,
   human: {
-    fr: (ticket: string) => `Je suis désolé pour ce désagrément. J'ai créé le dossier ${ticket} et un conseiller vous rappelle dans les 2 heures (9 h – 19 h).`,
-    en: (ticket: string) => `I'm sorry about this. I've opened case ${ticket} and an advisor will call you back within 2 hours (9 am – 7 pm).`,
-    ar: (ticket: string) => `نعتذر عن هذا الإزعاج. فتحت الملف ${ticket} وسيتصل بك مستشار خلال ساعتين (من 9 إلى 19).`,
-    darija: (ticket: string) => `Smeh lina 3la had lmouchkil. 7elit dossier ${ticket} w wa7ed l conseiller ghadi y3iyet lik f 2 d sa3at (men 9 l 19).`,
+    fr: (ticket: string) => `Je comprends votre mécontentement, et je suis désolé. Je vous transfère à un conseiller : le dossier ${ticket} est ouvert en priorité, avec l'historique de notre échange, pour que vous n'ayez rien à répéter. Il vous rappelle dans les 2 heures (9 h – 19 h).`,
+    en: (ticket: string) => `I understand your frustration, and I'm sorry. I'm handing you over to an advisor: case ${ticket} is open as a priority, with our conversation attached, so you won't have to repeat anything. They'll call you back within 2 hours (9 am – 7 pm).`,
+    ar: (ticket: string) => `أتفهم استياءك، ونعتذر عن ذلك. سأحولك إلى مستشار: فتحت الملف ${ticket} بأولوية، مع سجل محادثتنا، حتى لا تضطر إلى إعادة أي شيء. سيتصل بك خلال ساعتين (من 9 إلى 19).`,
+    darija: (ticket: string) => `Fhemtek, w smeh lina. Ghadi n7awlek l conseiller: 7elit dossier ${ticket} b priorité, m3a l'historique dyal hadchi li tkellemna fih, bach ma t3awed walo. Ghadi y3iyet lik f 2 d sa3at (men 9 l 19).`,
+  },
+  sav: {
+    fr: (ticket: string) => `Désolé pour ce souci. Votre appareil est couvert par la garantie de 2 ans. J'ai ouvert la demande d'intervention ${ticket} : un technicien vous appelle sous 24 h pour fixer un rendez-vous à domicile.`,
+    en: (ticket: string) => `Sorry about this. Your appliance is covered by the 2-year warranty. I've opened service request ${ticket}: a technician will call you within 24 h to book a home visit.`,
+    ar: (ticket: string) => `نعتذر عن هذا المشكل. جهازك مشمول بضمان سنتين. فتحت طلب التدخل ${ticket}: سيتصل بك تقني خلال 24 ساعة لتحديد موعد في المنزل.`,
+    darija: (ticket: string) => `Smeh lina 3la had lmouchkil. L'appareil dyalek fih garantie 2 snin. 7elit demande d'intervention ${ticket}: technicien ghadi y3iyet lik f 24 sa3a bach ytfa9 m3ak 3la rendez-vous f dar.`,
   },
   fallback: {
     fr: "Je ne suis pas sûr d'avoir compris. Je peux suivre une commande, conseiller un produit, ou répondre sur la livraison, le paiement et les retours. Sinon, je vous mets en relation avec un conseiller.",
@@ -279,6 +313,30 @@ const r = {
     darija: "Ma fhmtch mzyan. N9der ntb3 lik lcommande, nnsa7ek f produit, wla njawbek 3la tawsil, lkhlas w rjou3. Wla nwsslek b conseiller.",
   } as Phrases,
 }
+
+const cities: { keys: string[]; fr: string; en: string; ar: string; fast: boolean }[] = [
+  { keys: ["meknes", "مكناس"], fr: "Meknès", en: "Meknes", ar: "مكناس", fast: true },
+  { keys: ["fes", "fez", "فاس"], fr: "Fès", en: "Fes", ar: "فاس", fast: true },
+  { keys: ["rabat", "rbat", "الرباط"], fr: "Rabat", en: "Rabat", ar: "الرباط", fast: true },
+  { keys: ["casablanca", "casa", "الدار البيضاء", "كازا"], fr: "Casablanca", en: "Casablanca", ar: "الدار البيضاء", fast: true },
+  { keys: ["agadir", "أكادير", "اكادير"], fr: "Agadir", en: "Agadir", ar: "أكادير", fast: false },
+  { keys: ["marrakech", "marrakesh", "مراكش"], fr: "Marrakech", en: "Marrakesh", ar: "مراكش", fast: false },
+  { keys: ["tanger", "tangier", "طنجة"], fr: "Tanger", en: "Tangier", ar: "طنجة", fast: false },
+  { keys: ["oujda", "وجدة"], fr: "Oujda", en: "Oujda", ar: "وجدة", fast: false },
+  { keys: ["kenitra", "القنيطرة"], fr: "Kénitra", en: "Kenitra", ar: "القنيطرة", fast: false },
+  { keys: ["tetouan", "تطوان"], fr: "Tétouan", en: "Tetouan", ar: "تطوان", fast: false },
+]
+const detectCity = (raw: string) => {
+  const t = normalize(raw)
+  return cities.find((c) => c.keys.some((k) => t.includes(k)))
+}
+const etaFor = (fast: boolean, lang: CustomerLang) =>
+  ({ fr: fast ? "24 à 48 h" : "48 à 72 h", en: fast ? "24 to 48 h" : "48 to 72 h", ar: fast ? "24 إلى 48 ساعة" : "48 إلى 72 ساعة", darija: fast ? "24 l 48 sa3a" : "48 l 72 sa3a" })[lang]
+const asksInstalments = (raw: string) =>
+  /instal|installment|mensualit|credit|crédit|kridi|tqsit|تقسيط|كريدي|أقساط/i.test(raw)
+
+const slugify = (text: string) =>
+  normalize(text).replace(/[×]/g, "x").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 let ticketCounter = 1040
 
@@ -290,7 +348,12 @@ export function respond(message: string, state: AgentState): { turn: AgentTurn; 
   // Follow-up answers to a question the agent asked.
   if (state.awaiting === "order" && /\d{3,}/.test(message)) intent = "order"
   if (state.awaiting === "return" && /\d{3,}/.test(message)) intent = "returns"
-  if (state.awaiting === "product" && (detectCategory(message) || detectBudget(message)) && intent !== "human") intent = "product"
+  if (
+    state.awaiting === "product" &&
+    (detectCategory(message) || detectBudget(message)) &&
+    ["fallback", "product", "price"].includes(intent)
+  )
+    intent = "product"
   if (intent === "price" || (intent === "product" && !detectCategory(message) && state.awaiting !== "product")) {
     if (!detectCategory(message) && !state.category) {
       return {
@@ -333,21 +396,48 @@ export function respond(message: string, state: AgentState): { turn: AgentTurn; 
       const pick = budget ? items.find((i) => i.price <= budget) ?? items[items.length - 1] : catalog[category][0]
       tools.push({ name: "chercher_catalogue", args: `${category}${budget ? `, ≤ ${fmt(budget)}` : ""}`, result: `${items.length} produits` })
       tools.push({ name: "verifier_stock", args: pick.name, result: "en stock · Meknès" })
+      const products: ProductCard[] = [pick, ...items.filter((i) => i !== pick)].map((i) => ({
+        name: i.name,
+        price: fmt(i.price),
+        url: `maison-atlas.demo/p/${slugify(i.name)}`,
+        category,
+        recommended: i === pick,
+      }))
       return {
-        turn: { lang, intent: "product", reply: r.recommend[lang](pick.name, fmt(pick.price)), tools, handoff: false },
+        turn: { lang, intent: "product", reply: r.recommend[lang](pick.name, fmt(pick.price)), tools, handoff: false, products },
         state: { awaiting: "product", category },
       }
+    }
+    case "sav": {
+      const ticket = `SAV-${2080 + ++ticketCounter - 1040}`
+      tools.push({ name: "verifier_garantie", args: "achat du 12/03", result: "couvert · 2 ans" })
+      tools.push({ name: "ouvrir_intervention", args: "SAV à domicile", result: ticket })
+      tools.push({ name: "planifier_technicien", args: ticket, result: "rappel sous 24 h" })
+      return { turn: { lang, intent, reply: r.sav[lang](ticket), tools, handoff: false }, state: { awaiting: null } }
     }
     case "human": {
       const ticket = `TCK-${++ticketCounter}`
       tools.push({ name: "creer_ticket", args: "priorité haute", result: ticket })
+      tools.push({ name: "joindre_historique", args: ticket, result: "ok" })
       tools.push({ name: "notifier_equipe", args: "service client", result: "envoyé" })
       return { turn: { lang, intent, reply: r.human[lang](ticket), tools, handoff: true }, state: { awaiting: null } }
     }
-    case "delivery":
+    case "delivery": {
+      const city = detectCity(message)
+      if (city) {
+        const eta = etaFor(city.fast, lang)
+        const name = lang === "ar" ? city.ar : lang === "en" ? city.en : city.fr
+        tools.push({ name: "calculer_livraison", args: city.fr, result: etaFor(city.fast, "fr") })
+        return { turn: { lang, intent, reply: r.deliveryCity[lang](name, eta), tools, handoff: false }, state: { awaiting: null } }
+      }
       tools.push({ name: "lire_conditions", args: "livraison", result: "ok" })
       return { turn: { lang, intent, reply: r.delivery[lang], tools, handoff: false }, state: { awaiting: null } }
+    }
     case "payment":
+      if (asksInstalments(message)) {
+        tools.push({ name: "lire_conditions", args: "paiement en plusieurs fois", result: "3, 6 ou 12 mois" })
+        return { turn: { lang, intent, reply: r.instalments[lang], tools, handoff: false }, state: { awaiting: null } }
+      }
       tools.push({ name: "lire_conditions", args: "paiement", result: "ok" })
       return { turn: { lang, intent, reply: r.payment[lang], tools, handoff: false }, state: { awaiting: null } }
     case "hours":
