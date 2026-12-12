@@ -98,11 +98,11 @@ const fr: ServicePages = {
       { title: "Sur vos outils", text: "n8n, Power Automate ou SAP Joule : l'outil que vos équipes choisissent." },
     ],
     impactIntro:
-      "Vos équipes repartent en sachant où l'IA leur fera gagner du temps, avec des cas d'usage notés et un premier cas prêt à prototyper.",
+      "Vos équipes repartent avec la liste des tâches qui leur coûtent le plus de temps, notées et priorisées, et un premier cas prêt à prototyper.",
     benefits: [
       "Des cas d'usage choisis par vos propres équipes",
       "Un premier cas prioritaire prêt à prototyper",
-      "Des équipes qui comprennent ce que l'IA peut faire",
+      "Moins de ressaisies, de relances et de rapports faits à la main",
       "Des agents et des workflows qu'elles savent faire évoluer",
       "Une feuille de route claire",
     ],
@@ -181,11 +181,11 @@ const en: ServicePages = {
       { title: "On your tools", text: "n8n, Power Automate or SAP Joule: the tool your teams choose." },
     ],
     impactIntro:
-      "Your teams leave knowing where AI will save them time, with scored use cases and a first case ready to prototype.",
+      "Your teams leave with the list of tasks that cost them the most time, scored and prioritized, and a first case ready to prototype.",
     benefits: [
       "Use cases chosen by your own teams",
       "A first priority case ready to prototype",
-      "Teams who understand what AI can do",
+      "Less re-keying, chasing and manual reporting",
       "Agents and workflows they can keep improving",
       "A clear roadmap",
     ],

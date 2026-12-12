@@ -171,16 +171,16 @@ const fr = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "Un atelier avec vos équipes pour savoir où l'IA vous fera gagner du temps.",
-        problem: "Vos équipes savent que l'IA peut aider, mais pas par où commencer.",
+        short: "Ressaisies, copier-coller entre fichiers, relances par email : en 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
+        problem: "Vos équipes passent des heures à ressaisir des données, relancer des validations et compiler des rapports à la main.",
         solution:
-          "Un atelier avec vos employés pour repérer les tâches à confier à l'IA, puis construire les solutions avec eux, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
+          "Un atelier avec vos employés pour identifier les tâches répétitives qui ralentissent leur quotidien, puis construire avec eux les agents et les workflows qui les prennent en charge, sur l'outil de leur choix (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 heures, sur site ou en ligne.",
         points: [
-          "Écoute des équipes et de leurs tâches",
-          "Repérage de ce que l'IA peut prendre en charge",
-          "Priorisation des premiers cas d'usage",
+          "Écoute des équipes et de leur quotidien",
+          "Repérage des tâches répétitives et chronophages",
+          "Priorisation selon le temps gagné",
           "Construction avec vos équipes, sur vos outils",
         ],
         cta: "Réserver un atelier",
@@ -377,16 +377,16 @@ const en: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "A workshop with your teams to find where AI will save you time.",
-        problem: "Your teams know AI can help, but not where to start.",
+        short: "Re-keying data, copy-pasting between files, chasing approvals by email: in 2 hours, we pinpoint with your teams what eats up their time.",
+        problem: "Your teams spend hours re-entering data, chasing approvals and building reports by hand.",
         solution:
-          "A workshop with your employees to spot the tasks to hand over to AI, then build the solutions with them, on the tool of their choice (n8n, Power Automate, SAP Joule).",
+          "A workshop with your employees to identify the repetitive tasks that slow down their day, then build with them the agents and workflows that take them over, on the tool of their choice (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 hours, on site or online.",
         points: [
-          "Listening to your teams and their tasks",
-          "Spotting what AI can take over",
-          "Prioritizing the first use cases",
+          "Listening to your teams and their daily work",
+          "Spotting repetitive, time-consuming tasks",
+          "Prioritizing by time saved",
           "Building with your teams, on your tools",
         ],
         cta: "Book a workshop",
@@ -580,16 +580,16 @@ const ar: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "ورشة مع فرقك لمعرفة أين سيوفر لكم الذكاء الاصطناعي الوقت.",
-        problem: "تعرف فرقك أن الذكاء الاصطناعي يمكن أن يساعد، لكنها لا تعرف من أين تبدأ.",
+        short: "إعادة إدخال البيانات، النسخ واللصق بين الملفات، المتابعة عبر البريد: في ساعتين نحدد مع فرقك ما يستهلك معظم وقتها.",
+        problem: "تقضي فرقك ساعات في إعادة إدخال البيانات ومتابعة الموافقات وإعداد التقارير يدويا.",
         solution:
-          "ورشة مع موظفيك لتحديد المهام التي يمكن إسنادها للذكاء الاصطناعي، ثم بناء الحلول معهم على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
+          "ورشة مع موظفيك لتحديد المهام المتكررة التي تبطئ عملهم اليومي، ثم بناء الوكلاء ومسارات العمل التي تتكفل بها معهم، على الأداة التي يختارونها (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
         audience: "ساعتان، حضوريا أو عن بعد.",
         points: [
-          "الاستماع إلى فرقك ومهامها",
-          "تحديد ما يمكن للذكاء الاصطناعي التكفل به",
-          "ترتيب أولويات حالات الاستخدام الأولى",
+          "الاستماع إلى فرقك وعملها اليومي",
+          "تحديد المهام المتكررة التي تستهلك الوقت",
+          "ترتيب الأولويات حسب الوقت الموفر",
           "البناء مع فرقك، على أدواتك",
         ],
         cta: "احجز ورشة",
@@ -777,8 +777,6 @@ export const articles: ArticleCopy[] = [
       "L'objectif : aider les organisations à digitaliser rapidement leurs processus administratifs, en intégrant l'intelligence artificielle dans leurs systèmes, avec des solutions sur mesure et accessibles.",
       "Startup Olympus structure le programme et accompagne les organisations clientes. CTL conçoit et intègre les solutions d'IA, forme les équipes et assure le support technique.",
     ],
-    closing:
-      "Un partenariat qui ne doit rien au hasard : Abderahim Hamidine, CEO de Startup Olympus, et Mohamed Hamza Benthami, fondateur de CTL, se sont connus à l'Université Al Akhawayn. Quelques années plus tard, ils construisent ensemble.",
     image: {
       src: "/images/news/ctl-startup-olympus.jpg",
       alt: "Logos de CTL et de Startup Olympus",
