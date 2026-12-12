@@ -697,7 +697,7 @@ export const articles: ArticleCopy[] = [
     slug: "ena-meknes",
     published: true,
     date: "",
-    tag: "Projet",
+    tag: "Projet client",
     title: "ENA Meknès : le projet qui nous a fait voir plus grand",
     excerpt:
       "Notre troisième projet : un site web conçu avec l'IA pour une structure affiliée à l'École nationale d'agriculture de Meknès. Un pari qui a donné confiance à toute l'équipe.",
