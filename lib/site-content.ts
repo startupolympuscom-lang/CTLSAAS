@@ -710,6 +710,25 @@ export const articles: ArticleCopy[] = [
     },
   },
   {
+    slug: "partenariat-startup-olympus",
+    published: true,
+    date: "2025-09-20",
+    tag: "Partenariat",
+    title: "CTL et Startup Olympus s'associent pour accélérer la transformation digitale des organisations",
+    excerpt:
+      "CTL et l'incubateur Startup Olympus ont conclu un protocole d'accord pour lancer un programme de transformation digitale fondé sur l'IA.",
+    paragraphs: [
+      "Le 20 septembre 2025, CTL et Startup Olympus, incubateur privé qui accompagne l'innovation et l'entrepreneuriat en Afrique et au Moyen-Orient, ont conclu un protocole d'accord pour lancer ensemble un programme de transformation digitale.",
+      "L'objectif : aider les organisations à digitaliser rapidement leurs processus administratifs, en intégrant l'intelligence artificielle dans leurs systèmes, avec des solutions sur mesure et accessibles.",
+      "Startup Olympus structure le programme et accompagne les organisations clientes. CTL conçoit et intègre les solutions d'IA, forme les équipes et assure le support technique.",
+    ],
+    image: {
+      src: "/images/news/ctl-startup-olympus.jpg",
+      alt: "Logos de CTL et de Startup Olympus",
+      focus: "center",
+    },
+  },
+  {
     slug: "salidor-premier-client",
     published: false,
     date: "",
@@ -775,6 +794,5 @@ export const articles: ArticleCopy[] = [
   },
 ]
 
-export const publishedArticles = articles
-  .filter((article) => article.published)
-  .sort((a, b) => b.date.localeCompare(a.date))
+/** Shown in the order of the list above (newest first, written by hand). */
+export const publishedArticles = articles.filter((article) => article.published)
