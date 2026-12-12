@@ -156,7 +156,7 @@ const fr = {
         short: "Factures et bons de commande saisis automatiquement dans votre ERP.",
         problem: "Factures, bons de commande et bons de livraison sont saisis à la main dans l'ERP.",
         solution:
-          "Un agent détecte les documents reçus par email ou dépôt, extrait les données et les envoie directement dans votre ERP (SAP, Sage, Odoo ou autre).",
+          "Un agent détecte les documents reçus par email ou dépôt, extrait les données et les envoie directement dans votre ERP via API (SAP, Sage, Odoo ou autre).",
         audienceLabel: "Pour qui",
         audience: "Directions financières et industriels à fort volume de documents.",
         points: [
@@ -362,7 +362,7 @@ const en: SiteContent = {
         short: "Invoices and purchase orders entered into your ERP automatically.",
         problem: "Invoices, purchase orders and delivery notes are typed into the ERP by hand.",
         solution:
-          "An agent picks up documents received by email or upload, extracts the data and sends it straight into your ERP (SAP, Sage, Odoo or other).",
+          "An agent picks up documents received by email or upload, extracts the data and sends it straight into your ERP via API (SAP, Sage, Odoo or other).",
         audienceLabel: "Who it's for",
         audience: "Finance departments and manufacturers with high document volumes.",
         points: [
@@ -565,7 +565,7 @@ const ar: SiteContent = {
         short: "إدخال الفواتير وأوامر الشراء تلقائيا في نظام ERP.",
         problem: "تُدخل الفواتير وأوامر الشراء ووصولات التسليم يدويا في نظام ERP.",
         solution:
-          "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو الإيداع، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP (SAP أو Sage أو Odoo أو غيرها).",
+          "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو الإيداع، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP عبر API (SAP أو Sage أو Odoo أو غيرها).",
         audienceLabel: "لمن",
         audience: "الإدارات المالية والمصنعون ذوو الحجم الكبير من الوثائق.",
         points: [
@@ -794,7 +794,7 @@ export const articles: ArticleCopy[] = [
       "Quand l'École nationale d'agriculture de Meknès nous a confié le site web d'une de ses structures affiliées, on s'est posé la question. Jusque-là, CTL faisait une chose et la faisait bien : des agents IA de service client. Un site web, c'était un tout autre terrain.",
       "On a dit oui, et on a choisi de le construire autrement : en nous appuyant sur des outils d'IA innovants à chaque étape, de la structure du site aux contenus, jusqu'à la mise en ligne. Il y a eu des imprévus, des allers-retours, des moments où il a fallu revoir notre façon de faire. À chaque fois, on a trouvé une solution, et le site a été livré.",
       "Ce troisième projet a changé notre regard sur CTL. Il a donné confiance à l'équipe et nous a montré notre vraie force : savoir mettre l'IA au service d'un besoin, quel qu'il soit, bien au-delà de l'agent de service client.",
-      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents. Elle a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
+      "C'est dans cet élan qu'est né Neo Docs, notre solution d'indexation automatique des documents : l'IA lit les factures et bons de commande, en extrait les informations clés, puis les envoie directement dans l'ERP du client via API. Neo Docs a tout de suite suscité l'intérêt de nombreux prospects, et nous sommes aujourd'hui en train de conclure avec plusieurs d'entre eux.",
     ],
     closing: "Et on ne compte pas s'arrêter là.",
     image: {
