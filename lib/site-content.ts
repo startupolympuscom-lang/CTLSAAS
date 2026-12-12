@@ -692,7 +692,7 @@ export const articles: ArticleCopy[] = [
   {
     slug: "ccis-rabat-sale-kenitra",
     published: true,
-    date: "",
+    date: "2025-02-27",
     tag: "Intervention",
     title: "CTL invitée par la CCIS Rabat-Salé-Kénitra pour encourager les jeunes à entreprendre",
     excerpt:
