@@ -253,7 +253,7 @@ const r = {
     darija: "T9der tkhles b lkarta, f lbab mli twslek, wla b kridi 3la 3, 6 wla 12 chhar ila kan l'achat fo9 2000 DH (ila tqbel dossier).",
   } as Phrases,
   deliveryCity: {
-    fr: (city: string, eta: string) => `Oui, nous livrons à ${city}, sous ${eta}. La livraison est offerte dès 1 000 DH d'achat, sinon 39 DH.`,
+    fr: (city: string, eta: string) => `Oui, nous livrons à ${city}, dans un délai de ${eta}. La livraison est offerte dès 1 000 DH d'achat, sinon 39 DH.`,
     en: (city: string, eta: string) => `Yes, we deliver to ${city}, within ${eta}. Free from 1,000 DH, otherwise 39 DH.`,
     ar: (city: string, eta: string) => `نعم، نوصل إلى ${city} خلال ${eta}. التوصيل مجاني ابتداء من 1000 درهم، وإلا فثمنه 39 درهما.`,
     darija: (city: string, eta: string) => `Ah, kanwslo l ${city} f ${eta}. Tawsil fabor men 1000 DH, w ila la 39 DH.`,
@@ -331,7 +331,7 @@ const detectCity = (raw: string) => {
   return cities.find((c) => c.keys.some((k) => t.includes(k)))
 }
 const etaFor = (fast: boolean, lang: CustomerLang) =>
-  ({ fr: fast ? "24 à 48 h" : "48 à 72 h", en: fast ? "24 to 48 h" : "48 to 72 h", ar: fast ? "24 إلى 48 ساعة" : "48 إلى 72 ساعة", darija: fast ? "24 l 48 sa3a" : "48 l 72 sa3a" })[lang]
+  ({ fr: fast ? "24 h à 48 h" : "48 h à 72 h", en: fast ? "24 to 48 h" : "48 to 72 h", ar: fast ? "24 إلى 48 ساعة" : "48 إلى 72 ساعة", darija: fast ? "24 l 48 sa3a" : "48 l 72 sa3a" })[lang]
 const asksInstalments = (raw: string) =>
   /instal|installment|mensualit|credit|crédit|kridi|tqsit|تقسيط|كريدي|أقساط/i.test(raw)
 
