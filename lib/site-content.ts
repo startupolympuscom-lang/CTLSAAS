@@ -757,7 +757,6 @@ export const articles: ArticleCopy[] = [
       intro: "Les résultats en un an :",
       items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
     },
-    closing: "Un an plus tard, Salidor a renouvelé son abonnement.",
     image: {
       src: "/images/news/ctl-salidor.jpg",
       alt: "Logos de CTL et de Salidor",
