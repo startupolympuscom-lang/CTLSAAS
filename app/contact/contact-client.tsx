@@ -6,11 +6,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Clock, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
-import { contactCopy } from "@/lib/contact-copy"
+import { contactCopy, whatsappLink } from "@/lib/contact-copy"
 import { Dots } from "@/components/site/service-sections"
-
-const WHATSAPP_NUMBER = "212654187484"
-const whatsappLink = (text?: string) => `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 
 const inputClass =
   "w-full rounded-xl border-2 border-black/10 bg-white px-4 py-3 text-ctl-black placeholder:text-black/35 transition-colors focus:border-ctl-black focus:outline-none"

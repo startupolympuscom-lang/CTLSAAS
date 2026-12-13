@@ -4,6 +4,7 @@ import type React from "react"
 import { usePathname } from "next/navigation"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { WhatsAppChat } from "@/components/site/whatsapp-chat"
 
 // Routes that manage their own full-screen chrome (auth + client dashboard).
 const BARE_ROUTES = ["/sign-in", "/sign-up", "/dashboard"]
@@ -23,6 +24,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <WhatsAppChat />
     </div>
   )
 }
