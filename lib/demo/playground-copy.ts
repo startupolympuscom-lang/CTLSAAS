@@ -54,7 +54,7 @@ export interface PlaygroundCopy {
 }
 
 const fr: PlaygroundCopy = {
-  badge: "Démo : boutique fictive, aucune donnée réelle",
+  badge: "Démo : boutique fictive. Aucune donnée n'est conservée",
   agent: {
     title: "Parlez à l'agent service client",
     intro:
@@ -165,7 +165,7 @@ const fr: PlaygroundCopy = {
 }
 
 const en: PlaygroundCopy = {
-  badge: "Demo: fictional store, no real data",
+  badge: "Demo: fictional store. No data is stored",
   agent: {
     title: "Talk to the customer service agent",
     intro:
