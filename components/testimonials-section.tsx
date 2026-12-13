@@ -1,6 +1,6 @@
 "use client"
 
-import { clientLogos, logoSize } from "@/lib/client-logos"
+import { clientLogos, logoSizeRem } from "@/lib/client-logos"
 import { useSiteContent } from "@/lib/use-site-content"
 
 /** Client logo strip ("Ils nous font confiance"). */
@@ -14,17 +14,15 @@ export function TestimonialsSection() {
 
         <div className="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4 items-center">
           {clientLogos.map((client) => {
-            const size = logoSize(client, 84)
+            const size = logoSizeRem(client, 120)
             return (
               <div
                 key={client.name}
-                className="flex h-28 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle border border-gray-100"
+                className="flex h-40 items-center justify-center rounded-2xl bg-white px-5 shadow-subtle border border-gray-100"
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  width={size.width}
-                  height={size.height}
                   style={{ width: size.width, height: size.height }}
                   className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
                 />

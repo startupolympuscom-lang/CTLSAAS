@@ -1,6 +1,6 @@
 "use client"
 
-import { clientLogos as clients, logoSize } from "@/lib/client-logos"
+import { clientLogos as clients, logoSizeRem } from "@/lib/client-logos"
 import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
 
@@ -24,7 +24,7 @@ export function LogoMarquee() {
               <img
                 src={client.logo}
                 alt={i < clients.length ? client.name : ""}
-                style={logoSize(client, 76)}
+                style={logoSizeRem(client, 76)}
                 className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
               />
             </div>

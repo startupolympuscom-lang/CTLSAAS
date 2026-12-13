@@ -27,3 +27,9 @@ export function logoSize(logo: ClientLogo, base: number) {
   const height = Math.round(base * Math.pow(logo.ratio, -0.45) * (logo.weight ?? 1))
   return { height, width: Math.round(height * logo.ratio) }
 }
+
+/** Same as logoSize, in rem so the logos scale with the rest of the site on large screens. */
+export function logoSizeRem(logo: ClientLogo, base: number) {
+  const { width, height } = logoSize(logo, base)
+  return { width: `${width / 16}rem`, height: `${height / 16}rem` }
+}
