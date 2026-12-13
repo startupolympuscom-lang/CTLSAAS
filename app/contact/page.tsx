@@ -4,7 +4,7 @@ import { JsonLd, createBreadcrumbSchema, localBusinessSchema } from "@/component
 
 export const metadata: Metadata = {
   title: "Contact | CTL",
-  description: "Dites-nous ce qui prend le plus de temps à vos équipes. CTL vous répond sous 24 heures.",
+  description: "Dites-nous ce qui prend le plus de temps à vos équipes.",
   alternates: { canonical: "https://www.ctlsolution.org/contact" },
 }
 
@@ -12,7 +12,7 @@ const contactPageSchema = {
   "@context": "https://schema.org" as const,
   "@type": "ContactPage" as const,
   name: "Contacter CTL",
-  description: "Dites-nous ce qui prend le plus de temps à vos équipes. CTL vous répond sous 24 heures.",
+  description: "Dites-nous ce qui prend le plus de temps à vos équipes.",
   url: "https://www.ctlsolution.org/contact",
   mainEntity: {
     "@id": "https://www.ctlsolution.org/#localbusiness",

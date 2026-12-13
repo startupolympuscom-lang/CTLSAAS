@@ -68,7 +68,6 @@ export default function ContactPageClient() {
           </p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] md:text-5xl lg:text-6xl">{t.title}</h1>
           <p className="mt-6 max-w-2xl border-s-4 border-ctl-yellow ps-5 text-xl font-semibold leading-snug md:text-2xl">{t.lead}</p>
-          <p className="mt-6 max-w-2xl text-lg text-white/60">{t.text}</p>
         </div>
       </section>
 
