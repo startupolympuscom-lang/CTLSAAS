@@ -120,7 +120,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr]">
       {/* Chat */}
-      <div className={`flex ${compact ? "lg:h-[700px]" : "lg:h-[780px]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
+      <div className={`flex ${compact ? "lg:h-[43.75rem]" : "lg:h-[48.75rem]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-ctl-black px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="relative h-10 w-10 overflow-hidden rounded-full bg-ctl-yellow">
@@ -144,7 +144,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
           </button>
         </div>
 
-        <div ref={scrollRef} className="h-[440px] overflow-y-auto px-4 py-5 lg:h-auto lg:flex-1" aria-live="polite">
+        <div ref={scrollRef} className="h-[27.5rem] overflow-y-auto px-4 py-5 lg:h-auto lg:flex-1" aria-live="polite">
           <div ref={contentRef} className="space-y-3">
           {messages.map((m, i) => (
             <div key={i} className={`flex flex-col ${m.from === "user" ? "items-end" : "items-start"} animate-ctl-pop`}>
@@ -201,7 +201,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Behind the scenes */}
-      <div className={`flex h-[360px] ${compact ? "lg:h-[700px]" : "lg:h-[780px]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
+      <div className={`flex h-[22.5rem] ${compact ? "lg:h-[43.75rem]" : "lg:h-[48.75rem]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-ctl-yellow">
           <Cog className="h-4 w-4" />
           {p.behindTitle}

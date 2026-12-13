@@ -94,7 +94,7 @@ export function ExperienceHero() {
           </div>
 
           {/* Neo stage */}
-          <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-[560px]" style={{ perspective: "1200px" }}>
+          <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-[35rem]" style={{ perspective: "1200px" }}>
             <div className="absolute inset-[12%] rounded-full bg-ctl-yellow" aria-hidden="true" />
             <div className="absolute inset-[6%] rounded-full border border-ctl-yellow/30" aria-hidden="true" />
             <div className="absolute inset-0 rounded-full border border-dashed border-white/10 animate-[spin_60s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />

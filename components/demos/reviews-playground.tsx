@@ -186,7 +186,7 @@ export function ReviewsPlayground() {
       </form>
 
       {/* Google-style listing */}
-      <div className="flex h-[640px] flex-col overflow-hidden rounded-[2rem] bg-white text-ctl-black shadow-2xl">
+      <div className="flex h-[40rem] flex-col overflow-hidden rounded-[2rem] bg-white text-ctl-black shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 px-6 py-5">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ctl-black font-display text-lg font-bold text-ctl-yellow">G</span>

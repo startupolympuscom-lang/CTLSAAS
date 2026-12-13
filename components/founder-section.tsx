@@ -70,7 +70,7 @@ export function FounderSection() {
         </div>
 
         {/* Photo on a slanted yellow panel */}
-        <div className="relative h-[420px] sm:h-[520px] lg:h-[600px]">
+        <div className="relative h-[26.25rem] sm:h-[32.5rem] lg:h-[37.5rem]">
           <div
             className="absolute inset-y-0 -end-[30vw] start-[2%] bg-ctl-yellow"
             style={{ clipPath: "polygon(24% 0, 100% 0, 100% 100%, 0 100%)" }}

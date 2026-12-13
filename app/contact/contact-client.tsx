@@ -123,7 +123,7 @@ export default function ContactPageClient() {
                   value={form.message}
                   onChange={onChange}
                   placeholder={t.messagePh}
-                  className={`${inputClass} min-h-[140px] resize-y`}
+                  className={`${inputClass} min-h-[8.75rem] resize-y`}
                 />
               </label>
             </div>
