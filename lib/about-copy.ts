@@ -60,7 +60,7 @@ const fr: AboutCopy = {
     {
       tag: "Partenariat",
       title: "Startup Olympus",
-      text: "Après l'incubation, un partenariat pour accélérer la transformation digitale.",
+      text: "Après l'incubation, un partenariat pour accélérer la transformation digitale des enseignes marocaines.",
       href: "/actualites/partenariat-startup-olympus",
     },
     {
@@ -75,7 +75,7 @@ const fr: AboutCopy = {
   principlesTitle: "Ce qui nous guide",
   principles: [
     { title: "Partir du terrain", text: "On écoute vos équipes avant de construire quoi que ce soit." },
-    { title: "Prouver sur vos données", text: "Vous jugez le résultat sur pièce, avant tout engagement." },
+    { title: "Prouver sur vos données", text: "Vous jugez le résultat sur votre environnement, avec vos données et votre gouvernance." },
     { title: "Faire monter vos équipes", text: "On construit avec elles, pour qu'elles maîtrisent l'IA au quotidien." },
   ],
 }
@@ -122,7 +122,7 @@ const en: AboutCopy = {
     {
       tag: "Partnership",
       title: "Startup Olympus",
-      text: "After incubation, a partnership to speed up digital transformation.",
+      text: "After incubation, a partnership to speed up the digital transformation of Moroccan retailers.",
       href: "/actualites/partenariat-startup-olympus",
     },
     {
@@ -137,7 +137,7 @@ const en: AboutCopy = {
   principlesTitle: "What guides us",
   principles: [
     { title: "Start from the field", text: "We listen to your teams before building anything." },
-    { title: "Prove it on your data", text: "You judge the result first-hand, before committing." },
+    { title: "Prove it on your data", text: "You judge the result in your environment, with your data and your governance." },
     { title: "Build up your teams", text: "We build with them, so they master AI day to day." },
   ],
 }
