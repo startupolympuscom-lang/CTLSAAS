@@ -127,7 +127,7 @@ const fr: WorkshopCopy = {
     eyebrow: "PARTIE 1",
     title: "Un chatbot répond. Un agent agit. Un assistant coordonne.",
     intro:
-      "Un agent IA accomplit une tâche précise : il planifie les étapes, utilise vos logiciels et demande une validation humaine quand c'est nécessaire. Un assistant IA réunit plusieurs agents et confie chaque demande au bon.",
+      "Un agent IA accomplit une tâche précise : il planifie les étapes, utilise vos outils, respecte vos règles de gouvernance et demande une validation humaine quand c'est nécessaire. Un assistant IA réunit plusieurs agents et confie chaque demande au bon.",
     columns: ["Workflow classique", "Chatbot", "Agent IA", "Assistant IA"],
     rows: [
       { label: "Fonctionne avec", values: ["Des règles fixes, définies à l'avance", "Des réponses standard, préparées à l'avance", "Un objectif précis et l'accès à vos logiciels", "Plusieurs agents, chacun sur sa tâche"] },
@@ -326,7 +326,7 @@ const en: WorkshopCopy = {
     eyebrow: "PART 1",
     title: "A chatbot answers. An agent acts. An assistant coordinates.",
     intro:
-      "An AI agent completes a specific task: it plans the steps, uses your software and asks a human to approve when needed. An AI assistant brings several agents together and hands each request to the right one.",
+      "An AI agent completes a specific task: it plans the steps, uses your tools, follows your governance rules and asks a human to approve when needed. An AI assistant brings several agents together and hands each request to the right one.",
     columns: ["Rule-based workflow", "Chatbot", "AI agent", "AI assistant"],
     rows: [
       { label: "Works with", values: ["Fixed rules, set in advance", "Standard answers, prepared in advance", "A specific goal and access to your software", "Several agents, each on its own task"] },
@@ -524,7 +524,7 @@ const ar: WorkshopCopy = {
     eyebrow: "الجزء 1",
     title: "روبوت المحادثة يجيب. الوكيل يتصرف. المساعد ينسق.",
     intro:
-      "ينجز وكيل الذكاء الاصطناعي مهمة محددة: يخطط للخطوات، ويستخدم برامجك، ويطلب موافقة بشرية عند الحاجة. أما المساعد الذكي فيجمع عدة وكلاء ويوجه كل طلب إلى الوكيل المناسب.",
+      "ينجز وكيل الذكاء الاصطناعي مهمة محددة: يخطط للخطوات، ويستخدم أدواتك، ويحترم قواعد الحوكمة لديك، ويطلب موافقة بشرية عند الحاجة. أما المساعد الذكي فيجمع عدة وكلاء ويوجه كل طلب إلى الوكيل المناسب.",
     columns: ["سير عمل كلاسيكي", "روبوت محادثة", "وكيل ذكاء اصطناعي", "مساعد ذكي"],
     rows: [
       { label: "يعمل بـ", values: ["قواعد ثابتة محددة مسبقا", "أجوبة موحدة معدة مسبقا", "هدف محدد وولوج إلى برامجك", "عدة وكلاء، لكل منهم مهمته"] },
