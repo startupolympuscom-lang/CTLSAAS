@@ -137,7 +137,7 @@ const fr: WorkshopCopy = {
         label: "Exemple",
         values: [
           "Envoyer les factures clients le 25 de chaque mois à 9 h",
-          "« Quels sont vos horaires d'ouverture ? »",
+          "Donner les horaires d'ouverture : « Nous sommes ouverts du lundi au samedi, de 9 h à 19 h. »",
           "Traiter une réclamation : vérifier la commande, proposer une solution, informer le client",
           "Un assistant service client : un agent pour les commandes, un pour les retours, un pour le conseil produit",
         ],
@@ -336,7 +336,7 @@ const en: WorkshopCopy = {
         label: "Example",
         values: [
           "Send customer invoices on the 25th of each month at 9 am",
-          "“What are your opening hours?”",
+          "Giving the opening hours: “We are open Monday to Saturday, 9 am to 7 pm.”",
           "Handle a complaint: check the order, offer a solution, inform the customer",
           "A customer service assistant: one agent for orders, one for returns, one for product advice",
         ],
@@ -534,7 +534,7 @@ const ar: WorkshopCopy = {
         label: "مثال",
         values: [
           "إرسال فواتير العملاء يوم 25 من كل شهر على الساعة 9 صباحا",
-          "« ما هي أوقات العمل؟ »",
+          "إعطاء أوقات العمل: « نحن مفتوحون من الإثنين إلى السبت، من 9 صباحا إلى 7 مساء. »",
           "معالجة شكاية: التحقق من الطلبية، اقتراح حل، إخبار العميل",
           "مساعد لخدمة العملاء: وكيل للطلبيات، وآخر للإرجاع، وثالث لنصائح المنتجات",
         ],
