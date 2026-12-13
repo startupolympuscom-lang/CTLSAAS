@@ -31,8 +31,8 @@ function ProductCarousel({ products, recommendedLabel }: { products: ProductCard
               product.recommended ? "border-ctl-yellow ring-2 ring-ctl-yellow/60" : "border-white/10"
             }`}
           >
-            <div className="relative flex h-24 items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-              <Icon className="h-10 w-10 text-gray-500" strokeWidth={1.5} />
+            <div className="relative flex h-16 items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+              <Icon className="h-8 w-8 text-gray-500" strokeWidth={1.5} />
               {product.recommended && (
                 <span className="absolute start-2 top-2 rounded-full bg-ctl-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">
                   {recommendedLabel}
@@ -73,9 +73,17 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
   const traceRef = useRef<HTMLDivElement>(null)
   const timer = useRef<number | undefined>(undefined)
 
+  const contentRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" })
-  }, [messages, typing])
+    const box = scrollRef.current
+    const content = contentRef.current
+    if (!box || !content) return
+    // Follow the reply while it types and when product cards appear
+    const follow = () => box.scrollTo({ top: box.scrollHeight })
+    const observer = new ResizeObserver(follow)
+    observer.observe(content)
+    return () => observer.disconnect()
+  }, [])
   useEffect(() => {
     traceRef.current?.scrollTo({ top: traceRef.current.scrollHeight, behavior: "smooth" })
   }, [turns])
@@ -112,7 +120,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr]">
       {/* Chat */}
-      <div className={`flex ${compact ? "h-[600px]" : "h-[680px]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
+      <div className={`flex ${compact ? "lg:h-[700px]" : "lg:h-[780px]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-ctl-black px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="relative h-10 w-10 overflow-hidden rounded-full bg-ctl-yellow">
@@ -136,7 +144,8 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
           </button>
         </div>
 
-        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-5" aria-live="polite">
+        <div ref={scrollRef} className="h-[440px] overflow-y-auto px-4 py-5 lg:h-auto lg:flex-1" aria-live="polite">
+          <div ref={contentRef} className="space-y-3">
           {messages.map((m, i) => (
             <div key={i} className={`flex flex-col ${m.from === "user" ? "items-end" : "items-start"} animate-ctl-pop`}>
               <div
@@ -159,6 +168,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
               </div>
             </div>
           )}
+          </div>
         </div>
 
         <div className="border-t border-white/10 bg-ctl-black/60 px-4 pb-4 pt-3">
@@ -166,7 +176,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
             <Send className="h-3.5 w-3.5 text-ctl-yellow" />
             {p.suggestionsLabel}
           </p>
-          <div className="flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
+          <div className="flex flex-wrap gap-2">
             {p.suggestions.map((s) => {
               const used = asked.includes(s)
               return (
@@ -176,7 +186,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
                   disabled={typing || used}
                   onClick={() => send(s)}
                   dir={/[\u0600-\u06FF]/.test(s) ? "rtl" : "ltr"}
-                  className={`flex-shrink-0 snap-start whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-default ${
+                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-default ${
                     used
                       ? "border-white/5 text-white/30 line-through decoration-white/20"
                       : "border-white/15 text-white/85 hover:border-ctl-yellow hover:bg-ctl-yellow/10 hover:text-white disabled:opacity-40"
@@ -191,7 +201,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Behind the scenes */}
-      <div className={`flex h-[360px] ${compact ? "lg:h-[600px]" : "lg:h-[680px]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
+      <div className={`flex h-[360px] ${compact ? "lg:h-[700px]" : "lg:h-[780px]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-ctl-yellow">
           <Cog className="h-4 w-4" />
           {p.behindTitle}
