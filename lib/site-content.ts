@@ -155,7 +155,7 @@ const fr = {
       {
         slug: "indexation-documents",
         title: "Indexation automatique des documents financiers (Neo Docs)",
-        short: "Factures et bons de commande saisis automatiquement dans votre ERP.",
+        short: "Factures, bons de commande ou tout autre document à intégrer, saisis automatiquement dans votre ERP.",
         problem: "Vos factures, bons de commande et avis bancaires sont-ils encore saisis à la main dans votre ERP ?",
         solution:
           "Un agent détecte les documents reçus par email ou déposés sur la web app fournie avec la solution, extrait les données et les envoie directement dans votre ERP via API (SAP, Sage, Odoo ou autre).",
@@ -381,7 +381,7 @@ const en: SiteContent = {
       {
         slug: "indexation-documents",
         title: "Automatic indexing of financial documents (Neo Docs)",
-        short: "Invoices and purchase orders entered into your ERP automatically.",
+        short: "Invoices, purchase orders or any other document to record, entered into your ERP automatically.",
         problem: "Are your invoices, purchase orders and bank advices still typed into your ERP by hand?",
         solution:
           "An agent picks up documents received by email or uploaded to the web app that comes with the solution, extracts the data and sends it straight into your ERP via API (SAP, Sage, Odoo or other).",
@@ -604,7 +604,7 @@ const ar: SiteContent = {
       {
         slug: "indexation-documents",
         title: "الفهرسة الآلية للوثائق المالية (Neo Docs)",
-        short: "إدخال الفواتير وأوامر الشراء تلقائيا في نظام ERP.",
+        short: "إدخال الفواتير وأوامر الشراء أو أي وثيقة أخرى تلقائيا في نظام ERP.",
         problem: "هل ما زالت الفواتير وأوامر الشراء والإشعارات البنكية تُدخل يدويا في نظام ERP؟",
         solution:
           "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو المودعة على تطبيق الويب المرفق بالحل، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP عبر API (SAP أو Sage أو Odoo أو غيرها).",

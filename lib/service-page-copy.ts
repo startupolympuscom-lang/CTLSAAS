@@ -71,7 +71,7 @@ const fr: ServicePages = {
     tag: "NEO DOCS",
     capabilities: [
       { title: "Tous vos canaux", text: "Documents reçus par e-mail ou déposés dans l'application web : photo, PDF ou scan." },
-      { title: "Lecture automatique", text: "Fournisseur, références, dates et montants sont extraits de chaque document." },
+      { title: "Lecture automatique", text: "Les champs nécessaires, comme le fournisseur, les références, les dates et les montants, sont extraits de chaque document." },
       { title: "Vérification par un responsable", text: "Les valeurs sont présentées pour contrôle : votre responsable corrige si besoin, puis valide ou rejette." },
       { title: "Envoi dans votre ERP", text: "Une fois validées, les données partent dans votre ERP via API : SAP, Sage, Odoo ou autre." },
       { title: "Tout type de document", text: "Factures, bons de commande, bons de livraison, avis d'opération, contrats… adaptés à vos besoins." },
@@ -154,7 +154,7 @@ const en: ServicePages = {
     tag: "NEO DOCS",
     capabilities: [
       { title: "All your channels", text: "Documents received by email or dropped in the web app: photo, PDF or scan." },
-      { title: "Automatic reading", text: "Supplier, references, dates and amounts are extracted from every document." },
+      { title: "Automatic reading", text: "The fields you need, such as supplier, references, dates and amounts, are extracted from every document." },
       { title: "Manager review", text: "Values are shown for checking: your manager corrects them if needed, then approves or rejects." },
       { title: "Sent to your ERP", text: "Once approved, the data goes to your ERP via API: SAP, Sage, Odoo or another." },
       { title: "Any document type", text: "Invoices, purchase orders, delivery notes, bank advices, contracts… adapted to your needs." },
