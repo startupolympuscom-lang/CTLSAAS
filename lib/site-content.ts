@@ -158,7 +158,7 @@ const fr = {
         short: "Factures, bons de commande ou tout autre document à intégrer, saisis automatiquement dans votre ERP.",
         problem: "Vos factures, bons de commande et avis bancaires sont-ils encore saisis à la main dans votre ERP ?",
         solution:
-          "Un agent détecte les documents reçus par email ou déposés sur la web app fournie avec la solution, extrait les données et les envoie directement dans votre ERP via API (SAP, Sage, Odoo ou autre).",
+          "Un agent détecte les documents reçus par email ou déposés sur la web app fournie avec la solution, extrait les champs nécessaires et les envoie directement dans votre ERP via API (SAP, Sage, Odoo ou autre).",
         audienceLabel: "Pour qui",
         audience: "Directions financières et industriels à fort volume de documents.",
         points: [
@@ -384,7 +384,7 @@ const en: SiteContent = {
         short: "Invoices, purchase orders or any other document to record, entered into your ERP automatically.",
         problem: "Are your invoices, purchase orders and bank advices still typed into your ERP by hand?",
         solution:
-          "An agent picks up documents received by email or uploaded to the web app that comes with the solution, extracts the data and sends it straight into your ERP via API (SAP, Sage, Odoo or other).",
+          "An agent picks up documents received by email or uploaded to the web app that comes with the solution, extracts the fields you need and sends them straight into your ERP via API (SAP, Sage, Odoo or other).",
         audienceLabel: "Who it's for",
         audience: "Finance departments and manufacturers with high document volumes.",
         points: [
@@ -607,7 +607,7 @@ const ar: SiteContent = {
         short: "إدخال الفواتير وأوامر الشراء أو أي وثيقة أخرى تلقائيا في نظام ERP.",
         problem: "هل ما زالت الفواتير وأوامر الشراء والإشعارات البنكية تُدخل يدويا في نظام ERP؟",
         solution:
-          "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو المودعة على تطبيق الويب المرفق بالحل، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP عبر API (SAP أو Sage أو Odoo أو غيرها).",
+          "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو المودعة على تطبيق الويب المرفق بالحل، يستخرج الحقول الضرورية ويرسلها مباشرة إلى نظام ERP عبر API (SAP أو Sage أو Odoo أو غيرها).",
         audienceLabel: "لمن",
         audience: "الإدارات المالية والمصنعون ذوو الحجم الكبير من الوثائق.",
         points: [
