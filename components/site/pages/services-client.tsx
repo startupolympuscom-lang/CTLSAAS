@@ -1,14 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, Check, Play } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
 import { ServiceIcon } from "@/components/site/service-icon"
 import { Dots } from "@/components/site/service-sections"
 import { ContactSection } from "@/components/contact-section"
 
 export default function ServicesClient() {
-  const { c } = useSiteContent()
+  const { c, language } = useSiteContent()
+  const tryLabel = language === "en" ? "Try the prototype" : language === "ar" ? "جرّب النموذج" : "Tester le prototype"
+  const labLabel = language === "en" ? "Discover CTL Lab" : language === "ar" ? "اكتشف CTL Lab" : "Découvrir CTL Lab"
   const items = c.services.items
 
   return (
@@ -79,13 +81,26 @@ export default function ServicesClient() {
                 </div>
 
                 <div className="mt-10 flex flex-wrap items-center gap-6">
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="group inline-flex items-center gap-3 rounded-full bg-ctl-black px-7 py-4 font-bold text-white transition-transform hover:-translate-y-0.5"
-                  >
-                    {c.common.learnMore}
-                    <ArrowRight className="h-5 w-5 text-ctl-yellow transition-transform group-hover:translate-x-1 rtl:rotate-180" />
-                  </Link>
+                  {s.slug === "ateliers" ? (
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="group inline-flex items-center gap-3 rounded-full bg-ctl-black px-7 py-4 font-bold text-white transition-transform hover:-translate-y-0.5"
+                    >
+                      {labLabel}
+                      <ArrowRight className="h-5 w-5 text-ctl-yellow transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+                    </Link>
+                  ) : (
+                    <Link
+                      href={`/services/${s.slug}#demo`}
+                      className="group inline-flex items-center gap-3 rounded-full bg-ctl-black py-2.5 pe-7 ps-2.5 font-bold text-white transition-transform hover:-translate-y-0.5"
+                    >
+                      <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-ctl-yellow">
+                        <span className="absolute inset-0 animate-ping rounded-full bg-ctl-yellow/60 [animation-duration:2s]" aria-hidden="true" />
+                        <Play className="relative h-4 w-4 fill-ctl-black text-ctl-black" />
+                      </span>
+                      {tryLabel}
+                    </Link>
+                  )}
                   <Link
                     href={s.ctaHref}
                     className="font-semibold text-ctl-black underline decoration-ctl-yellow decoration-2 underline-offset-8"

@@ -60,7 +60,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
 
       {/* Live demo */}
       {demo && (
-        <section className="bg-white pt-20">
+        <section id="demo" className="scroll-mt-24 bg-white pt-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-[2.5rem] bg-ctl-black p-5 text-white sm:p-8 lg:p-12">
               <span className="text-xs font-bold tracking-[0.25em] text-ctl-yellow">{labels.tryEyebrow}</span>
