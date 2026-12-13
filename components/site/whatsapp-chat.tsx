@@ -9,6 +9,8 @@ import { whatsappLink } from "@/lib/contact-copy"
 const copy = {
   fr: {
     open: "Discuter sur WhatsApp",
+    tease: "Curieux de ce qu'un agent IA ferait chez vous ?",
+    teaseSub: "Écrivez-nous sur WhatsApp",
     close: "Fermer",
     name: "CTL",
     status: "Répond sur WhatsApp",
@@ -19,6 +21,8 @@ const copy = {
   },
   en: {
     open: "Chat on WhatsApp",
+    tease: "Curious what an AI agent could do for you?",
+    teaseSub: "Write to us on WhatsApp",
     close: "Close",
     name: "CTL",
     status: "Replies on WhatsApp",
@@ -29,6 +33,8 @@ const copy = {
   },
   ar: {
     open: "تحدث معنا على واتساب",
+    tease: "هل تتساءل عما يمكن أن يفعله وكيل ذكاء اصطناعي لديكم؟",
+    teaseSub: "راسلنا على واتساب",
     close: "إغلاق",
     name: "CTL",
     status: "يرد على واتساب",
@@ -53,6 +59,18 @@ export function WhatsAppChat() {
   const t = copy[language] ?? copy.fr
   const [open, setOpen] = useState(false)
   const [text, setText] = useState("")
+  const [tease, setTease] = useState(false)
+
+  // A short teaser appears once per visit, a few seconds in, to invite the first message
+  useEffect(() => {
+    if (sessionStorage.getItem("ctl-wa-tease")) return
+    const id = window.setTimeout(() => setTease(true), 6000)
+    return () => window.clearTimeout(id)
+  }, [])
+  const hideTease = () => {
+    setTease(false)
+    sessionStorage.setItem("ctl-wa-tease", "1")
+  }
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
@@ -62,6 +80,11 @@ export function WhatsAppChat() {
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [open])
+
+  const toggle = () => {
+    hideTease()
+    setOpen((o) => !o)
+  }
 
   const go = (message: string) => {
     if (!message.trim()) return
@@ -151,13 +174,36 @@ export function WhatsAppChat() {
         </div>
       )}
 
+      {tease && !open && (
+        <div className="relative flex max-w-[17rem] items-start gap-3 rounded-2xl rounded-ee-sm bg-white p-4 pe-9 shadow-2xl ring-1 ring-black/10 animate-ctl-pop">
+          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-ctl-yellow">
+            <Image src="/images/neo-mascot.png" alt="" width={36} height={36} className="h-8 w-8 object-contain" />
+          </span>
+          <button type="button" onClick={toggle} className="text-start">
+            <span className="block text-sm font-semibold leading-snug text-ctl-black">{t.tease}</span>
+            <span className="mt-1 block whitespace-nowrap text-xs font-semibold text-[#128C7E]">{t.teaseSub} <span className="inline-block rtl:rotate-180">→</span></span>
+          </button>
+          <button
+            type="button"
+            onClick={hideTease}
+            aria-label={t.close}
+            className="absolute end-2 top-2 flex h-6 w-6 items-center justify-center rounded-full text-black/40 hover:bg-black/5 hover:text-black"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-expanded={open}
         aria-label={open ? t.close : t.open}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-strong ring-4 ring-white transition-transform hover:-translate-y-0.5"
+        className="relative isolate flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-strong ring-4 ring-white transition-transform hover:-translate-y-0.5"
       >
+        {!open && (
+          <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/50 [animation-duration:2.5s] motion-reduce:hidden" aria-hidden="true" />
+        )}
         {open ? <X className="h-6 w-6" /> : <WhatsAppGlyph className="h-7 w-7" />}
       </button>
     </div>
