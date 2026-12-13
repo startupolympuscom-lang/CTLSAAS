@@ -43,8 +43,8 @@ const fr: ServicePages = {
       "Moins de temps passé sur les mêmes questions",
       "Des clients servis sans attente, à toute heure",
       "Une réponse dans la langue du client",
-      "Des équipes disponibles pour les cas complexes",
-      "Une vision claire des demandes de vos clients",
+      "Un relais vers vos équipes pour les cas complexes",
+      "Une vision claire des demandes quotidiennes de vos clients",
     ],
   },
   "avis-google": {
@@ -126,8 +126,8 @@ const en: ServicePages = {
       "Less time spent on the same questions",
       "Customers served without waiting, at any hour",
       "Answers in the customer's language",
-      "Teams free for complex cases",
-      "A clear view of what your customers ask",
+      "Handoff to your teams for complex cases",
+      "A clear view of your customers' daily requests",
     ],
   },
   "avis-google": {

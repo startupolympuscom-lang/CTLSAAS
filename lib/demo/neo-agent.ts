@@ -259,10 +259,10 @@ const r = {
     darija: (city: string, eta: string) => `Ah, kanwslo l ${city} f ${eta}. Tawsil fabor men 1000 DH, w ila la 39 DH.`,
   },
   instalments: {
-    fr: "Oui, en 3, 6 ou 12 mensualités pour les achats de plus de 2 000 DH, sous réserve d'acceptation du dossier. Vous pouvez aussi payer par carte ou à la livraison.",
-    en: "Yes, in 3, 6 or 12 monthly instalments for purchases over 2,000 DH, subject to approval. You can also pay by card or cash on delivery.",
-    ar: "نعم، على 3 أو 6 أو 12 شهرا للمشتريات التي تفوق 2000 درهم، بعد قبول الملف. ويمكنك أيضا الدفع بالبطاقة البنكية أو عند الاستلام.",
-    darija: "Ah, b kridi 3la 3, 6 wla 12 chhar ila kan l'achat fo9 2000 DH (ila tqbel dossier). W t9der tkhles b lkarta wla f lbab.",
+    fr: "Oui, en 3, 6 ou 12 mensualités pour les achats de plus de 2 000 DH, sous réserve d'acceptation du dossier.",
+    en: "Yes, in 3, 6 or 12 monthly instalments for purchases over 2,000 DH, subject to approval.",
+    ar: "نعم، على 3 أو 6 أو 12 شهرا للمشتريات التي تفوق 2000 درهم، بعد قبول الملف.",
+    darija: "Ah, b kridi 3la 3, 6 wla 12 chhar ila kan l'achat fo9 2000 DH (ila tqbel dossier).",
   } as Phrases,
   returns: {
     fr: "Vous avez 14 jours après la livraison pour retourner un produit dans son emballage. Donnez-moi votre numéro de commande et j'ouvre la demande de retour.",
