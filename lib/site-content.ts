@@ -120,7 +120,7 @@ const fr = {
         slug: "avis-google",
         title: "Gestion automatisée des avis Google Business",
         short: "Chaque avis reçoit une réponse, dans le ton de votre marque.",
-        problem: "Vos magasins reçoivent des avis chaque jour. Beaucoup restent sans réponse et freinent votre performance sur Google.",
+        problem: "Vos magasins reçoivent des avis chaque jour. Combien restent sans réponse et freinent votre performance sur Google ?",
         solution:
           "Un agent IA s'en charge, magasin par magasin.",
         audienceLabel: "Pour qui",
@@ -138,7 +138,7 @@ const fr = {
         slug: "agent-service-client",
         title: "Agent service client IA",
         short: "Un agent qui répond à vos clients 24h/24, en darija, français, arabe et anglais.",
-        problem: "Vos équipes répondent toute la journée aux mêmes FAQ sur le stock, la livraison et les procédures.",
+        problem: "Vos équipes répondent-elles toute la journée aux mêmes FAQ sur le stock, la livraison et les procédures ?",
         solution:
           "Un agent IA sur votre site et vos réseaux Meta (WhatsApp, Instagram, Messenger) répond en darija, français, arabe et anglais, donne des recommandations, suit les commandes et passe la main à un humain quand il le faut.",
         audienceLabel: "Preuve",
@@ -156,7 +156,7 @@ const fr = {
         slug: "indexation-documents",
         title: "Indexation automatique des documents financiers (Neo Docs)",
         short: "Factures et bons de commande saisis automatiquement dans votre ERP.",
-        problem: "Factures, bons de commande et avis bancaires sont saisis à la main dans l'ERP.",
+        problem: "Vos factures, bons de commande et avis bancaires sont-ils encore saisis à la main dans l'ERP ?",
         solution:
           "Un agent détecte les documents reçus par email ou déposés sur la web app fournie avec la solution, extrait les données et les envoie directement dans votre ERP via API (SAP, Sage, Odoo ou autre).",
         audienceLabel: "Pour qui",
@@ -174,7 +174,7 @@ const fr = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "En 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
-        problem: "Vos équipes passent des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives.",
+        problem: "Vos équipes passent-elles des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives ?",
         solution:
           "Puis on construit avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
@@ -346,7 +346,7 @@ const en: SiteContent = {
         slug: "avis-google",
         title: "Automated Google Business review management",
         short: "Every review gets a reply, in your brand's voice.",
-        problem: "Your stores receive reviews every day. Many go unanswered and hold back your performance on Google.",
+        problem: "Your stores receive reviews every day. How many go unanswered and hold back your performance on Google?",
         solution:
           "An AI agent handles it, store by store.",
         audienceLabel: "Who it's for",
@@ -364,7 +364,7 @@ const en: SiteContent = {
         slug: "agent-service-client",
         title: "AI customer service agent",
         short: "An agent that answers your customers 24/7, in Darija, French, Arabic and English.",
-        problem: "Your teams spend the day answering the same FAQs about stock, delivery and procedures.",
+        problem: "Do your teams spend the day answering the same FAQs about stock, delivery and procedures?",
         solution:
           "An AI agent on your website and Meta channels (WhatsApp, Instagram, Messenger) answers in Darija, French, Arabic and English, gives recommendations, tracks orders and hands over to a person when needed.",
         audienceLabel: "Proof",
@@ -382,7 +382,7 @@ const en: SiteContent = {
         slug: "indexation-documents",
         title: "Automatic indexing of financial documents (Neo Docs)",
         short: "Invoices and purchase orders entered into your ERP automatically.",
-        problem: "Invoices, purchase orders and bank advices are typed into the ERP by hand.",
+        problem: "Are your invoices, purchase orders and bank advices still typed into the ERP by hand?",
         solution:
           "An agent picks up documents received by email or uploaded to the web app that comes with the solution, extracts the data and sends it straight into your ERP via API (SAP, Sage, Odoo or other).",
         audienceLabel: "Who it's for",
@@ -400,7 +400,7 @@ const en: SiteContent = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "In 2 hours, we find with your teams what takes up most of their time.",
-        problem: "Your teams spend hours on manual data entry, chasing people by email or redoing the same repetitive tasks.",
+        problem: "Do your teams spend hours on manual data entry, chasing people by email or redoing the same repetitive tasks?",
         solution:
           "Then we build with them, using natural language only, the AI agents and workflows that take it over (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
@@ -569,7 +569,7 @@ const ar: SiteContent = {
         slug: "avis-google",
         title: "إدارة آلية لتقييمات Google Business",
         short: "كل تقييم يحصل على رد، بأسلوب علامتك.",
-        problem: "تتلقى متاجرك تقييمات كل يوم. كثير منها يبقى دون رد ويعرقل أداءك على Google.",
+        problem: "تتلقى متاجرك تقييمات كل يوم. كم منها يبقى دون رد ويعرقل أداءك على Google؟",
         solution:
           "وكيل ذكاء اصطناعي يتكفل بذلك، متجرا بمتجر.",
         audienceLabel: "لمن",
@@ -587,7 +587,7 @@ const ar: SiteContent = {
         slug: "agent-service-client",
         title: "وكيل خدمة العملاء بالذكاء الاصطناعي",
         short: "وكيل يجيب عملاءك على مدار الساعة، بالدارجة والفرنسية والعربية والإنجليزية.",
-        problem: "تقضي فرقك اليوم كله في الإجابة عن نفس الأسئلة الشائعة حول المخزون والتوصيل والإجراءات.",
+        problem: "هل تقضي فرقك اليوم كله في الإجابة عن نفس الأسئلة الشائعة حول المخزون والتوصيل والإجراءات؟",
         solution:
           "وكيل ذكاء اصطناعي على موقعك وشبكات Meta (واتساب، إنستغرام، ماسنجر) يجيب بالدارجة والفرنسية والعربية والإنجليزية، يقدم توصيات، يتابع الطلبات ويحيل إلى موظف عند الحاجة.",
         audienceLabel: "الدليل",
@@ -605,7 +605,7 @@ const ar: SiteContent = {
         slug: "indexation-documents",
         title: "الفهرسة الآلية للوثائق المالية (Neo Docs)",
         short: "إدخال الفواتير وأوامر الشراء تلقائيا في نظام ERP.",
-        problem: "تُدخل الفواتير وأوامر الشراء والإشعارات البنكية يدويا في نظام ERP.",
+        problem: "هل ما زالت الفواتير وأوامر الشراء والإشعارات البنكية تُدخل يدويا في نظام ERP؟",
         solution:
           "وكيل يلتقط الوثائق الواردة عبر البريد الإلكتروني أو المودعة على تطبيق الويب المرفق بالحل، يستخرج البيانات ويرسلها مباشرة إلى نظام ERP عبر API (SAP أو Sage أو Odoo أو غيرها).",
         audienceLabel: "لمن",
@@ -623,7 +623,7 @@ const ar: SiteContent = {
         slug: "ateliers",
         title: "CTL Lab",
         short: "في ساعتين، نحدد مع فرقك ما يستهلك معظم وقتها.",
-        problem: "تقضي فرقك ساعات في الإدخال اليدوي، والمتابعة عبر البريد، أو إعادة نفس المهام المتكررة.",
+        problem: "هل تقضي فرقك ساعات في الإدخال اليدوي، والمتابعة عبر البريد، أو إعادة نفس المهام المتكررة؟",
         solution:
           "ثم نبني معها، باللغة الطبيعية فقط، وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بذلك (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
