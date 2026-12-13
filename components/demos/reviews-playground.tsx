@@ -216,7 +216,7 @@ export function ReviewsPlayground() {
                   <StarRow count={r.stars} size="h-3.5 w-3.5" />
                 </div>
               </div>
-              <p className="mt-2 text-[15px] text-black/80" dir="auto">
+              <p className="mt-2 text-[0.9375rem] text-black/80" dir="auto">
                 {r.text}
               </p>
 
@@ -241,7 +241,7 @@ export function ReviewsPlayground() {
 
               <div className={`mt-3 ms-6 rounded-2xl p-4 ${r.status === "draft" ? "border border-dashed border-ctl-coral/50 bg-ctl-coral/5" : "bg-ctl-gray/70"}`}>
                 <p className="text-xs font-bold uppercase tracking-wider text-black/50">{p.replyBy}</p>
-                <p className="mt-2 text-[15px] leading-relaxed" dir={r.analysis?.lang === "ar" ? "rtl" : "auto"}>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed" dir={r.analysis?.lang === "ar" ? "rtl" : "auto"}>
                   {r.status === "writing" ? (
                     thinking && r.id === reviews[0]?.id ? (
                       <span className="text-black/50">{p.generating}</span>

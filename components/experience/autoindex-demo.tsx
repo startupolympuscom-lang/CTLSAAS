@@ -35,7 +35,7 @@ function F({
     >
       {children}
       {on && (
-        <span className="animate-ctl-pop absolute -left-2.5 -top-2.5 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-ctl-black font-sans text-[9px] font-bold not-italic text-ctl-yellow">
+        <span className="animate-ctl-pop absolute -left-2.5 -top-2.5 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-ctl-black font-sans text-[0.5625rem] font-bold not-italic text-ctl-yellow">
           {i + 1}
         </span>
       )}
@@ -103,7 +103,7 @@ export function AutoIndexDemo({
         <div className="flex items-center gap-2 text-sm text-white/60">
           <Mail className="h-4 w-4 text-ctl-yellow" />
           {labels.inbox}
-          <span className="ms-auto rounded-md border border-white/15 px-2 py-0.5 font-mono text-[11px] text-white/50">scan_0418.pdf</span>
+          <span className="ms-auto rounded-md border border-white/15 px-2 py-0.5 font-mono text-[0.6875rem] text-white/50">scan_0418.pdf</span>
         </div>
 
         {/* Scanner bed: dark edges like a real scan */}
@@ -114,30 +114,30 @@ export function AutoIndexDemo({
             aria-label={labels.document}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 text-[10.5px] leading-snug sm:text-[12px]">
+            <div className="flex items-start justify-between gap-4 text-[0.65625rem] leading-snug sm:text-[0.75rem]">
               <div>
-                <p className="text-[13px] font-bold sm:text-[15px]">
+                <p className="text-[0.8125rem] font-bold sm:text-[0.9375rem]">
                   <F i={0} {...fp}>ATLAS DISTRIBUTION SARL</F>
                 </p>
                 <p>Fournitures de bureau et consommables</p>
                 <p>Zone industrielle, lot 47 – Meknès</p>
-                <p className="mt-1 text-[9.5px] text-[#444] sm:text-[10.5px]">ICE 001526789000045 · RC 41235 · IF 50123456</p>
+                <p className="mt-1 text-[0.59375rem] text-[#444] sm:text-[0.65625rem]">ICE 001526789000045 · RC 41235 · IF 50123456</p>
               </div>
               <div className="text-end">
-                <p className="text-[22px] font-black tracking-tight sm:text-[28px]">FACTURE</p>
+                <p className="text-[1.375rem] font-black tracking-tight sm:text-[1.75rem]">FACTURE</p>
                 <p className="font-bold">
                   N° <F i={1} {...fp}>FA-2026-0418</F>
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 flex items-start justify-between gap-4 text-[10.5px] leading-snug sm:text-[12px]">
+            <div className="mt-5 flex items-start justify-between gap-4 text-[0.65625rem] leading-snug sm:text-[0.75rem]">
               <div>
                 <p className="text-[#555]">Facturé à :</p>
                 <p className="font-bold">MAISON ATLAS SARL</p>
                 <p>Avenue des FAR – Meknès</p>
               </div>
-              <table className="text-[10.5px] sm:text-[12px]">
+              <table className="text-[0.65625rem] sm:text-[0.75rem]">
                 <tbody>
                   <tr>
                     <td className="pe-3 text-end text-[#555]">Date :</td>
@@ -160,7 +160,7 @@ export function AutoIndexDemo({
             </div>
 
             {/* Lines */}
-            <table className="mt-5 w-full text-[10px] sm:text-[11.5px]">
+            <table className="mt-5 w-full text-[0.625rem] sm:text-[0.71875rem]">
               <thead>
                 <tr className="border-b-2 border-[#1f1f1f] text-start italic">
                   <th className="pb-1 text-start font-bold">Désignation</th>
@@ -187,7 +187,7 @@ export function AutoIndexDemo({
 
             {/* Totals */}
             <div className="mt-5 flex justify-end">
-              <table className="text-[10.5px] sm:text-[12px]">
+              <table className="text-[0.65625rem] sm:text-[0.75rem]">
                 <tbody>
                   <tr>
                     <td className="pe-4 text-end">Total HT :</td>
@@ -201,7 +201,7 @@ export function AutoIndexDemo({
                       <F i={5} {...fp}>3 680,00</F>
                     </td>
                   </tr>
-                  <tr className="text-[12px] sm:text-[14px]">
+                  <tr className="text-[0.75rem] sm:text-[0.875rem]">
                     <td className="pe-4 pt-1.5 text-end font-bold">Total TTC (MAD) :</td>
                     <td className="pt-1.5 text-end font-black">
                       <F i={6} {...fp}>22 080,00</F>
@@ -211,7 +211,7 @@ export function AutoIndexDemo({
               </table>
             </div>
 
-            <p className="mt-5 text-[9.5px] leading-snug sm:text-[11px]">
+            <p className="mt-5 text-[0.59375rem] leading-snug sm:text-[0.6875rem]">
               Arrêtée la présente facture à la somme de :{" "}
               <span className="font-bold">vingt-deux mille quatre-vingts dirhams TTC.</span>
             </p>
@@ -281,7 +281,7 @@ export function AutoIndexDemo({
           {labels.steps.map((step, i) => (
             <li key={step}>
               <div className={`h-1.5 rounded-full transition-colors duration-500 ${stepReached[i] ? "bg-ctl-yellow" : "bg-white/10"}`} />
-              <p className={`mt-2 flex items-start gap-1 text-[11px] font-semibold leading-tight sm:text-xs ${stepReached[i] ? "text-white" : "text-white/40"}`}>
+              <p className={`mt-2 flex items-start gap-1 text-[0.6875rem] font-semibold leading-tight sm:text-xs ${stepReached[i] ? "text-white" : "text-white/40"}`}>
                 {stepReached[i] && <Check className="h-3.5 w-3.5 flex-shrink-0 text-ctl-yellow" />}
                 {step}
               </p>
@@ -310,7 +310,7 @@ export function AutoIndexDemo({
                 >
                   <label htmlFor={`neo-docs-${i}`} className="flex flex-shrink-0 items-center gap-2.5 text-white/60">
                     <span
-                      className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                      className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[0.625rem] font-bold ${
                         on ? "bg-ctl-yellow text-ctl-black" : "bg-white/10 text-white/40"
                       }`}
                     >
@@ -319,7 +319,7 @@ export function AutoIndexDemo({
                     {f.label}
                   </label>
                   <span className="flex min-w-0 flex-1 items-center justify-end gap-2" dir="ltr">
-                    {edited && <span className="rounded-full bg-ctl-yellow/20 px-2 py-0.5 text-[10px] font-bold text-ctl-yellow">{labels.edited}</span>}
+                    {edited && <span className="rounded-full bg-ctl-yellow/20 px-2 py-0.5 text-[0.625rem] font-bold text-ctl-yellow">{labels.edited}</span>}
                     <input
                       id={`neo-docs-${i}`}
                       value={on ? values[i] : "—"}

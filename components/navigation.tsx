@@ -61,7 +61,7 @@ export function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-full px-3 lg:px-4 py-2 text-sm lg:text-[15px] font-semibold transition-colors ${
+                className={`relative rounded-full px-3 lg:px-4 py-2 text-sm lg:text-[0.9375rem] font-semibold transition-colors ${
                   isActive(item.href) ? "bg-white/10 text-ctl-yellow" : "text-white/80 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -74,7 +74,7 @@ export function Navigation() {
             <LanguageSwitcher />
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-5 py-2.5 text-sm lg:text-[15px] font-bold text-ctl-black transition-all hover:shadow-[0_0_30px_-4px_rgba(244,210,31,0.8)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-5 py-2.5 text-sm lg:text-[0.9375rem] font-bold text-ctl-black transition-all hover:shadow-[0_0_30px_-4px_rgba(244,210,31,0.8)]"
             >
               {c.nav.contact}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />

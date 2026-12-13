@@ -172,7 +172,7 @@ function IdeationCards({ w }: { w: (typeof workshopContent)["fr"] }) {
                     <div className="absolute inset-0 flex flex-col rounded-[1.75rem] bg-ctl-yellow p-7 text-ctl-black shadow-strong [backface-visibility:hidden] [transform:rotateY(180deg)]">
                       <span className="text-xs font-bold uppercase tracking-wider opacity-60">{card.theme}</span>
                       <p className="mt-4 font-display text-xl font-semibold leading-snug">{card.scenarioTitle}</p>
-                      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-black/75">{card.scenario}</p>
+                      <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-black/75">{card.scenario}</p>
                       <span className="inline-flex items-center gap-2 text-sm font-semibold">
                         {i10n.back}
                         <RotateCcw className="h-4 w-4" />
@@ -362,7 +362,7 @@ function Canvas({ w }: { w: (typeof workshopContent)["fr"] }) {
                   {row.items.map((item, i) => (
                     <Reveal key={item} delay={i * 120} as="li">
                       <div
-                        className={`flex h-full gap-3 border-b border-s border-black/5 px-5 py-6 text-[15px] leading-snug ${
+                        className={`flex h-full gap-3 border-b border-s border-black/5 px-5 py-6 text-[0.9375rem] leading-snug ${
                           row.dark ? "bg-ctl-yellow/15 text-ctl-black font-semibold" : "text-black/70"
                         }`}
                       >

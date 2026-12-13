@@ -34,7 +34,7 @@ function ProductCarousel({ products, recommendedLabel }: { products: ProductCard
             <div className="relative flex h-16 items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
               <Icon className="h-8 w-8 text-gray-500" strokeWidth={1.5} />
               {product.recommended && (
-                <span className="absolute start-2 top-2 rounded-full bg-ctl-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">
+                <span className="absolute start-2 top-2 rounded-full bg-ctl-yellow px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide">
                   {recommendedLabel}
                 </span>
               )}
@@ -42,7 +42,7 @@ function ProductCarousel({ products, recommendedLabel }: { products: ProductCard
             <div className="p-3">
               <p className="line-clamp-2 text-sm font-semibold leading-snug">{product.name}</p>
               <p className="mt-1 text-sm font-bold">{product.price}</p>
-              <p className="mt-2 flex items-center gap-1 truncate text-[11px] text-blue-600">
+              <p className="mt-2 flex items-center gap-1 truncate text-[0.6875rem] text-blue-600">
                 <ExternalLink className="h-3 w-3 flex-shrink-0" />
                 <span className="truncate">{product.url}</span>
               </p>
@@ -150,7 +150,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
             <div key={i} className={`flex flex-col ${m.from === "user" ? "items-end" : "items-start"} animate-ctl-pop`}>
               <div
                 dir={m.rtl ? "rtl" : "ltr"}
-                className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
+                className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-3 text-[0.9375rem] leading-relaxed ${
                   m.from === "user" ? "rounded-ee-sm bg-ctl-yellow text-ctl-black" : "rounded-es-sm bg-white/10 text-white"
                 }`}
               >
@@ -221,11 +221,11 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
                   {p.intent} : <strong>{p.intents[t.intent]}</strong>
                 </span>
               </div>
-              <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-white/40">{p.actions}</p>
+              <p className="mt-3 text-[0.6875rem] font-bold uppercase tracking-wider text-white/40">{p.actions}</p>
               {t.tools.length === 0 ? (
                 <p className="mt-1 text-white/50">{p.noAction}</p>
               ) : (
-                <ul className="mt-1.5 space-y-1 font-mono text-[12.5px]" dir="ltr">
+                <ul className="mt-1.5 space-y-1 font-mono text-[0.78125rem]" dir="ltr">
                   {t.tools.map((tool, j) => (
                     <li key={j} className="flex flex-wrap items-center gap-x-2 text-white/80">
                       <Sparkles className="h-3 w-3 text-ctl-yellow" />
