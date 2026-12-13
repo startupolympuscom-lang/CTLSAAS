@@ -173,7 +173,7 @@ const fr = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "Dans un atelier de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
+        short: "Dans un workshop de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
         problem: "Vos équipes passent-elles des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives ?",
         solution:
           "Puis on construit avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",

@@ -79,7 +79,7 @@ const fr: ContactCopy = {
   ],
   hoursNote: "Heure du Maroc (GMT+1)",
   workshopTitle: "Vous préférez commencer par un atelier ?",
-  workshopText: "Dans un atelier de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
+  workshopText: "Dans un workshop de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
   workshopCta: "Découvrir CTL Lab",
 }
 
