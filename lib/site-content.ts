@@ -792,7 +792,7 @@ export const articles: ArticleCopy[] = [
       intro: "Les résultats, chaque mois :",
       items: [
         "10 000 tickets traités par mois",
-        "Près de 80 000 messages échangés",
+        "80 000 messages par mois",
         "Des réponses en moins de 2 secondes",
       ],
     },
@@ -817,7 +817,7 @@ export const articles: ArticleCopy[] = [
     ],
     bullets: {
       intro: "Les résultats en un an :",
-      items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Des réponses en moins de 2 secondes"],
+      items: ["Près de 900 visiteurs accompagnés", "Plus de 3 800 messages échangés", "Réponse à plus de 80 % des demandes clients", "Des réponses en moins de 2 secondes"],
     },
     photo: {
       src: "/images/news/salidor-deploiement.jpg",
