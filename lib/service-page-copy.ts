@@ -32,7 +32,7 @@ const fr: ServicePages = {
     capabilities: [
       { title: "Disponible 24h/24", text: "Vos clients obtiennent une réponse à toute heure, même le week-end et les jours fériés." },
       { title: "Quatre langues", text: "Il comprend et répond en darija, en français, en arabe et en anglais." },
-      { title: "Sur vos canaux", text: "Votre site, WhatsApp et Google Maps : il répond là où vos clients écrivent." },
+      { title: "Sur vos canaux", text: "Votre site et vos réseaux Meta (WhatsApp, Instagram, Messenger) : il répond là où vos clients écrivent." },
       { title: "Connecté à vos données", text: "Stock, prix, crédit, moyens de paiement et suivi de commande, à partir de vos propres informations." },
       { title: "Relais vers un humain", text: "Quand une demande le dépasse, il passe la main à un conseiller avec tout le contexte." },
       { title: "Rapport mensuel", text: "Chaque mois, un rapport de performance montre ce que l'agent a traité." },
@@ -115,7 +115,7 @@ const en: ServicePages = {
     capabilities: [
       { title: "Available 24/7", text: "Your customers get an answer at any time, weekends and holidays included." },
       { title: "Four languages", text: "It understands and answers in Darija, French, Arabic and English." },
-      { title: "On your channels", text: "Your website, WhatsApp and Google Maps: it answers where your customers write." },
+      { title: "On your channels", text: "Your website and Meta channels (WhatsApp, Instagram, Messenger): it answers where your customers write." },
       { title: "Connected to your data", text: "Stock, prices, credit, payment methods and order tracking, from your own information." },
       { title: "Hand-off to a human", text: "When a request is beyond it, it hands over to an advisor with the full context." },
       { title: "Monthly report", text: "Every month, a performance report shows what the agent handled." },
