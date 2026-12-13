@@ -21,7 +21,7 @@ export interface AboutCopy {
 const fr: AboutCopy = {
   tag: "À PROPOS",
   title: "CTL, une startup IA née à Meknès",
-  lead: "On accompagne ceux qui veulent mettre l'IA au service de leur performance.",
+  lead: "On accompagne ceux qui tiennent à mettre l'IA au service de leur performance.",
   text: "L'IA ne vous remplacera pas. Quelqu'un qui sait s'en servir, si.",
   cta: "Réserver un atelier",
   secondary: "Voir nos références",
