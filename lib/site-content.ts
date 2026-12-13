@@ -111,7 +111,7 @@ const fr = {
     title: "Ils nous font confiance",
   },
   services: {
-    title: "Quatre services, un même objectif : libérer vos équipes des tâches répétitives.",
+    title: "Quatre services, un même objectif : améliorer vos performances.",
     pageTitle: "Nos services",
     pageIntro:
       "Chaque service part d'un problème concret de vos équipes. Nous construisons la solution sur vos outils, puis nous mesurons ce qu'elle rapporte.",
@@ -337,7 +337,7 @@ const en: SiteContent = {
     title: "They trust us",
   },
   services: {
-    title: "Four services, one goal: free your teams from repetitive work.",
+    title: "Four services, one goal: improve your performance.",
     pageTitle: "Our services",
     pageIntro:
       "Each service starts from a concrete problem your teams face. We build the solution on your tools, then measure what it delivers.",
@@ -561,7 +561,7 @@ const ar: SiteContent = {
     title: "يثقون بنا",
   },
   services: {
-    title: "أربع خدمات، هدف واحد: تحرير فرقك من المهام المتكررة.",
+    title: "أربع خدمات، هدف واحد: تحسين أدائكم.",
     pageTitle: "خدماتنا",
     pageIntro: "تنطلق كل خدمة من مشكلة ملموسة لدى فرقك. نبني الحل على أدواتك، ثم نقيس ما يحققه.",
     items: [
