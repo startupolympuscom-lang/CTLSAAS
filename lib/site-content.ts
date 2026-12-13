@@ -173,7 +173,7 @@ const fr = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "En 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
+        short: "Dans un atelier de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
         problem: "Vos équipes passent-elles des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives ?",
         solution:
           "Puis on construit avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
@@ -399,7 +399,7 @@ const en: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "In 2 hours, we find with your teams what takes up most of their time.",
+        short: "In a 2-hour workshop, we help your teams spot what takes up most of their time.",
         problem: "Do your teams spend hours on manual data entry, chasing people by email or redoing the same repetitive tasks?",
         solution:
           "Then we build with them, using natural language only, the AI agents and workflows that take it over (n8n, Power Automate, SAP Joule).",
@@ -622,7 +622,7 @@ const ar: SiteContent = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "في ساعتين، نحدد مع فرقك ما يستهلك معظم وقتها.",
+        short: "في ورشة من ساعتين، نساعد فرقك على تحديد ما يستهلك معظم وقتها.",
         problem: "هل تقضي فرقك ساعات في الإدخال اليدوي، والمتابعة عبر البريد، أو إعادة نفس المهام المتكررة؟",
         solution:
           "ثم نبني معها، باللغة الطبيعية فقط، وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بذلك (n8n أو Power Automate أو SAP Joule).",
