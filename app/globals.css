@@ -362,8 +362,12 @@ html {
 
 /* Large screens: the whole site (every size is in rem) scales with the window
    from 1440px up, so it keeps exactly the 1440px layout, only bigger. */
+/* Whole site 7% smaller than the browser default (every size is in rem). */
+html {
+  font-size: 93%;
+}
 @media (min-width: 1440px) {
   html {
-    font-size: calc(100vw / 90);
+    font-size: calc(100vw * 0.93 / 90);
   }
 }
