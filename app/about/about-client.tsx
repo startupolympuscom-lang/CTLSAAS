@@ -1,209 +1,144 @@
 "use client"
 
-import { Target, Eye, Heart, Zap, Globe, Lightbulb, Phone, BookOpen, ArrowRight } from "lucide-react"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { useLanguage } from "@/lib/language-context"
+import { ArrowRight } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
+import { aboutCopy } from "@/lib/about-copy"
 import { publishedArticles } from "@/lib/site-content"
+import { Dots } from "@/components/site/service-sections"
+import { FounderSection } from "@/components/founder-section"
+import { ContactSection } from "@/components/contact-section"
 
 export default function AboutPageClient() {
-  const { t } = useLanguage()
-  const { c } = useSiteContent()
-  const ccisArticle = publishedArticles.find((article) => article.slug === "ccis-rabat-sale-kenitra")
+  const { language } = useSiteContent()
+  const a = aboutCopy(language)
+  const isPublished = (href?: string) => !!href && publishedArticles.some((p) => href.endsWith(`/${p.slug}`))
 
   return (
-    <div id="top" className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-moroccan-sand via-white to-moroccan-teal/10 py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-8">
-            <h1 className="text-4xl md:text-6xl font-display font-bold text-moroccan-charcoal">{t.about.title}</h1>
-            <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">{t.about.subtitle}</p>
-            {ccisArticle && (
-              <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/80 px-5 py-2 text-sm text-moroccan-charcoal shadow-subtle">
-                <span>{c.about.ccisLine}</span>
-                <Link href={`/actualites/${ccisArticle.slug}`} className="font-semibold underline underline-offset-4">
-                  {c.about.ccisLink}
-                </Link>
-              </p>
-            )}
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ctl-black pb-20 pt-32 text-white lg:pt-36">
+        <div
+          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[34%] bg-ctl-yellow lg:block"
+          style={{ clipPath: "polygon(30% 0, 100% 0, 100% 100%, 0 100%)" }}
+          aria-hidden="true"
+        />
+        <Dots light className="start-4 top-40 hidden h-40 w-12 lg:block" />
+
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:px-8">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-ctl-yellow">
+              <span className="h-2 w-2 rounded-full bg-ctl-yellow" aria-hidden="true" />
+              {a.tag}
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] text-balance md:text-5xl lg:text-6xl">{a.title}</h1>
+            <p className="mt-6 max-w-2xl border-s-4 border-ctl-yellow ps-5 text-xl font-semibold leading-snug md:text-2xl">{a.lead}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{a.text}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <Link
+                href="/ateliers"
+                className="group inline-flex items-center gap-3 rounded-full bg-ctl-yellow px-7 py-4 font-bold text-ctl-black transition-transform hover:-translate-y-0.5"
+              >
+                {a.cta}
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+              </Link>
+              <Link
+                href="/references"
+                className="font-semibold text-white underline decoration-ctl-yellow decoration-2 underline-offset-8 hover:text-ctl-yellow"
+              >
+                {a.secondary}
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative rounded-[2rem] bg-white p-8 text-ctl-black shadow-2xl">
+              <div className="absolute -top-5 end-8 flex h-10 w-16 items-center justify-center rounded-full bg-ctl-yellow ring-4 ring-ctl-black">
+                <Image src="/images/ctl-wordmark-black.png" alt="" width={40} height={22} className="h-auto w-9" />
+              </div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-black/50">{a.cardLabel}</p>
+              <dl className="mt-4 divide-y divide-black/10">
+                {a.facts.map((fact) => (
+                  <div key={fact.label} className="py-3">
+                    <dt className="text-sm text-black/50">{fact.label}</dt>
+                    <dd className="mt-0.5 font-semibold">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <Image
+              src="/images/neo-mascot.png"
+              alt=""
+              width={140}
+              height={140}
+              className="pointer-events-none absolute -bottom-20 -end-6 hidden w-28 lg:block"
+            />
           </div>
         </div>
       </section>
 
-      {/* Mission, Vision, Values */}
-      <section className="py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Mission */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Target className="h-14 w-14 text-primary" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.mission}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.missionDescription}</p>
-            </div>
-
-            {/* Vision */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Eye className="h-14 w-14 text-secondary" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.vision}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.visionDescription}</p>
-            </div>
-
-            {/* Values */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-moroccan-yellow rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Heart className="h-14 w-14 text-moroccan-charcoal" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.values}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.valuesDescription}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CEO Section */}
-      <section className="py-28 bg-gradient-to-br from-moroccan-sand/20 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-4xl font-sans font-semibold text-moroccan-charcoal mb-4">
-              {t.about.ceoWordTitle}
-            </h2>
-          </div>
-
-          <div className="flex flex-col lg:flex-row items-center lg:items-start gap-16 lg:gap-20">
-            {/* Founder Image */}
-            <div className="flex-1 flex justify-center lg:justify-end">
-              <div className="relative">
-                <Image
-                  src="/images/hamza-benthami-hd.jpg"
-                  alt="Mohamed Hamza Benthami, fondateur de CTL"
-                  width={450}
-                  height={450}
-                  className="rounded-2xl shadow-xl object-cover aspect-square object-[center_85%]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-2xl" />
-              </div>
-            </div>
-
-            {/* Founder Quote and Info */}
-            <div className="flex-1 text-center lg:text-left space-y-8">
-              <blockquote className="text-xl md:text-2xl font-medium text-gray-800 mb-8 leading-relaxed italic">
-                « {t.home.founderQuote} {t.home.founderQuoteHighlight} »
-              </blockquote>
-              <div className="space-y-3">
-                <p className="text-2xl font-bold text-moroccan-charcoal">- {t.home.founderName}</p>
-                <p className="text-lg text-moroccan-teal font-semibold">{t.home.founderTitle}</p>
-                <p className="text-sm text-gray-600 italic mt-4">{t.home.founderContext}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Core Principles */}
-      <section className="py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-display font-bold text-moroccan-charcoal mb-4">
-              {t.about.corePrinciplesTitle}
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.about.corePrinciplesDescription}</p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Flexible Innovation */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Zap className="h-14 w-14 text-primary" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.flexibleInnovation}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.flexibleInnovationDescription}</p>
-            </div>
-
-            {/* Cultural Relevance */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Globe className="h-14 w-14 text-secondary" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.culturalRelevance}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.culturalRelevanceDescription}</p>
-            </div>
-
-            {/* Purpose-Driven Technology */}
-            <div className="text-center space-y-6">
-              <div className="w-28 h-28 bg-moroccan-yellow rounded-2xl flex items-center justify-center mx-auto shadow-medium">
-                <Lightbulb className="h-14 w-14 text-moroccan-charcoal" />
-              </div>
-              <h2 className="text-3xl font-display font-bold text-moroccan-charcoal">{t.about.purposeDrivenTech}</h2>
-              <p className="text-gray-600 leading-relaxed text-base">{t.about.purposeDrivenTechDescription}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Morocco 2030 Alignment Section */}
-      <section className="py-28 bg-gradient-to-br from-moroccan-teal/5 to-moroccan-sand/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-display font-bold text-moroccan-charcoal mb-6">
-            {t.digitalTransformation.morocco2030Title}
-          </h2>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed mb-8">
-            {t.digitalTransformation.morocco2030Subtitle}
+      {/* Journey */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-black/60">
+            <span className="h-2 w-2 rounded-full bg-ctl-yellow" aria-hidden="true" />
+            {a.stepsEyebrow}
           </p>
-          <Button
-            asChild
-            variant="ghost"
-            className="text-moroccan-teal hover:text-moroccan-charcoal hover:bg-moroccan-teal/10 transition-colors duration-300 text-lg px-6 py-3 rounded-full"
-          >
-            <Link
-              href="/corp-digital-transformation#morocco-2030-alignment"
-              className="flex items-center justify-center space-x-2"
-            >
-              <span>{t.digitalTransformation.learnAboutOurAlignment}</span>
-              <ArrowRight className="h-5 w-5" />
-            </Link>
-          </Button>
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold text-ctl-black md:text-5xl">{a.stepsTitle}</h2>
+
+          <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {a.steps.map((step, i) => (
+              <li key={step.title} className="border-t-2 border-ctl-black pt-6">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-display text-4xl font-bold text-ctl-yellow [-webkit-text-stroke:1px_#1A1A1A]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="rounded-full bg-ctl-yellow/20 px-3 py-1 text-xs font-bold text-ctl-black">{step.tag}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-ctl-black">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-gray-600">{step.text}</p>
+                {isPublished(step.href) && (
+                  <Link
+                    href={step.href!}
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ctl-black underline decoration-ctl-yellow decoration-2 underline-offset-4"
+                  >
+                    {a.readMore}
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-28 bg-moroccan-charcoal text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-display font-bold mb-6">{t.about.readyToTransform}</h2>
-          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">{t.about.readyToTransformDescription}</p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button
-              asChild
-              variant="cta-dark"
-              size="lg"
-              className="px-12 py-6 text-lg rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
-            >
-              <Link href="/contact" className="flex items-center space-x-2">
-                <Phone className="h-5 w-5" />
-                <span>{t.about.getStartedToday}</span>
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="cta-dark"
-              size="lg"
-              className="px-12 py-6 text-lg bg-white/95 text-moroccan-charcoal hover:bg-white border-2 border-moroccan-charcoal/20 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 backdrop-blur-sm"
-            >
-              <Link href="/services" className="flex items-center space-x-2">
-                <BookOpen className="h-5 w-5" />
-                <span>{c.nav.services}</span>
-              </Link>
-            </Button>
+      {/* Principles */}
+      <section className="relative overflow-hidden bg-ctl-yellow py-24 text-ctl-black">
+        <Dots className="bottom-10 start-4 hidden h-24 w-24 lg:block" />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8">
+          <div>
+            <p className="text-xs font-bold tracking-[0.25em]">{a.principlesEyebrow}</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold md:text-5xl">{a.principlesTitle}</h2>
           </div>
+          <ul className="divide-y divide-ctl-black/15 border-y border-ctl-black/15">
+            {a.principles.map((p) => (
+              <li key={p.title} className="flex gap-4 py-5">
+                <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-ctl-black">
+                  <ArrowRight className="h-4 w-4 text-ctl-yellow rtl:rotate-180" />
+                </span>
+                <div>
+                  <p className="text-lg font-bold">{p.title}</p>
+                  <p className="mt-1 text-ctl-black/75">{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-    </div>
+
+      <FounderSection />
+      <ContactSection />
+    </>
   )
 }
