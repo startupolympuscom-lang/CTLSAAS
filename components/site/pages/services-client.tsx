@@ -117,10 +117,6 @@ export default function ServicesClient() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8 border-t border-white/10 pt-6">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-ctl-yellow">{s.audienceLabel}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-white/60">{s.audience}</p>
-                  </div>
                 </div>
               </div>
             </div>
