@@ -176,7 +176,7 @@ const fr = {
         short: "En 2 heures, on repère avec vos équipes ce qui leur prend le plus de temps.",
         problem: "Vos équipes passent des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives.",
         solution:
-          "Puis on construit avec elles les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
+          "Puis on construit avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 heures, sur site ou en ligne.",
         points: [
@@ -402,7 +402,7 @@ const en: SiteContent = {
         short: "In 2 hours, we find with your teams what takes up most of their time.",
         problem: "Your teams spend hours on manual data entry, chasing people by email or redoing the same repetitive tasks.",
         solution:
-          "Then we build with them the AI agents and workflows that take it over (n8n, Power Automate, SAP Joule).",
+          "Then we build with them, using natural language only, the AI agents and workflows that take it over (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 hours, on site or online.",
         points: [
@@ -625,7 +625,7 @@ const ar: SiteContent = {
         short: "في ساعتين، نحدد مع فرقك ما يستهلك معظم وقتها.",
         problem: "تقضي فرقك ساعات في الإدخال اليدوي، والمتابعة عبر البريد، أو إعادة نفس المهام المتكررة.",
         solution:
-          "ثم نبني معها وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بذلك (n8n أو Power Automate أو SAP Joule).",
+          "ثم نبني معها، باللغة الطبيعية فقط، وكلاء الذكاء الاصطناعي ومسارات العمل التي تتكفل بذلك (n8n أو Power Automate أو SAP Joule).",
         audienceLabel: "الصيغة",
         audience: "ساعتان، حضوريا أو عن بعد.",
         points: [
