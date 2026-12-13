@@ -21,7 +21,7 @@ export interface AboutCopy {
 const fr: AboutCopy = {
   tag: "À PROPOS",
   title: "CTL, une startup IA née à Meknès",
-  lead: "On met l'IA au service de ceux qui veulent profiter de la vague IA.",
+  lead: "On accompagne ceux qui veulent mettre l'IA au service de leur performance.",
   text: "L'IA ne vous remplacera pas. Quelqu'un qui sait s'en servir, si.",
   cta: "Réserver un atelier",
   secondary: "Voir nos références",
@@ -83,7 +83,7 @@ const fr: AboutCopy = {
 const en: AboutCopy = {
   tag: "ABOUT",
   title: "CTL, an AI startup born in Meknes",
-  lead: "We put AI to work for those who want to ride the AI wave.",
+  lead: "We support those who want to put AI to work for their performance.",
   text: "AI won't replace you. Someone who knows how to use it will.",
   cta: "Book a workshop",
   secondary: "See our references",
