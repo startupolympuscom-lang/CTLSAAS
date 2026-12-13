@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { WorkflowBackdrop } from "@/components/site/workflow-backdrop"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { ServiceIcon } from "@/components/site/service-icon"
@@ -53,6 +54,7 @@ export function ServiceHero(props: ServiceHeroProps) {
         props.underNav ? "-mt-24 pt-40 md:-mt-28 md:pt-44" : "pt-32 lg:pt-36"
       }`}
     >
+      {props.slug === "ateliers" && <WorkflowBackdrop className="hidden opacity-80 lg:block rtl:-scale-x-100" />}
       <div
         className="pointer-events-none absolute inset-y-0 end-0 hidden w-[34%] bg-ctl-yellow lg:block"
         style={{ clipPath: "polygon(30% 0, 100% 0, 100% 100%, 0 100%)" }}
