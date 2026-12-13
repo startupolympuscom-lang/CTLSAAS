@@ -76,7 +76,7 @@ const fr: AboutCopy = {
   principles: [
     { title: "Partir du terrain", text: "On écoute vos équipes avant de construire quoi que ce soit." },
     { title: "Prouver sur vos données", text: "Vous jugez le résultat sur votre environnement, avec vos données et votre gouvernance." },
-    { title: "Faire monter vos équipes", text: "On construit avec elles, pour qu'elles maîtrisent l'IA au quotidien." },
+    { title: "Faire monter vos équipes", text: "On construit avec elles, pour qu'elles avancent." },
   ],
 }
 
@@ -138,7 +138,7 @@ const en: AboutCopy = {
   principles: [
     { title: "Start from the field", text: "We listen to your teams before building anything." },
     { title: "Prove it on your data", text: "You judge the result in your environment, with your data and your governance." },
-    { title: "Build up your teams", text: "We build with them, so they master AI day to day." },
+    { title: "Build up your teams", text: "We build with them, so they move forward." },
   ],
 }
 
