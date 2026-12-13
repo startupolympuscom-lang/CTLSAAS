@@ -131,7 +131,7 @@ const fr: WorkshopCopy = {
     columns: ["Workflow classique", "Chatbot", "Agent IA", "Assistant IA"],
     rows: [
       { label: "Fonctionne avec", values: ["Des règles fixes, définies à l'avance", "Des réponses standard, préparées à l'avance", "Un objectif précis et l'accès à vos logiciels", "Plusieurs agents, chacun sur sa tâche"] },
-      { label: "Face à l'imprévu", values: ["S'arrête : il est rigide", "Renvoie vers un conseiller", "Adapte son plan et demande validation si besoin", "Confie la demande à l'agent compétent"] },
+      { label: "Face à l'imprévu", values: ["Il est rigide", "Renvoie vers un conseiller", "Adapte son plan et demande validation si besoin", "Confie la demande à l'agent compétent"] },
       { label: "Ce qu'il fait", values: ["Répète les mêmes étapes, dans le même ordre", "Répond aux questions fréquentes, sans agir", "Accomplit une tâche dans vos logiciels, de A à Z", "Prend en charge un service entier, de bout en bout"] },
       {
         label: "Exemple",
@@ -330,7 +330,7 @@ const en: WorkshopCopy = {
     columns: ["Rule-based workflow", "Chatbot", "AI agent", "AI assistant"],
     rows: [
       { label: "Works with", values: ["Fixed rules, set in advance", "Standard answers, prepared in advance", "A specific goal and access to your software", "Several agents, each on its own task"] },
-      { label: "When something unexpected happens", values: ["Stops: it is rigid", "Hands over to a human advisor", "Adapts its plan and asks for approval when needed", "Hands the request to the right agent"] },
+      { label: "When something unexpected happens", values: ["It is rigid", "Hands over to a human advisor", "Adapts its plan and asks for approval when needed", "Hands the request to the right agent"] },
       { label: "What it does", values: ["Repeats the same steps, in the same order", "Answers frequent questions, without acting", "Completes a task in your software, start to finish", "Runs a whole service, end to end"] },
       {
         label: "Example",
@@ -528,7 +528,7 @@ const ar: WorkshopCopy = {
     columns: ["سير عمل كلاسيكي", "روبوت محادثة", "وكيل ذكاء اصطناعي", "مساعد ذكي"],
     rows: [
       { label: "يعمل بـ", values: ["قواعد ثابتة محددة مسبقا", "أجوبة موحدة معدة مسبقا", "هدف محدد وولوج إلى برامجك", "عدة وكلاء، لكل منهم مهمته"] },
-      { label: "أمام غير المتوقع", values: ["يتوقف: إنه جامد", "يحيل إلى مستشار بشري", "يعدل خطته ويطلب الموافقة عند الحاجة", "يسند الطلب إلى الوكيل المختص"] },
+      { label: "أمام غير المتوقع", values: ["إنه جامد", "يحيل إلى مستشار بشري", "يعدل خطته ويطلب الموافقة عند الحاجة", "يسند الطلب إلى الوكيل المختص"] },
       { label: "ماذا يفعل", values: ["يكرر نفس الخطوات بنفس الترتيب", "يجيب عن الأسئلة المتكررة دون أن يتصرف", "ينجز مهمة داخل برامجك من البداية إلى النهاية", "يتكفل بخدمة كاملة من البداية إلى النهاية"] },
       {
         label: "مثال",
