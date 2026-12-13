@@ -21,8 +21,8 @@ export interface AboutCopy {
 const fr: AboutCopy = {
   tag: "À PROPOS",
   title: "CTL, une startup IA née à Meknès",
-  lead: "Nous construisons des agents IA pour les entreprises marocaines.",
-  text: "Pour que leurs équipes passent moins de temps sur le répétitif, et plus sur l'essentiel.",
+  lead: "On met l'IA au service de ceux qui sont prêts pour la vague.",
+  text: "L'IA ne vous remplacera pas. Quelqu'un qui sait s'en servir, si.",
   cta: "Réserver un atelier",
   secondary: "Voir nos références",
   cardLabel: "CTL EN BREF",
@@ -76,15 +76,15 @@ const fr: AboutCopy = {
   principles: [
     { title: "Partir du terrain", text: "On écoute vos équipes avant de construire quoi que ce soit." },
     { title: "Prouver sur vos données", text: "Vous jugez le résultat sur pièce, avant tout engagement." },
-    { title: "Rester simple", text: "Des outils que vos équipes comprennent et savent faire évoluer." },
+    { title: "Faire monter vos équipes", text: "On construit avec elles, pour qu'elles maîtrisent l'IA au quotidien." },
   ],
 }
 
 const en: AboutCopy = {
   tag: "ABOUT",
   title: "CTL, an AI startup born in Meknes",
-  lead: "We build AI agents for Moroccan companies.",
-  text: "So their teams spend less time on repetitive work, and more on what matters.",
+  lead: "We put AI to work for those ready for the wave.",
+  text: "AI won't replace you. Someone who knows how to use it will.",
   cta: "Book a workshop",
   secondary: "See our references",
   cardLabel: "CTL AT A GLANCE",
@@ -138,7 +138,7 @@ const en: AboutCopy = {
   principles: [
     { title: "Start from the field", text: "We listen to your teams before building anything." },
     { title: "Prove it on your data", text: "You judge the result first-hand, before committing." },
-    { title: "Keep it simple", text: "Tools your teams understand and can keep improving." },
+    { title: "Build up your teams", text: "We build with them, so they master AI day to day." },
   ],
 }
 
