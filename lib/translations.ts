@@ -493,7 +493,7 @@ export const translations: Record<Language, Translations> = {
       emailUsDescription: "Envoyez-nous les détails de votre projet",
       visitUs: "Visitez-nous",
       visitUsDescription: "Rencontrez-nous en personne",
-      partnerForGrowth: "Votre Partenaire pour la Croissance Alimentée par l'IA",
+      partnerForGrowth: "L'IA au service de votre performance.",
       learnAboutMainProducts: "En Savoir Plus Sur Nos Principaux Produits IA",
     },
 
@@ -992,7 +992,7 @@ export const translations: Record<Language, Translations> = {
       emailUsDescription: "أرسل لنا تفاصيل مشروعك",
       visitUs: "زرنا",
       visitUsDescription: "قابلنا شخصيًا",
-      partnerForGrowth: "شريكك للنمو المدعوم بالذكاء الاصطناعي",
+      partnerForGrowth: "الذكاء الاصطناعي في خدمة أدائكم.",
       learnAboutMainProducts: "تعرف على منتجاتنا الرئيسية للذكاء الاصطناعي",
     },
 
@@ -1469,7 +1469,7 @@ export const translations: Record<Language, Translations> = {
       emailUsDescription: "Send us your project details",
       visitUs: "Visit Us",
       visitUsDescription: "Meet us in person",
-      partnerForGrowth: "Your Partner for AI-Powered Growth",
+      partnerForGrowth: "AI that works for your performance.",
       learnAboutMainProducts: "Learn About Our Main AI Products",
     },
 
