@@ -74,6 +74,17 @@ interface WorkshopCopy {
   after: { title: string; text: string; tools: string[] }
   credit: string
   cta: { title: string; button: string }
+  method: {
+    eyebrow: string
+    title: string
+    intro: string
+    requestLabel: string
+    request: string
+    prdTitle: string
+    prdRows: { label: string; value: string }[]
+    prdBadge: string
+    steps: { title: string; text: string }[]
+  }
 }
 
 const fr: WorkshopCopy = {
@@ -273,6 +284,29 @@ const fr: WorkshopCopy = {
   },
   credit: "Méthode adaptée des outils de design thinking publics de SAP AppHaus.",
   cta: { title: "Prêt à trouver votre premier cas d'usage ?", button: "Réserver mon atelier" },
+  method: {
+    eyebrow: "NOTRE MÉTHODE",
+    title: "De votre demande à un agent fiable",
+    intro: "Chaque agent suit le même chemin. Rien n'est une boîte noire.",
+    requestLabel: "Votre demande, en langage naturel",
+    request: "« Les factures reçues par email doivent arriver dans notre ERP. Au-delà d'un certain montant, la direction financière valide. »",
+    prdTitle: "Cahier des charges (PRD) · Agent factures",
+    prdRows: [
+      { label: "Problème", value: "Factures saisies à la main dans l'ERP" },
+      { label: "Utilisateurs", value: "Comptabilité, direction financière" },
+      { label: "Règles", value: "Validation de la direction au-delà d'un seuil" },
+      { label: "Critère de réussite", value: "Chaque facture contrôlée avant envoi" },
+    ],
+    prdBadge: "Validé avec vos équipes",
+    steps: [
+      { title: "Votre demande", text: "Vous décrivez le besoin en langage naturel : le problème, qui est concerné, ce qui doit changer." },
+      { title: "Le cahier des charges (PRD)", text: "On le traduit en document de cadrage : problème, utilisateurs, règles, critères de réussite. Vos équipes le valident avec nous." },
+      { title: "La conception", text: "Architecture, connexions à vos logiciels, règles de sécurité." },
+      { title: "La construction", text: "L'agent est construit à partir du cahier des charges, et reste lisible." },
+      { title: "Les tests", text: "Chaque comportement est vérifié contre les critères de réussite, puis ajusté." },
+      { title: "La mise en service", text: "Déploiement, suivi de chaque action, un responsable nommé chez vous." },
+    ],
+  },
 }
 
 const en: WorkshopCopy = {
@@ -472,6 +506,29 @@ const en: WorkshopCopy = {
   },
   credit: "Method adapted from SAP AppHaus' public design-thinking toolkit.",
   cta: { title: "Ready to find your first use case?", button: "Book my workshop" },
+  method: {
+    eyebrow: "OUR METHOD",
+    title: "From your request to a reliable agent",
+    intro: "Every agent follows the same path. Nothing is a black box.",
+    requestLabel: "Your request, in natural language",
+    request: "“Invoices received by email should land in our ERP. Above a certain amount, the finance department approves.”",
+    prdTitle: "Product Requirements Document (PRD) · Invoice agent",
+    prdRows: [
+      { label: "Problem", value: "Invoices typed into the ERP by hand" },
+      { label: "Users", value: "Accounting, finance department" },
+      { label: "Rules", value: "Management approval above a threshold" },
+      { label: "Success criteria", value: "Every invoice checked before it is sent" },
+    ],
+    prdBadge: "Approved with your teams",
+    steps: [
+      { title: "Your request", text: "You describe the need in natural language: the problem, who is involved, what should change." },
+      { title: "The requirements document (PRD)", text: "We turn it into a scoping document: problem, users, rules, success criteria. Your teams approve it with us." },
+      { title: "The design", text: "Architecture, connections to your software, security rules." },
+      { title: "The build", text: "The agent is built from the requirements document, and stays readable." },
+      { title: "The tests", text: "Every behaviour is checked against the success criteria, then adjusted." },
+      { title: "Going live", text: "Deployment, every action tracked, a named owner on your side." },
+    ],
+  },
 }
 
 const ar: WorkshopCopy = {
@@ -656,6 +713,29 @@ const ar: WorkshopCopy = {
   },
   credit: "منهجية مقتبسة من أدوات التفكير التصميمي العمومية لـ SAP AppHaus.",
   cta: { title: "مستعد لإيجاد أول حالة استخدام؟", button: "احجز ورشتي" },
+  method: {
+    eyebrow: "منهجيتنا",
+    title: "من طلبك إلى وكيل موثوق",
+    intro: "كل وكيل يمر بنفس المسار. لا شيء صندوق أسود.",
+    requestLabel: "طلبك، بلغة طبيعية",
+    request: "« يجب أن تصل الفواتير الواردة عبر البريد إلى نظام ERP. وفوق مبلغ معين، تصادق عليها الإدارة المالية. »",
+    prdTitle: "دفتر التحملات (PRD) · وكيل الفواتير",
+    prdRows: [
+      { label: "المشكلة", value: "فواتير تُدخل يدويا في نظام ERP" },
+      { label: "المستخدمون", value: "المحاسبة، الإدارة المالية" },
+      { label: "القواعد", value: "مصادقة الإدارة فوق سقف معين" },
+      { label: "معيار النجاح", value: "مراقبة كل فاتورة قبل إرسالها" },
+    ],
+    prdBadge: "مُصادق عليه مع فرقك",
+    steps: [
+      { title: "طلبك", text: "تصف الحاجة بلغة طبيعية: المشكلة، من المعني، وما الذي يجب أن يتغير." },
+      { title: "دفتر التحملات (PRD)", text: "نحوله إلى وثيقة تأطير: المشكلة، المستخدمون، القواعد، معايير النجاح. تصادق عليها فرقك معنا." },
+      { title: "التصميم", text: "البنية، الربط ببرامجك، قواعد الأمان." },
+      { title: "البناء", text: "يُبنى الوكيل انطلاقا من دفتر التحملات، ويبقى واضحا." },
+      { title: "الاختبارات", text: "يُتحقق من كل سلوك وفق معايير النجاح، ثم يُعدَّل." },
+      { title: "التشغيل", text: "النشر، تتبع كل إجراء، ومسؤول مُعيَّن لديكم." },
+    ],
+  },
 }
 
 export const workshopContent: Record<Language, WorkshopCopy> = { fr, en, ar }
