@@ -140,12 +140,12 @@ const fr = {
         short: "Un agent qui répond à vos clients 24h/24, en darija, français, arabe et anglais.",
         problem: "Vos équipes répondent toute la journée aux mêmes FAQ sur le stock, la livraison et les procédures.",
         solution:
-          "Un agent IA sur votre site et vos réseaux Meta (WhatsApp, Instagram, Messenger) répond en darija, français et arabe, suit les commandes et passe la main à un humain quand il le faut.",
+          "Un agent IA sur votre site et vos réseaux Meta (WhatsApp, Instagram, Messenger) répond en darija, français, arabe et anglais, donne des recommandations, suit les commandes et passe la main à un humain quand il le faut.",
         audienceLabel: "Preuve",
         audience: "Déployé chez Electroplanet et Salidor, avec un rapport de performance mensuel.",
         points: [
           "Disponible 24h/24, 7j/7",
-          "Conseil produit, prix, crédit et moyens de paiement",
+          "Recommandations produit, prix et moyens de paiement",
           "Suivi de commande et réclamations",
           "Relais vers un conseiller humain",
         ],
@@ -366,12 +366,12 @@ const en: SiteContent = {
         short: "An agent that answers your customers 24/7, in Darija, French, Arabic and English.",
         problem: "Your teams spend the day answering the same FAQs about stock, delivery and procedures.",
         solution:
-          "An AI agent on your website and Meta channels (WhatsApp, Instagram, Messenger) answers in Darija, French and Arabic, tracks orders and hands over to a person when needed.",
+          "An AI agent on your website and Meta channels (WhatsApp, Instagram, Messenger) answers in Darija, French, Arabic and English, gives recommendations, tracks orders and hands over to a person when needed.",
         audienceLabel: "Proof",
         audience: "Deployed at Electroplanet and Salidor, with a monthly performance report.",
         points: [
           "Available 24/7",
-          "Product advice, prices, credit and payment options",
+          "Product recommendations, prices and payment options",
           "Order tracking and complaints",
           "Hand-over to a human advisor",
         ],
@@ -589,7 +589,7 @@ const ar: SiteContent = {
         short: "وكيل يجيب عملاءك على مدار الساعة، بالدارجة والفرنسية والعربية والإنجليزية.",
         problem: "تقضي فرقك اليوم كله في الإجابة عن نفس الأسئلة الشائعة حول المخزون والتوصيل والإجراءات.",
         solution:
-          "وكيل ذكاء اصطناعي على موقعك وشبكات Meta (واتساب، إنستغرام، ماسنجر) يجيب بالدارجة والفرنسية والعربية، يتابع الطلبات ويحيل إلى موظف عند الحاجة.",
+          "وكيل ذكاء اصطناعي على موقعك وشبكات Meta (واتساب، إنستغرام، ماسنجر) يجيب بالدارجة والفرنسية والعربية والإنجليزية، يقدم توصيات، يتابع الطلبات ويحيل إلى موظف عند الحاجة.",
         audienceLabel: "الدليل",
         audience: "تم نشره لدى Electroplanet وSalidor، مع تقرير أداء شهري.",
         points: [
