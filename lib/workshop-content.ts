@@ -74,17 +74,6 @@ interface WorkshopCopy {
   after: { title: string; text: string; tools: string[] }
   credit: string
   cta: { title: string; button: string }
-  method: {
-    eyebrow: string
-    title: string
-    intro: string
-    requestLabel: string
-    request: string
-    prdTitle: string
-    prdRows: { label: string; value: string }[]
-    prdBadge: string
-    steps: { title: string; text: string }[]
-  }
 }
 
 const fr: WorkshopCopy = {
@@ -284,29 +273,6 @@ const fr: WorkshopCopy = {
   },
   credit: "Méthode adaptée des outils de design thinking publics de SAP AppHaus.",
   cta: { title: "Prêt à trouver votre premier cas d'usage ?", button: "Réserver mon atelier" },
-  method: {
-    eyebrow: "NOTRE MÉTHODE",
-    title: "De votre demande à un agent fiable",
-    intro: "Chaque agent suit le même chemin. Rien n'est une boîte noire.",
-    requestLabel: "Votre demande, en langage naturel",
-    request: "« Quand un collaborateur demande un congé, vérifie son solde et préviens son manager pour validation. »",
-    prdTitle: "Cahier des charges (PRD) · Agent congés",
-    prdRows: [
-      { label: "Problème", value: "Demandes de congé traitées par email, une à une" },
-      { label: "Utilisateurs", value: "Collaborateurs, managers, RH" },
-      { label: "Règles", value: "Le manager valide avant toute confirmation" },
-      { label: "Critère de réussite", value: "Chaque demande vérifiée avant d'arriver au manager" },
-    ],
-    prdBadge: "Validé avec vos équipes",
-    steps: [
-      { title: "Votre demande", text: "Vous décrivez le besoin en langage naturel : le problème, qui est concerné, ce qui doit changer." },
-      { title: "Le cahier des charges (PRD)", text: "On le traduit en document de cadrage : problème, utilisateurs, règles, critères de réussite. Vos équipes le valident avec nous." },
-      { title: "La conception", text: "Architecture, connexions à vos logiciels, règles de sécurité." },
-      { title: "La construction", text: "L'agent est construit à partir du cahier des charges, et reste lisible." },
-      { title: "Les tests", text: "Chaque comportement est vérifié contre les critères de réussite, puis ajusté." },
-      { title: "La mise en service", text: "Déploiement, suivi de chaque action, un responsable nommé chez vous." },
-    ],
-  },
 }
 
 const en: WorkshopCopy = {
@@ -506,29 +472,6 @@ const en: WorkshopCopy = {
   },
   credit: "Method adapted from SAP AppHaus' public design-thinking toolkit.",
   cta: { title: "Ready to find your first use case?", button: "Book my workshop" },
-  method: {
-    eyebrow: "OUR METHOD",
-    title: "From your request to a reliable agent",
-    intro: "Every agent follows the same path. Nothing is a black box.",
-    requestLabel: "Your request, in natural language",
-    request: "“When an employee requests time off, check their balance and notify their manager for approval.”",
-    prdTitle: "Product Requirements Document (PRD) · Time-off agent",
-    prdRows: [
-      { label: "Problem", value: "Time-off requests handled by email, one by one" },
-      { label: "Users", value: "Employees, managers, HR" },
-      { label: "Rules", value: "The manager approves before any confirmation" },
-      { label: "Success criteria", value: "Every request checked before it reaches the manager" },
-    ],
-    prdBadge: "Approved with your teams",
-    steps: [
-      { title: "Your request", text: "You describe the need in natural language: the problem, who is involved, what should change." },
-      { title: "The requirements document (PRD)", text: "We turn it into a scoping document: problem, users, rules, success criteria. Your teams approve it with us." },
-      { title: "The design", text: "Architecture, connections to your software, security rules." },
-      { title: "The build", text: "The agent is built from the requirements document, and stays readable." },
-      { title: "The tests", text: "Every behaviour is checked against the success criteria, then adjusted." },
-      { title: "Going live", text: "Deployment, every action tracked, a named owner on your side." },
-    ],
-  },
 }
 
 const ar: WorkshopCopy = {
@@ -713,29 +656,6 @@ const ar: WorkshopCopy = {
   },
   credit: "منهجية مقتبسة من أدوات التفكير التصميمي العمومية لـ SAP AppHaus.",
   cta: { title: "مستعد لإيجاد أول حالة استخدام؟", button: "احجز ورشتي" },
-  method: {
-    eyebrow: "منهجيتنا",
-    title: "من طلبك إلى وكيل موثوق",
-    intro: "كل وكيل يمر بنفس المسار. لا شيء صندوق أسود.",
-    requestLabel: "طلبك، بلغة طبيعية",
-    request: "« عندما يطلب موظف عطلة، تحقق من رصيده وأخبر مديره للمصادقة. »",
-    prdTitle: "دفتر التحملات (PRD) · وكيل العطل",
-    prdRows: [
-      { label: "المشكلة", value: "طلبات العطل تُعالج عبر البريد، واحدا تلو الآخر" },
-      { label: "المستخدمون", value: "الموظفون، المديرون، الموارد البشرية" },
-      { label: "القواعد", value: "يصادق المدير قبل أي تأكيد" },
-      { label: "معيار النجاح", value: "التحقق من كل طلب قبل وصوله إلى المدير" },
-    ],
-    prdBadge: "مُصادق عليه مع فرقك",
-    steps: [
-      { title: "طلبك", text: "تصف الحاجة بلغة طبيعية: المشكلة، من المعني، وما الذي يجب أن يتغير." },
-      { title: "دفتر التحملات (PRD)", text: "نحوله إلى وثيقة تأطير: المشكلة، المستخدمون، القواعد، معايير النجاح. تصادق عليها فرقك معنا." },
-      { title: "التصميم", text: "البنية، الربط ببرامجك، قواعد الأمان." },
-      { title: "البناء", text: "يُبنى الوكيل انطلاقا من دفتر التحملات، ويبقى واضحا." },
-      { title: "الاختبارات", text: "يُتحقق من كل سلوك وفق معايير النجاح، ثم يُعدَّل." },
-      { title: "التشغيل", text: "النشر، تتبع كل إجراء، ومسؤول مُعيَّن لديكم." },
-    ],
-  },
 }
 
 export const workshopContent: Record<Language, WorkshopCopy> = { fr, en, ar }

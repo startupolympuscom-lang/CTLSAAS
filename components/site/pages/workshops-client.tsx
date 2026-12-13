@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowDown, ArrowRight, Check, ChevronDown, FileText, MessageSquareText, RotateCcw, User } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, RotateCcw, User } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
 import { workshopContent } from "@/lib/workshop-content"
 import { GlowCurve } from "@/components/experience/glow-curve"
@@ -391,88 +391,6 @@ function Canvas({ w }: { w: (typeof workshopContent)["fr"] }) {
 }
 
 /* ------------------------------ Page ------------------------------ */
-/* ------------------------------ Method: request → PRD → live agent ------------------------------ */
-export function BuildMethod({ w }: { w: (typeof workshopContent)["fr"] }) {
-  const m = w.method
-  return (
-    <section className="relative overflow-hidden bg-[#F4F4F4] py-24 text-ctl-black lg:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-3xl">
-          <Eyebrow>{m.eyebrow}</Eyebrow>
-          <Title>{m.title}</Title>
-          <p className="mt-5 text-lg text-black/60">{m.intro}</p>
-        </Reveal>
-
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          {/* Request becomes a PRD */}
-          <Reveal>
-            <div className="rounded-[1.75rem] bg-white p-6 shadow-subtle">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-black/50">
-                <MessageSquareText className="h-4 w-4 text-ctl-black" />
-                {m.requestLabel}
-              </p>
-              <p className="mt-3 rounded-2xl rounded-es-sm bg-ctl-yellow px-5 py-4 font-medium leading-relaxed text-ctl-black">{m.request}</p>
-            </div>
-            <div className="flex justify-center py-4" aria-hidden="true">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ctl-black">
-                <ArrowDown className="h-5 w-5 text-ctl-yellow" />
-              </span>
-            </div>
-            <div className="relative rounded-[1.75rem] bg-white p-6 text-ctl-black shadow-strong ring-2 ring-ctl-black sm:p-8">
-              <div className="flex items-start justify-between gap-4">
-                <p className="flex items-center gap-2 font-display text-lg font-semibold leading-snug">
-                  <FileText className="h-5 w-5 flex-shrink-0" />
-                  {m.prdTitle}
-                </p>
-              </div>
-              <dl className="mt-5 divide-y divide-black/10 border-y border-black/10">
-                {m.prdRows.map((row) => (
-                  <div key={row.label} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                    <dt className="text-xs font-bold uppercase tracking-[0.12em] text-black/45">{row.label}</dt>
-                    <dd className="text-sm font-medium">{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-ctl-yellow px-3 py-1.5 text-xs font-bold">
-                <Check className="h-3.5 w-3.5" />
-                {m.prdBadge}
-              </span>
-            </div>
-          </Reveal>
-
-          {/* The six steps */}
-          <ol className="relative space-y-2">
-            {m.steps.map((step, i) => {
-              const key = i === 1
-              return (
-                <Reveal as="li" key={step.title} delay={i * 80}>
-                  <div
-                    className={`flex gap-5 rounded-2xl p-5 ${
-                      key ? "bg-ctl-yellow text-ctl-black" : "border border-black/10 bg-white"
-                    }`}
-                  >
-                    <span
-                      className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-display text-sm font-bold ${
-                        key ? "bg-ctl-black text-ctl-yellow" : "bg-ctl-black text-ctl-yellow"
-                      }`}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-lg font-semibold">{step.title}</h3>
-                      <p className={`mt-1 leading-relaxed ${key ? "text-ctl-black/75" : "text-black/60"}`}>{step.text}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function WorkshopsClient() {
   const { c, language } = useSiteContent()
   const w = workshopContent[language]
@@ -545,8 +463,6 @@ export default function WorkshopsClient() {
           </div>
         </div>
       </section>
-
-      <BuildMethod w={w} />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-ctl-black py-24 text-white">
