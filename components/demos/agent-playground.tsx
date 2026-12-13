@@ -112,7 +112,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr]">
       {/* Chat */}
-      <div className={`flex ${compact ? "h-[520px]" : "h-[600px]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
+      <div className={`flex ${compact ? "h-[600px]" : "h-[680px]"} flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ctl-charcoal shadow-2xl`}>
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-ctl-black px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="relative h-10 w-10 overflow-hidden rounded-full bg-ctl-yellow">
@@ -166,7 +166,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
             <Send className="h-3.5 w-3.5 text-ctl-yellow" />
             {p.suggestionsLabel}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
             {p.suggestions.map((s) => {
               const used = asked.includes(s)
               return (
@@ -176,7 +176,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
                   disabled={typing || used}
                   onClick={() => send(s)}
                   dir={/[\u0600-\u06FF]/.test(s) ? "rtl" : "ltr"}
-                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-default ${
+                  className={`flex-shrink-0 snap-start whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-default ${
                     used
                       ? "border-white/5 text-white/30 line-through decoration-white/20"
                       : "border-white/15 text-white/85 hover:border-ctl-yellow hover:bg-ctl-yellow/10 hover:text-white disabled:opacity-40"
@@ -191,7 +191,7 @@ export function AgentPlayground({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Behind the scenes */}
-      <div className={`flex h-[360px] ${compact ? "lg:h-[520px]" : "lg:h-[600px]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
+      <div className={`flex h-[360px] ${compact ? "lg:h-[600px]" : "lg:h-[680px]"} flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-5`}>
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-ctl-yellow">
           <Cog className="h-4 w-4" />
           {p.behindTitle}
