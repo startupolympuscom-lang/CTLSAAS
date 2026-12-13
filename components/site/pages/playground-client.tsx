@@ -34,8 +34,8 @@ export default function PlaygroundClient() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/70 md:text-xl">
             {en
-              ? "Three services you can test right now, as a customer or as a manager. Nothing you do here is sent anywhere."
-              : "Trois services à tester maintenant, côté client ou côté gérant. Rien de ce que vous faites ici n'est envoyé."}
+              ? "Three services you can test right now. Nothing you do here is sent anywhere."
+              : "Trois services à tester maintenant. Rien de ce que vous faites ici n'est envoyé."}
           </p>
           <nav className="mt-10 flex flex-wrap gap-3" aria-label={en ? "Demos" : "Démos"}>
             {sections.map((s, i) => (
