@@ -60,7 +60,7 @@ export default function ContactPageClient() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-ctl-black pb-28 pt-32 text-white lg:pt-36">
         <div
-          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] bg-ctl-yellow lg:block"
+          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] bg-ctl-yellow lg:block rtl:-scale-x-100"
           style={{ clipPath: "polygon(40% 0, 100% 0, 100% 100%, 0 100%)" }}
           aria-hidden="true"
         />

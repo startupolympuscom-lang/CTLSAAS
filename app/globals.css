@@ -371,3 +371,14 @@ html {
     font-size: calc(100vw * 0.93 / 90);
   }
 }
+
+/* Gentle bob for centered absolutely-positioned nodes (keeps the -50% centering). */
+@keyframes ctl-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, -60%);
+  }
+}

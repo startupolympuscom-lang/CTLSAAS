@@ -56,7 +56,7 @@ export function ServiceHero(props: ServiceHeroProps) {
     >
       {props.slug === "ateliers" && <WorkflowBackdrop className="hidden opacity-80 lg:block rtl:-scale-x-100" />}
       <div
-        className="pointer-events-none absolute inset-y-0 end-0 hidden w-[34%] bg-ctl-yellow lg:block"
+        className="pointer-events-none absolute inset-y-0 end-0 hidden w-[34%] bg-ctl-yellow lg:block rtl:-scale-x-100"
         style={{ clipPath: "polygon(30% 0, 100% 0, 100% 100%, 0 100%)" }}
         aria-hidden="true"
       />

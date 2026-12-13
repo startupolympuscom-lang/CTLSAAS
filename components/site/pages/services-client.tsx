@@ -5,6 +5,7 @@ import { ArrowRight, Check, Play } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
 import { ServiceIcon } from "@/components/site/service-icon"
 import { Dots } from "@/components/site/service-sections"
+import { ServicesOrbit } from "@/components/site/services-orbit"
 import { ContactSection } from "@/components/contact-section"
 
 export default function ServicesClient() {
@@ -18,11 +19,15 @@ export default function ServicesClient() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-ctl-black pb-20 pt-32 text-white lg:pt-36">
         <div
-          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] bg-ctl-yellow lg:block"
+          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] bg-ctl-yellow lg:block rtl:-scale-x-100"
           style={{ clipPath: "polygon(40% 0, 100% 0, 100% 100%, 0 100%)" }}
           aria-hidden="true"
         />
         <Dots light className="start-4 top-40 hidden h-40 w-12 lg:block" />
+        <ServicesOrbit
+          slugs={items.map((s) => s.slug)}
+          className="absolute end-[5%] top-1/2 hidden w-[21rem] -translate-y-[42%] lg:block xl:end-[7%] xl:w-[25rem]"
+        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-ctl-yellow">
             <span className="h-2 w-2 rounded-full bg-ctl-yellow" aria-hidden="true" />
@@ -31,7 +36,7 @@ export default function ServicesClient() {
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] md:text-5xl lg:text-6xl">{c.services.pageTitle}</h1>
           <p className="mt-6 max-w-2xl border-s-4 border-ctl-yellow ps-5 text-xl font-semibold leading-snug md:text-2xl">{c.services.title}</p>
 
-          <nav className="mt-12 grid max-w-4xl gap-3 sm:grid-cols-2 lg:max-w-[68%]">
+          <nav className="mt-12 grid max-w-4xl gap-3 sm:grid-cols-2 lg:max-w-[60%]">
             {items.map((s, i) => (
               <a
                 key={s.slug}
@@ -43,7 +48,7 @@ export default function ServicesClient() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs font-bold text-white/40">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="block truncate font-semibold">{s.title}</span>
+                  <span className="block font-semibold leading-snug">{s.title}</span>
                 </span>
                 <ArrowRight className="ms-auto h-4 w-4 flex-shrink-0 rotate-90 text-white/40 transition-colors group-hover:text-ctl-yellow" />
               </a>
