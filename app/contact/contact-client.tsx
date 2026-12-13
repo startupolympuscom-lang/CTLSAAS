@@ -1,261 +1,216 @@
 "use client"
 
 import type React from "react"
+import { useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight, Clock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react"
+import { useSiteContent } from "@/lib/use-site-content"
+import { contactCopy } from "@/lib/contact-copy"
+import { Dots } from "@/components/site/service-sections"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react"
-import { useLanguage } from "@/lib/language-context"
+const inputClass =
+  "w-full rounded-xl border-2 border-black/10 bg-white px-4 py-3 text-ctl-black placeholder:text-black/35 transition-colors focus:border-ctl-black focus:outline-none"
 
 export default function ContactPageClient() {
-  const { t } = useLanguage()
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<{
-    type: "success" | "error" | null
-    message: string
-  }>({ type: null, message: "" })
+  const { language } = useSiteContent()
+  const t = contactCopy(language)
+  const [topic, setTopic] = useState<string | null>(null)
+  const [form, setForm] = useState({ name: "", email: "", company: "", message: "" })
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState<"success" | "error" | null>(null)
 
-  // Ensure page always loads from the top
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus({ type: null, message: "" })
-
+    setSending(true)
+    setStatus(null)
     try {
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, message: topic ? `[${topic}]\n\n${form.message}` : form.message }),
       })
-
-      const result = await response.json()
-
-      if (result.success) {
-        setSubmitStatus({
-          type: "success",
-          message: t.contact.successMessage,
-        })
-        setFormData({ name: "", email: "", company: "", message: "" })
-      } else {
-        throw new Error(result.message || "Failed to send message")
-      }
-    } catch (error) {
-      console.error("Form submission error:", error)
-      setSubmitStatus({
-        type: "error",
-        message: t.contact.errorMessage,
-      })
+      const result = await res.json()
+      if (!result.success) throw new Error(result.message)
+      setStatus("success")
+      setForm({ name: "", email: "", company: "", message: "" })
+      setTopic(null)
+    } catch {
+      setStatus("error")
     } finally {
-      setIsSubmitting(false)
+      setSending(false)
     }
   }
 
+  const label = (text: string, required = false) => (
+    <span className="mb-2 block text-sm font-semibold text-ctl-black">
+      {text} {required && <span className="text-ctl-coral">{t.required}</span>}
+    </span>
+  )
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-moroccan-yellow/20 to-white">
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-moroccan-charcoal mb-4">
-              {t.contact.title}
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">{t.contact.subtitle}</p>
-          </div>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ctl-black pb-28 pt-32 text-white lg:pt-36">
+        <div
+          className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] bg-ctl-yellow lg:block"
+          style={{ clipPath: "polygon(40% 0, 100% 0, 100% 100%, 0 100%)" }}
+          aria-hidden="true"
+        />
+        <Dots light className="start-4 top-40 hidden h-40 w-12 lg:block" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-ctl-yellow">
+            <span className="h-2 w-2 rounded-full bg-ctl-yellow" aria-hidden="true" />
+            {t.tag}
+          </p>
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] md:text-5xl lg:text-6xl">{t.title}</h1>
+          <p className="mt-6 max-w-2xl border-s-4 border-ctl-yellow ps-5 text-xl font-semibold leading-snug md:text-2xl">{t.lead}</p>
+          <p className="mt-6 max-w-2xl text-lg text-white/60">{t.text}</p>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Form */}
-            <Card className="shadow-xl border-0">
-              <CardHeader>
-                <CardTitle className="text-2xl font-display text-moroccan-charcoal">{t.contact.sendMessage}</CardTitle>
-                <CardDescription>{t.contact.sendMessageDescription}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">
-                      {t.common.name} {t.common.required}
-                    </Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="border-2 focus:border-moroccan-charcoal"
-                      placeholder={t.common.yourFullName}
-                    />
-                  </div>
+      {/* Form + info */}
+      <section className="relative bg-[#F4F4F4] pb-24">
+        <div className="relative mx-auto -mt-14 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:px-8">
+          <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-6 shadow-2xl sm:p-10">
+            <h2 className="font-display text-2xl font-semibold text-ctl-black md:text-3xl">{t.formTitle}</h2>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="email">
-                      {t.common.email} {t.common.required}
-                    </Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="border-2 focus:border-moroccan-charcoal"
-                      placeholder={t.common.yourEmail}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="company">{t.common.company}</Label>
-                    <Input
-                      id="company"
-                      name="company"
-                      type="text"
-                      value={formData.company}
-                      onChange={handleInputChange}
-                      className="border-2 focus:border-moroccan-charcoal"
-                      placeholder={t.common.yourCompany}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="message">
-                      {t.common.message} {t.common.required}
-                    </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      required
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      className="border-2 focus:border-moroccan-charcoal min-h-[120px]"
-                      placeholder={t.common.tellUsAbout}
-                    />
-                  </div>
-
-                  {submitStatus.type && (
-                    <div
-                      className={`p-4 rounded-lg ${
-                        submitStatus.type === "success"
-                          ? "bg-green-50 text-green-800 border border-green-200"
-                          : "bg-red-50 text-red-800 border border-red-200"
-                      }`}
-                    >
-                      {submitStatus.message}
-                    </div>
-                  )}
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-moroccan-charcoal hover:bg-moroccan-charcoal/90 text-white py-6 text-lg font-semibold border-4 border-moroccan-charcoal shadow-xl"
+            <fieldset className="mt-8">
+              <legend className="mb-3 text-sm font-semibold text-ctl-black">{t.topicLabel}</legend>
+              <div className="flex flex-wrap gap-2">
+                {t.topics.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setTopic(topic === item ? null : item)}
+                    aria-pressed={topic === item}
+                    className={`rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors ${
+                      topic === item
+                        ? "border-ctl-black bg-ctl-yellow text-ctl-black"
+                        : "border-black/10 text-black/70 hover:border-ctl-black"
+                    }`}
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        {t.common.sending}
-                      </>
-                    ) : (
-                      <>
-                        <Send className="mr-2 h-5 w-5" />
-                        {t.common.sendMessage}
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
 
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <Card className="shadow-xl border-0">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-display text-moroccan-charcoal">
-                    {t.contact.contactInformation}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-moroccan-yellow p-3 rounded-lg">
-                      <Mail className="h-6 w-6 text-moroccan-charcoal" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-moroccan-charcoal">{t.common.email}</h3>
-                      <p className="text-gray-600">contact@ctlsolution.org</p>
-                    </div>
-                  </div>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <label className="block">
+                {label(t.name, true)}
+                <input name="name" required value={form.name} onChange={onChange} placeholder={t.namePh} className={inputClass} />
+              </label>
+              <label className="block">
+                {label(t.email, true)}
+                <input name="email" type="email" required value={form.email} onChange={onChange} placeholder={t.emailPh} className={inputClass} />
+              </label>
+              <label className="block sm:col-span-2">
+                {label(t.company)}
+                <input name="company" value={form.company} onChange={onChange} placeholder={t.companyPh} className={inputClass} />
+              </label>
+              <label className="block sm:col-span-2">
+                {label(t.message, true)}
+                <textarea
+                  name="message"
+                  required
+                  value={form.message}
+                  onChange={onChange}
+                  placeholder={t.messagePh}
+                  className={`${inputClass} min-h-[140px] resize-y`}
+                />
+              </label>
+            </div>
 
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-moroccan-yellow p-3 rounded-lg">
-                      <Phone className="h-6 w-6 text-moroccan-charcoal" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-moroccan-charcoal">{t.common.phone}</h3>
-                      <p className="text-gray-600">+212 654 187 484</p>
-                    </div>
-                  </div>
+            {status && (
+              <p
+                role="status"
+                className={`mt-6 rounded-xl p-4 text-sm font-medium ${
+                  status === "success" ? "bg-ctl-yellow/20 text-ctl-black" : "bg-ctl-coral/10 text-ctl-coral"
+                }`}
+              >
+                {status === "success" ? t.success : t.error}
+              </p>
+            )}
 
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-moroccan-yellow p-3 rounded-lg">
-                      <MapPin className="h-6 w-6 text-moroccan-charcoal" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-moroccan-charcoal">{t.common.location}</h3>
-                      <p className="text-gray-600">
-                        Office Rue Menton VN Meknes, Maroc. Remote services available worldwide.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+            <button
+              type="submit"
+              disabled={sending}
+              className="group mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-ctl-yellow px-7 py-4 font-bold text-ctl-black transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"
+            >
+              {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 rtl:-scale-x-100" />}
+              {sending ? t.sending : t.send}
+            </button>
+          </form>
 
-              <Card className="shadow-xl border-0 bg-moroccan-yellow/10">
-                <CardContent className="p-6">
-                  <h3 className="font-display font-bold text-xl text-moroccan-charcoal mb-3">
-                    {t.common.businessHours}
-                  </h3>
-                  <div className="space-y-2 text-gray-700">
-                    <div className="flex justify-between">
-                      <span>{t.common.mondayFriday}</span>
-                      <span>9:00 AM - 4:00 PM</span>
+          <div className="space-y-8">
+            <div className="relative rounded-[2rem] bg-ctl-black p-8 text-white shadow-2xl">
+              <p className="text-xs font-bold tracking-[0.25em] text-ctl-yellow">{t.infoLabel}</p>
+              <ul className="mt-6 space-y-5">
+                {[
+                  { icon: Mail, label: t.emailLabel, value: "contact@ctlsolution.org", href: "mailto:contact@ctlsolution.org" },
+                  { icon: Phone, label: t.phoneLabel, value: "+212 654 187 484", href: "tel:+212654187484" },
+                  { icon: MapPin, label: t.addressLabel, value: t.address },
+                ].map(({ icon: Icon, label: l, value, href }) => (
+                  <li key={l} className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-ctl-yellow">
+                      <Icon className="h-5 w-5 text-ctl-black" />
+                    </span>
+                    <span>
+                      <span className="block text-sm text-white/50">{l}</span>
+                      {href ? (
+                        <a href={href} dir="ltr" className="font-semibold hover:text-ctl-yellow">
+                          {value}
+                        </a>
+                      ) : (
+                        <span className="font-semibold">{value}</span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="flex items-center gap-2 text-sm text-white/50">
+                  <Clock className="h-4 w-4 text-ctl-yellow" />
+                  {t.hoursLabel}
+                </p>
+                <dl className="mt-3 space-y-2 text-sm">
+                  {t.hours.map((h) => (
+                    <div key={h.day} className="flex justify-between gap-4">
+                      <dt className="text-white/80">{h.day}</dt>
+                      <dd className="font-semibold">{h.time}</dd>
                     </div>
-                    <div className="flex justify-between">
-                      <span>{t.common.saturday}</span>
-                      <span>9:00 AM - 12:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>{t.common.sunday}</span>
-                      <span>{t.common.closed}</span>
-                    </div>
-                  </div>
-                  <p className="text-sm text-gray-600 mt-4">{t.common.moroccoTime}</p>
-                </CardContent>
-              </Card>
+                  ))}
+                </dl>
+                <p className="mt-3 text-xs text-white/40">{t.hoursNote}</p>
+              </div>
+              <Image
+                src="/images/neo-mascot.png"
+                alt=""
+                width={120}
+                height={120}
+                className="pointer-events-none absolute -end-4 -top-12 hidden w-24 lg:block"
+              />
+            </div>
+
+            <div className="rounded-[2rem] bg-ctl-yellow p-8 text-ctl-black">
+              <p className="font-display text-xl font-semibold">{t.workshopTitle}</p>
+              <p className="mt-2 text-ctl-black/75">{t.workshopText}</p>
+              <Link
+                href="/ateliers"
+                className="group mt-5 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-8"
+              >
+                {t.workshopCta}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+              </Link>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   )
 }
