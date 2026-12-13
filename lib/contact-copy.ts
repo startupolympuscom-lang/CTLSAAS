@@ -24,6 +24,9 @@ export interface ContactCopy {
   infoLabel: string
   emailLabel: string
   phoneLabel: string
+  whatsappLabel: string
+  whatsappCta: string
+  whatsappHint: string
   addressLabel: string
   address: string
   hoursLabel: string
@@ -58,6 +61,9 @@ const fr: ContactCopy = {
   infoLabel: "NOUS JOINDRE",
   emailLabel: "E-mail",
   phoneLabel: "Téléphone",
+  whatsappLabel: "WhatsApp",
+  whatsappCta: "Continuer sur WhatsApp",
+  whatsappHint: "Pour aller plus vite, envoyez-nous aussi votre message sur WhatsApp.",
   addressLabel: "Adresse",
   address: "Rue Menton VN, Meknès, Maroc",
   hoursLabel: "Horaires",
@@ -96,6 +102,9 @@ const en: ContactCopy = {
   infoLabel: "REACH US",
   emailLabel: "Email",
   phoneLabel: "Phone",
+  whatsappLabel: "WhatsApp",
+  whatsappCta: "Continue on WhatsApp",
+  whatsappHint: "To go faster, send us your message on WhatsApp too.",
   addressLabel: "Address",
   address: "Rue Menton VN, Meknes, Morocco",
   hoursLabel: "Hours",
@@ -134,6 +143,9 @@ const ar: ContactCopy = {
   infoLabel: "تواصل معنا",
   emailLabel: "البريد الإلكتروني",
   phoneLabel: "الهاتف",
+  whatsappLabel: "واتساب",
+  whatsappCta: "تابع على واتساب",
+  whatsappHint: "لتسريع الأمر، أرسل لنا رسالتك على واتساب أيضا.",
   addressLabel: "العنوان",
   address: "Rue Menton VN، مكناس، المغرب",
   hoursLabel: "أوقات العمل",

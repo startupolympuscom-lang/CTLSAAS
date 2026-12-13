@@ -4,10 +4,13 @@ import type React from "react"
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Clock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react"
+import { ArrowRight, Clock, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react"
 import { useSiteContent } from "@/lib/use-site-content"
 import { contactCopy } from "@/lib/contact-copy"
 import { Dots } from "@/components/site/service-sections"
+
+const WHATSAPP_NUMBER = "212654187484"
+const whatsappLink = (text?: string) => `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`
 
 const inputClass =
   "w-full rounded-xl border-2 border-black/10 bg-white px-4 py-3 text-ctl-black placeholder:text-black/35 transition-colors focus:border-ctl-black focus:outline-none"
@@ -19,6 +22,7 @@ export default function ContactPageClient() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" })
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState<"success" | "error" | null>(null)
+  const [sentText, setSentText] = useState("")
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
@@ -35,6 +39,9 @@ export default function ContactPageClient() {
       })
       const result = await res.json()
       if (!result.success) throw new Error(result.message)
+      setSentText(
+        [topic && `[${topic}]`, `${form.name}${form.company ? ` (${form.company})` : ""}`, form.message].filter(Boolean).join("\n\n"),
+      )
       setStatus("success")
       setForm({ name: "", email: "", company: "", message: "" })
       setTopic(null)
@@ -135,6 +142,21 @@ export default function ContactPageClient() {
               </p>
             )}
 
+            {status === "success" && (
+              <div className="mt-4 flex flex-col gap-3 rounded-xl border-2 border-[#25D366]/30 bg-[#25D366]/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-ctl-black/75">{t.whatsappHint}</p>
+                <a
+                  href={whatsappLink(sentText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t.whatsappCta}
+                </a>
+              </div>
+            )}
+
             <button
               type="submit"
               disabled={sending}
@@ -152,6 +174,7 @@ export default function ContactPageClient() {
                 {[
                   { icon: Mail, label: t.emailLabel, value: "contact@ctlsolution.org", href: "mailto:contact@ctlsolution.org" },
                   { icon: Phone, label: t.phoneLabel, value: "+212 654 187 484", href: "tel:+212654187484" },
+                  { icon: MessageCircle, label: t.whatsappLabel, value: "+212 654 187 484", href: whatsappLink() },
                   { icon: MapPin, label: t.addressLabel, value: t.address },
                 ].map(({ icon: Icon, label: l, value, href }) => (
                   <li key={l} className="flex items-start gap-4">
@@ -161,7 +184,12 @@ export default function ContactPageClient() {
                     <span>
                       <span className="block text-sm text-white/50">{l}</span>
                       {href ? (
-                        <a href={href} dir="ltr" className="font-semibold hover:text-ctl-yellow">
+                        <a
+                          href={href}
+                          dir="ltr"
+                          className="font-semibold hover:text-ctl-yellow"
+                          {...(href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
                           {value}
                         </a>
                       ) : (
