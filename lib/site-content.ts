@@ -233,7 +233,7 @@ const fr = {
         sector: "Literie, marque marocaine depuis 1993",
         service: "Agent service client IA",
         description:
-          "Notre premier client, et une étape décisive pour CTL. Un agent IA conseille leurs clients sur les produits et suit les commandes, avec un rapport de performance chaque mois.",
+          "Notre premier client, et une étape décisive pour CTL. Un agent IA conseille leurs clients sur les produits, suit les commandes et répond à plus de 80 % des demandes clients.",
         figures: ["Près de 900 visiteurs accompagnés en un an", "Plus de 3 800 messages", "Abonnement renouvelé"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
@@ -459,7 +459,7 @@ const en: SiteContent = {
         sector: "Bedding, Moroccan brand since 1993",
         service: "AI customer service agent",
         description:
-          "Our first client, and a decisive step for CTL. An AI agent advises their customers on products and tracks orders, with a performance report every month.",
+          "Our first client, and a decisive step for CTL. An AI agent advises their customers on products, tracks orders and answers more than 80% of customer requests.",
         figures: ["Nearly 900 visitors helped in a year", "3,800+ messages", "Subscription renewed"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
@@ -682,7 +682,7 @@ const ar: SiteContent = {
         sector: "أفرشة، علامة مغربية منذ 1993",
         service: "وكيل خدمة العملاء بالذكاء الاصطناعي",
         description:
-          "أول عملائنا، وخطوة حاسمة في مسار CTL. وكيل ذكاء اصطناعي ينصح عملاءهم حول المنتجات ويتابع الطلبات، مع تقرير أداء كل شهر.",
+          "أول عملائنا، وخطوة حاسمة في مسار CTL. وكيل ذكاء اصطناعي ينصح عملاءهم حول المنتجات، ويتابع الطلبات، ويجيب على أكثر من 80% من طلبات العملاء.",
         figures: ["قرابة 900 زائر في سنة", "أكثر من 3 800 رسالة", "تجديد الاشتراك"],
         figuresApproved: approvals.salidorFigures,
         logo: "/images/logos/salidor-trim.png",
