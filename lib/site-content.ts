@@ -173,10 +173,10 @@ const fr = {
       {
         slug: "ateliers",
         title: "CTL Lab",
-        short: "Dans un workshop de 2 heures, on aide vos équipes à repérer ce qui leur prend le plus de temps.",
+        short: "Dans un atelier de 2 heures, nous aidons vos équipes à repérer ce qui leur prend le plus de temps.",
         problem: "Vos équipes passent-elles des heures en saisie manuelle, à relancer par email ou à refaire les mêmes tâches répétitives ?",
         solution:
-          "Puis on construit avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
+          "Puis nous construisons avec elles, seulement à partir du langage naturel, les agents IA et les workflows qui s'en chargent (n8n, Power Automate, SAP Joule).",
         audienceLabel: "Format",
         audience: "2 heures, sur site ou en ligne.",
         points: [
@@ -255,17 +255,17 @@ const fr = {
     eyebrow: "MÉTHODE",
     title: "De l'idée à la production, en 3 étapes",
     steps: [
-      { title: "On cible les gains", text: "En 2 heures d'atelier, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
-      { title: "On le prouve sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de votre choix. Vous jugez sur pièce, avant tout engagement." },
-      { title: "On déploie, on mesure", text: "Nous mettons la solution en production et mesurons chaque mois le temps réellement gagné. Puis nous attaquons le cas suivant." },
+      { title: "Nous ciblons les gains", text: "En 2 heures d'atelier, vos équipes identifient les tâches qui leur coûtent le plus de temps. Vous repartez avec 2 à 3 cas d'usage notés, classés par impact, et une feuille de route claire." },
+      { title: "Nous le prouvons sur vos données", text: "Nous construisons le cas prioritaire avec vos équipes, sur vos vraies données et dans l'outil de votre choix. Vous jugez sur pièce, avant tout engagement." },
+      { title: "Nous déployons, nous mesurons", text: "Nous mettons la solution en production et mesurons chaque mois le temps réellement gagné. Puis nous attaquons le cas suivant." },
     ],
   },
   workshops: {
     eyebrow: "ATELIERS",
     title: "Un atelier IA pour trouver vos premiers cas d'usage.",
     intro:
-      "En 2 heures, avec vos équipes, nous repérons les tâches que l'IA peut prendre en charge et nous choisissons les premiers cas d'usage. Sans engagement.",
-    facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement"],
+      "En 2 heures, avec vos équipes, nous repérons les tâches que l'IA peut prendre en charge et nous choisissons les premiers cas d'usage. Sans engagement sur la suite.",
+    facts: ["2 heures", "Avec vos équipes", "Sur site ou en ligne", "Sans engagement sur la suite"],
     stepsTitle: "2 heures, 3 étapes",
     steps: [
       { title: "Comprendre", text: "Ce qu'est un agent IA, et ce qui le distingue d'un chatbot, d'un assistant IA ou d'un workflow classique." },

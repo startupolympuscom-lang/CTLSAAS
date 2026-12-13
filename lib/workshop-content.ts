@@ -106,7 +106,7 @@ const fr: WorkshopCopy = {
       {
         time: "0:50 – 1:15",
         title: "Niveau d'autonomie",
-        text: "Pour chaque idée, on décide ensemble : règles fixes, IA qui propose, ou agent qui agit sous supervision humaine.",
+        text: "Pour chaque idée, nous décidons ensemble : règles fixes, IA qui propose, ou agent qui agit sous supervision humaine.",
         output: "Chaque idée classée : faible, moyen ou fort potentiel",
       },
       {
@@ -118,7 +118,7 @@ const fr: WorkshopCopy = {
       {
         time: "1:45 – 2:00",
         title: "Priorisation et suite",
-        text: "On classe les scénarios selon leur valeur et leur facilité, et on choisit le premier à prototyper sur vos données.",
+        text: "Nous classons les scénarios selon leur valeur et leur facilité, et nous choisissons le premier à prototyper sur vos données.",
         output: "Le premier cas d'usage et un plan d'action",
       },
     ],
@@ -186,7 +186,7 @@ const fr: WorkshopCopy = {
   autonomy: {
     eyebrow: "PARTIE 3",
     title: "Quel niveau d'autonomie pour chaque idée ?",
-    intro: "Toutes les tâches n'ont pas besoin d'un agent. On choisit le bon niveau, ni plus ni moins.",
+    intro: "Toutes les tâches n'ont pas besoin d'un agent. Nous choisissons le bon niveau, ni plus ni moins.",
     examplesLabel: "Exemples",
     levels: [
       {

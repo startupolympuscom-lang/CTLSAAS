@@ -34,7 +34,7 @@ export function WorkshopTicket() {
             <div className="relative flex-1 p-8 sm:p-12">
               <span className="text-xs font-bold tracking-[0.25em]">{t.eyebrow}</span>
               <h2 className="mt-4 max-w-xl font-display text-4xl md:text-5xl font-semibold leading-[1.05]">{t.title}</h2>
-              <ul className="mt-8 flex flex-wrap gap-2">
+              <ul className="mt-8 flex flex-wrap gap-2 lg:max-w-[calc(100%-12rem)] xl:max-w-[calc(100%-15rem)]">
                 {t.details.map((d) => (
                   <li key={d} className="rounded-full bg-ctl-black px-4 py-2 text-sm font-semibold text-white">
                     {d}
