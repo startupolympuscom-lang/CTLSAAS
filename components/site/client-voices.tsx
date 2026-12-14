@@ -12,6 +12,9 @@ const copy = {
   ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL.", link: "اطلع على مراجعنا" },
 }
 
+/** Logos that read better on the small white tile than the default ones. */
+const tileLogos: Record<string, string> = { electroplanet: "/images/logos/electroplanet-red.png" }
+
 function QuoteMark({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 64 48" className={className} aria-hidden="true">
@@ -74,7 +77,7 @@ export function ClientVoices({ showLink = false }: { showLink?: boolean }) {
                     </div>
                     {ref.logo && (
                       <span className="flex h-14 w-28 flex-shrink-0 items-center justify-center rounded-xl bg-white px-3">
-                        <img src={ref.logo} alt={ref.client} className="max-h-11 w-auto max-w-full object-contain" />
+                        <img src={tileLogos[ref.id] ?? ref.logo} alt={ref.client} className="max-h-11 w-auto max-w-full object-contain" />
                       </span>
                     )}
                   </figcaption>
