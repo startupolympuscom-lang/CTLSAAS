@@ -14,7 +14,7 @@ export const organizationSchema = {
   "@type": "Organization" as const,
   "@id": "https://www.ctlsolution.org/#organization",
   name: "CTL - Charikate Tikniate Lrhade",
-  alternateName: ["CTL Morocco", "CTL", "Charikate Tikniate Lrhade"],
+  alternateName: ["CTL", "CTL Solution", "CTL Meknès", "CTL Morocco", "Charikate Tikniate Lrhade"],
   url: "https://www.ctlsolution.org",
   logo: {
     "@type": "ImageObject" as const,
@@ -24,7 +24,7 @@ export const organizationSchema = {
   },
   image: "https://www.ctlsolution.org/og-image.png",
   description:
-    "CTL builds AI-driven solutions that save time, boost sales, and keep you ahead. Digital transformation partner in Morocco.",
+    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises marocaines : service client IA, gestion des avis Google, saisie automatique dans l'ERP et ateliers CTL Lab.",
   address: {
     "@type": "PostalAddress" as const,
     streetAddress: "Office Rue Menton VN",
@@ -44,7 +44,7 @@ export const organizationSchema = {
       telephone: "+212-654-187-484",
       contactType: "customer service",
       email: "contact@ctlsolution.org",
-      availableLanguage: ["English", "French", "Arabic"],
+      availableLanguage: ["French", "Arabic", "English"],
       areaServed: "MA",
     },
     {
@@ -52,13 +52,13 @@ export const organizationSchema = {
       telephone: "+212-654-187-484",
       contactType: "sales",
       email: "contact@ctlsolution.org",
-      availableLanguage: ["English", "French", "Arabic"],
+      availableLanguage: ["French", "Arabic", "English"],
     },
   ],
   founder: {
     "@type": "Person" as const,
     name: "Mohamed Hamza Benthami",
-    jobTitle: "Founder",
+    jobTitle: "Fondateur",
   },
   foundingDate: "2024",
   numberOfEmployees: {
@@ -71,14 +71,17 @@ export const organizationSchema = {
     name: "Morocco",
   },
   knowsAbout: [
-    "Artificial Intelligence",
-    "Digital Transformation",
-    "Business Automation",
-    "Chatbots",
-    "Machine Learning",
-    "Custom Software Development",
+    "Agents IA",
+    "Intelligence artificielle",
+    "Service client IA",
+    "Gestion des avis Google",
+    "Indexation automatique de documents",
+    "Intégration ERP",
+    "n8n",
+    "Power Automate",
+    "SAP Joule",
   ],
-  slogan: "Work less. Achieve more.",
+  slogan: "L'IA au service de votre performance.",
 }
 
 // Local Business schema (more specific)
@@ -109,7 +112,13 @@ export const localBusinessSchema = {
       "@type": "OpeningHoursSpecification" as const,
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
-      closes: "18:00",
+      closes: "16:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification" as const,
+      dayOfWeek: ["Saturday"],
+      opens: "09:00",
+      closes: "12:00",
     },
   ],
   priceRange: "$$",
@@ -125,20 +134,13 @@ export const websiteSchema = {
   "@type": "WebSite" as const,
   "@id": "https://www.ctlsolution.org/#website",
   url: "https://www.ctlsolution.org",
-  name: "CTL Morocco",
-  description: "CTL builds AI-driven solutions for digital transformation in Morocco",
+  name: "CTL",
+  alternateName: ["CTL Solution", "ctlsolution.org"],
+  description: "Agents IA pour les entreprises marocaines",
   publisher: {
     "@id": "https://www.ctlsolution.org/#organization",
   },
-  potentialAction: {
-    "@type": "SearchAction" as const,
-    target: {
-      "@type": "EntryPoint" as const,
-      urlTemplate: "https://www.ctlsolution.org/search?q={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
-  inLanguage: ["en", "fr", "ar"],
+  inLanguage: ["fr", "en", "ar"],
 }
 
 // Service schema generator

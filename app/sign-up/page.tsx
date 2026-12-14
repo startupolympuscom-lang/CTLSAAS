@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { AuthForm } from "@/components/auth-form"
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Sign Up — CTL Client Space",
   description: "Create a CTL client account to generate chatbots and track their performance.",
 }

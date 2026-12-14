@@ -20,27 +20,27 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ctlsolution.org"),
   title: {
-    default: "CTL - Your Digital Transformation Partner in Morocco",
-    template: "%s | CTL Morocco",
+    default: "CTL | Agents IA pour les entreprises marocaines",
+    template: "%s",
   },
   description:
-    "CTL builds AI-driven solutions that save time, boost sales, and keep you ahead. Digital transformation, AI chatbots, automation, and custom software development in Morocco.",
+    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises marocaines : service client IA, gestion des avis Google, saisie automatique dans votre ERP et ateliers CTL Lab.",
   keywords: [
-    "AI",
-    "Digital Transformation",
-    "Morocco",
-    "Technology",
-    "Automation",
-    "Business Solutions",
-    "AI Chatbots",
-    "Custom Software",
-    "Meknes",
-    "Morocco 2030",
-    "Digital Morocco",
-    "Enterprise AI",
-    "Business Automation",
     "CTL",
+    "CTL Solution",
+    "CTL Meknès",
     "Charikate Tikniate Lrhade",
+    "agents IA",
+    "agent IA Maroc",
+    "agent service client IA",
+    "chatbot darija",
+    "avis Google",
+    "indexation de factures ERP",
+    "Neo Docs",
+    "CTL Lab",
+    "atelier IA",
+    "Meknès",
+    "Maroc",
   ],
   authors: [{ name: "CTL - Charikate Tikniate Lrhade", url: "https://www.ctlsolution.org" }],
   creator: "CTL",
@@ -48,11 +48,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -60,44 +58,33 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    alternateLocale: ["fr_MA", "ar_MA"],
+    locale: "fr_MA",
+    alternateLocale: ["en_US", "ar_MA"],
     url: "https://www.ctlsolution.org",
-    title: "CTL - Your Digital Transformation Partner in Morocco",
+    title: "CTL | Agents IA pour les entreprises marocaines",
     description:
-      "CTL builds AI-driven solutions that save time, boost sales, and keep you ahead. Work less. Achieve more.",
-    siteName: "CTL Morocco",
+      "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
+    siteName: "CTL",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CTL - Digital Transformation Partner in Morocco",
+        alt: "CTL, agents IA pour les entreprises marocaines",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CTL - Your Digital Transformation Partner",
-    description: "CTL builds AI-driven solutions that save time, boost sales, and keep you ahead.",
+    title: "CTL | Agents IA pour les entreprises marocaines",
+    description: "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
     images: ["/og-image.png"],
-    creator: "@ctlmorocco",
-    site: "@ctlmorocco",
   },
   verification: {
     google: "WLocl340svlq2Zbq_t1nV1vc3zjembyKOe7idANfLSc",
   },
-  alternates: {
-    canonical: "https://www.ctlsolution.org",
-    languages: {
-      "en-US": "https://www.ctlsolution.org",
-      "fr-MA": "https://www.ctlsolution.org/fr",
-      "ar-MA": "https://www.ctlsolution.org/ar",
-    },
-  },
   category: "technology",
-  applicationName: "CTL Morocco",
-  referrer: "origin-when-cross-origin",
+  applicationName: "CTL",
   formatDetection: {
     email: false,
     address: false,
@@ -105,9 +92,7 @@ export const metadata: Metadata = {
   },
   other: {
     "msapplication-TileColor": "#F4D21F",
-    "theme-color": "#F4D21F",
   },
-    generator: 'v0.app'
 }
 
 export const viewport: Viewport = {
@@ -128,7 +113,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${plusJakartaSans.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

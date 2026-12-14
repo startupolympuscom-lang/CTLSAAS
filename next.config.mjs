@@ -13,7 +13,9 @@ const nextConfig = {
     return [
       { source: "/product", destination: "/services", permanent: true },
       { source: "/services/autoindex", destination: "/services/indexation-documents", permanent: true },
-      { source: "/blog", destination: "/actualites", permanent: false },
+      { source: "/blog", destination: "/actualites", permanent: true },
+      { source: "/corp-digital-transformation", destination: "/services", permanent: true },
+      { source: "/csr", destination: "/about", permanent: true },
       { source: "/services/ateliers", destination: "/ateliers", permanent: true },
     ]
   },

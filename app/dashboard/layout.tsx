@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Client Space — CTL",
   description: "Manage your CTL services and chatbots.",
 }
