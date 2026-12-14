@@ -102,7 +102,7 @@ const fr: ServicePages = {
     benefits: [
       "Des cas d'usage choisis par vos propres équipes",
       "Un premier cas prioritaire prêt à prototyper",
-      "Moins de saisie manuelle, de relances et de réponses répétitives",
+      "Des équipes qui maîtrisent les agents IA et s'en servent pour gagner en performance",
       "Des agents et des workflows qu'elles savent faire évoluer",
       "Une feuille de route claire",
     ],
@@ -185,7 +185,7 @@ const en: ServicePages = {
     benefits: [
       "Use cases chosen by your own teams",
       "A first priority case ready to prototype",
-      "Less manual data entry, chasing and repetitive replies",
+      "Teams who know how AI agents work and use them to boost their performance",
       "Agents and workflows they can keep improving",
       "A clear roadmap",
     ],
