@@ -1,8 +1,4 @@
-# CTL Morocco Security Policy
-# Contact: admin@ctlrhadd.com
-# Canonical: https://www.ctlsolution.org/.well-known/security.txt
-
-Contact: mailto:admin@ctlrhadd.com
-Expires: 2027-01-01T00:00:00.000Z
-Preferred-Languages: en, fr, ar
-Canonical: https://www.ctlsolution.org/.well-known/security.txt
+Contact: mailto:contact@ctlsolution.org
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: fr, en, ar
+Canonical: https://www.ctlsolution.org/security.txt

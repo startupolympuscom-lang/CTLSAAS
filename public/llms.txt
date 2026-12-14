@@ -1,0 +1,19 @@
+# CTL
+
+> CTL (Charikate Tikniate Lrhade) est une startup IA basée à Meknès, au Maroc. Elle conçoit des agents IA pour les entreprises marocaines. Fondateur : Mohamed Hamza Benthami. Incubée par l'Université Al Akhawayn et Startup Olympus.
+
+## Services
+- [Gestion automatisée des avis Google Business](https://www.ctlsolution.org/services/avis-google) : chaque avis reçoit une réponse, dans le ton de la marque.
+- [Agent service client IA](https://www.ctlsolution.org/services/agent-service-client) : un agent sur le site et les réseaux Meta (WhatsApp, Instagram, Messenger), en darija, français, arabe et anglais.
+- [Neo Docs, indexation automatique des documents financiers](https://www.ctlsolution.org/services/indexation-documents) : factures, bons de commande ou tout autre document, saisis automatiquement dans l'ERP (SAP, Sage, Odoo ou autre).
+- [CTL Lab](https://www.ctlsolution.org/ateliers) : un atelier de 2 heures pour repérer avec les équipes ce qui leur prend le plus de temps, puis construire avec elles des agents IA et des workflows (n8n, Power Automate, SAP Joule).
+
+## Références
+- [Références clients](https://www.ctlsolution.org/references) : Electroplanet, Salidor, École Nationale d'Agriculture de Meknès.
+
+## Contact
+- E-mail : contact@ctlsolution.org
+- Téléphone et WhatsApp : +212 654 187 484
+- Adresse : Rue Menton VN, Meknès, Maroc
+- Horaires : lundi – vendredi 9 h – 16 h, samedi 9 h – 12 h
+- [Page contact](https://www.ctlsolution.org/contact)
