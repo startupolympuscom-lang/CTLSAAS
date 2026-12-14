@@ -7,6 +7,12 @@ html {
   scroll-padding-top: 80px; /* Adjust this value based on your fixed header's height */
 }
 
+/* Decorations that bleed past the screen edge must never make the page pan sideways (iOS Safari). */
+html,
+body {
+  overflow-x: clip;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

@@ -7,9 +7,9 @@ import { useSiteContent } from "@/lib/use-site-content"
 import { Reveal } from "@/components/experience/reveal"
 
 const copy = {
-  fr: { eyebrow: "ILS EN PARLENT", title: "Ce que nos clients disent de CTL.", link: "Voir nos références" },
-  en: { eyebrow: "IN THEIR WORDS", title: "What our clients say about CTL.", link: "See our references" },
-  ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL.", link: "اطلع على مراجعنا" },
+  fr: { eyebrow: "ILS EN PARLENT", title: "Ce que nos clients disent de CTL", link: "Voir nos références" },
+  en: { eyebrow: "IN THEIR WORDS", title: "What our clients say about CTL", link: "See our references" },
+  ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL", link: "اطلع على مراجعنا" },
 }
 
 /** Logos that read better on the small white tile than the default ones. */
