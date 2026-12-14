@@ -22,8 +22,18 @@ export const approvals = {
 
 /** Testimonial quotes. Leave empty until the client has sent and approved one. */
 export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus", { quote: string; author: string; role: string }> = {
-  electroplanet: { quote: "", author: "", role: "" },
-  salidor: { quote: "", author: "Khalid Saghiri", role: "" },
+  electroplanet: {
+    quote:
+      "Ce qui a fait la différence avec CTL, c'est leur engagement. L'équipe a travaillé main dans la main avec nous, avec beaucoup de sérieux et de persévérance face aux défis techniques, jusqu'à la mise en production.",
+    author: "Sadki El Amine",
+    role: "Directeur e-commerce",
+  },
+  salidor: {
+    quote:
+      "Dès le début de notre collaboration, j’ai apprécié l’ambition de CTL et la volonté de l’équipe de comprendre nos besoins pour en faire un projet IA concret. Leur persévérance et leur engagement ont fait la différence pour mener le projet à bien. Aujourd’hui, nous disposons d’une solution qui répond à nos besoins et que nous pouvons faire évoluer.",
+    author: "Khalid Saghiri",
+    role: "Directeur général",
+  },
   startupOlympus: { quote: "", author: "Hamidine", role: "" },
 }
 
