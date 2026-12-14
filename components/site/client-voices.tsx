@@ -1,13 +1,15 @@
 "use client"
 
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { testimonials } from "@/lib/site-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { Reveal } from "@/components/experience/reveal"
 
 const copy = {
-  fr: { eyebrow: "ILS EN PARLENT", title: "Ce que nos clients disent de CTL." },
-  en: { eyebrow: "IN THEIR WORDS", title: "What our clients say about CTL." },
-  ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL." },
+  fr: { eyebrow: "ILS EN PARLENT", title: "Ce que nos clients disent de CTL.", link: "Voir nos références" },
+  en: { eyebrow: "IN THEIR WORDS", title: "What our clients say about CTL.", link: "See our references" },
+  ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL.", link: "اطلع على مراجعنا" },
 }
 
 function QuoteMark({ className }: { className: string }) {
@@ -22,7 +24,7 @@ function QuoteMark({ className }: { className: string }) {
 }
 
 /** Client testimonials, on their own dark band. Only quotes that have been sent and approved are shown. */
-export function ClientVoices() {
+export function ClientVoices({ showLink = false }: { showLink?: boolean }) {
   const { c, language } = useSiteContent()
   const t = copy[language]
   const voices = c.references.items
@@ -81,6 +83,16 @@ export function ClientVoices() {
             )
           })}
         </div>
+
+        {showLink && (
+          <Link
+            href="/references"
+            className="mt-10 inline-flex items-center gap-2 font-semibold text-ctl-yellow transition-colors hover:text-white"
+          >
+            {t.link}
+            <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   )
