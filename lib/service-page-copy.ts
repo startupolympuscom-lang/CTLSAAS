@@ -102,7 +102,7 @@ const fr: ServicePages = {
     benefits: [
       "Des cas d'usage choisis par vos propres équipes",
       "Un premier cas prioritaire prêt à prototyper",
-      "Des équipes qui maîtrisent les agents IA et s'en servent pour gagner en performance",
+      "Des équipes qui comprennent les agents IA et s'en servent pour gagner en performance",
       "Des agents et des workflows qu'elles savent faire évoluer",
       "Une feuille de route claire",
     ],
