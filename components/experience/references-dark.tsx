@@ -1,7 +1,5 @@
 "use client"
 
-import { Quote } from "lucide-react"
-import { testimonials } from "@/lib/site-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { Reveal } from "./reveal"
 
@@ -18,7 +16,6 @@ export function ReferencesDark() {
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {c.references.items.map((ref, i) => {
-            const testimonial = testimonials[ref.id as keyof typeof testimonials]
             const showFigures = ref.figuresApproved && ref.figures.length > 0
             return (
               <Reveal key={ref.id} delay={i * 120}>
@@ -44,17 +41,6 @@ export function ReferencesDark() {
                         </li>
                       ))}
                     </ul>
-                  )}
-
-                  {testimonial?.quote && (
-                    <figure className="relative mt-8 border-t border-black/10 pt-6">
-                      <Quote className="h-6 w-6 text-ctl-yellow" aria-hidden="true" />
-                      <blockquote className="mt-3 text-lg font-medium text-ctl-black">« {testimonial.quote} »</blockquote>
-                      <figcaption className="mt-2 text-sm text-black/50">
-                        {testimonial.author}
-                        {testimonial.role && `, ${testimonial.role}`}
-                      </figcaption>
-                    </figure>
                   )}
                 </article>
               </Reveal>

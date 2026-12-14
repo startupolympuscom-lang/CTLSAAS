@@ -1,0 +1,87 @@
+"use client"
+
+import { testimonials } from "@/lib/site-content"
+import { useSiteContent } from "@/lib/use-site-content"
+import { Reveal } from "@/components/experience/reveal"
+
+const copy = {
+  fr: { eyebrow: "ILS EN PARLENT", title: "Ce que nos clients disent de CTL." },
+  en: { eyebrow: "IN THEIR WORDS", title: "What our clients say about CTL." },
+  ar: { eyebrow: "بكلماتهم", title: "ما يقوله عملاؤنا عن CTL." },
+}
+
+function QuoteMark({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 64 48" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M0 48V28C0 12 8 3 24 0l3 7c-8 3-12 8-12 15h12v26H0Zm37 0V28c0-16 8-25 24-28l3 7c-8 3-12 8-12 15h12v26H37Z"
+      />
+    </svg>
+  )
+}
+
+/** Client testimonials, on their own dark band. Only quotes that have been sent and approved are shown. */
+export function ClientVoices() {
+  const { c, language } = useSiteContent()
+  const t = copy[language]
+  const voices = c.references.items
+    .map((ref) => ({ ref, quote: testimonials[ref.id as keyof typeof testimonials] }))
+    .filter((v) => v.quote?.quote)
+
+  if (voices.length === 0) return null
+
+  return (
+    <section className="relative overflow-hidden bg-ctl-black py-24 lg:py-32">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{ backgroundImage: "radial-gradient(circle, rgba(244,210,31,0.18) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-3xl">
+          <span className="text-xs font-bold tracking-[0.25em] text-ctl-yellow">{t.eyebrow}</span>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-white md:text-5xl">{t.title}</h2>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {voices.map(({ ref, quote }, i) => {
+            const role = (language === "en" && quote.roleEn) || (language === "ar" && quote.roleAr) || quote.role
+            return (
+              <Reveal key={ref.id} delay={i * 120} className="h-full">
+                <figure className="group relative flex h-full flex-col rounded-[2rem] border border-white/10 bg-ctl-charcoal p-8 transition-colors duration-300 hover:border-ctl-yellow/50 lg:p-10">
+                  <QuoteMark className="h-9 w-12 text-ctl-yellow" />
+                  <blockquote lang="fr" dir="ltr" className="mt-6 flex-1 text-start text-lg leading-relaxed text-white/90 md:text-xl">
+                    {quote.quote}
+                  </blockquote>
+                  <figcaption className="mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-6">
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-ctl-yellow font-display text-sm font-bold text-ctl-black">
+                        {quote.author
+                          .split(" ")
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")}
+                      </span>
+                      <div>
+                        <p className="font-semibold text-white">{quote.author}</p>
+                        <p className="text-sm text-white/50">
+                          {role}, {ref.client}
+                        </p>
+                      </div>
+                    </div>
+                    {ref.logo && (
+                      <span className="flex h-14 w-28 flex-shrink-0 items-center justify-center rounded-xl bg-white px-3">
+                        <img src={ref.logo} alt={ref.client} className="max-h-11 w-auto max-w-full object-contain" />
+                      </span>
+                    )}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

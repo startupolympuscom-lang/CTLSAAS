@@ -1,21 +1,28 @@
 "use client"
 
-import { Quote } from "lucide-react"
-import { testimonials } from "@/lib/site-content"
 import { useSiteContent } from "@/lib/use-site-content"
 import { SectionHeading } from "./section-heading"
 
-export function ReferencesSection({ showHeading = true, showSupport = false }: { showHeading?: boolean; showSupport?: boolean }) {
+export function ReferencesSection({
+  showHeading = true,
+  showSupport = false,
+  supportOnly = false,
+}: {
+  showHeading?: boolean
+  showSupport?: boolean
+  /** Only the "Ils ont misé sur CTL" block, without the client cards. */
+  supportOnly?: boolean
+}) {
   const { c } = useSiteContent()
 
   return (
-    <section id="references" className="py-24 bg-moroccan-sand/10">
+    <section id={supportOnly ? "support" : "references"} className="py-24 bg-moroccan-sand/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeading && <SectionHeading eyebrow={c.references.eyebrow} title={c.references.title} />}
 
+        {!supportOnly && (
         <div className={`grid grid-cols-1 lg:grid-cols-3 gap-8 ${showHeading ? "mt-16" : ""}`}>
           {c.references.items.map((ref) => {
-            const testimonial = testimonials[ref.id as keyof typeof testimonials]
             const showFigures = ref.figuresApproved && ref.figures.length > 0
 
             return (
@@ -48,26 +55,14 @@ export function ReferencesSection({ showHeading = true, showSupport = false }: {
                     ))}
                   </ul>
                 )}
-
-                {testimonial?.quote && (
-                  <figure className="mt-8 border-t border-gray-100 pt-6">
-                    <Quote className="h-6 w-6 text-moroccan-yellow" aria-hidden="true" />
-                    <blockquote className="mt-3 text-lg font-medium text-moroccan-charcoal leading-relaxed">
-                      « {testimonial.quote} »
-                    </blockquote>
-                    <figcaption className="mt-3 text-sm text-gray-500">
-                      {testimonial.author}
-                      {testimonial.role && `, ${testimonial.role}`}
-                    </figcaption>
-                  </figure>
-                )}
               </article>
             )
           })}
         </div>
+        )}
 
-        {showSupport && (
-          <div className="mt-24">
+        {(showSupport || supportOnly) && (
+          <div className={supportOnly ? "" : "mt-24"}>
             <SectionHeading eyebrow={c.references.support.eyebrow} title={c.references.support.title} />
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {c.references.support.items.map((item) => (

@@ -4,6 +4,7 @@ import { useSiteContent } from "@/lib/use-site-content"
 import { SectionHeading } from "@/components/site/section-heading"
 import { ReferencesSection } from "@/components/site/references-section"
 import { TestimonialsSection } from "@/components/testimonials-section"
+import { ClientVoices } from "@/components/site/client-voices"
 import { ContactSection } from "@/components/contact-section"
 
 export default function ReferencesClient() {
@@ -17,7 +18,9 @@ export default function ReferencesClient() {
         </div>
       </section>
       <TestimonialsSection />
-      <ReferencesSection showHeading={false} showSupport />
+      <ReferencesSection showHeading={false} />
+      <ClientVoices />
+      <ReferencesSection showHeading={false} supportOnly />
       <ContactSection />
     </>
   )
