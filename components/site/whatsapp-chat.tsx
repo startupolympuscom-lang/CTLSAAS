@@ -9,7 +9,7 @@ import { whatsappLink } from "@/lib/contact-copy"
 const copy = {
   fr: {
     open: "Discuter sur WhatsApp",
-    tease: "Curieux de ce qu'un agent IA ferait chez vous ?",
+    tease: "Curieux de ce qu'un agent IA ferait chez vous\u00a0?",
     teaseSub: "Écrivez-nous sur WhatsApp",
     close: "Fermer",
     name: "CTL",
@@ -103,7 +103,7 @@ export function WhatsAppChat() {
         >
           <div className="flex items-center gap-3 bg-ctl-black px-5 py-4 text-white">
             <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-ctl-yellow">
-              <Image src="/images/neo-mascot.png" alt="" width={40} height={40} className="h-9 w-9 object-contain" />
+              <Image src="/images/neo-face.png" alt="" width={40} height={40} className="h-full w-full scale-[1.15] object-contain" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-display font-semibold">{t.name}</p>
@@ -177,7 +177,7 @@ export function WhatsAppChat() {
       {tease && !open && (
         <div className="relative flex max-w-[17rem] items-start gap-3 rounded-2xl rounded-ee-sm bg-white p-4 pe-9 shadow-2xl ring-1 ring-black/10 animate-ctl-pop">
           <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-ctl-yellow">
-            <Image src="/images/neo-mascot.png" alt="" width={36} height={36} className="h-8 w-8 object-contain" />
+            <Image src="/images/neo-face.png" alt="" width={36} height={36} className="h-full w-full scale-[1.15] object-contain" />
           </span>
           <button type="button" onClick={toggle} className="text-start">
             <span className="block text-sm font-semibold leading-snug text-ctl-black">{t.tease}</span>
