@@ -16,8 +16,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("fr") // Default to French
 
   useEffect(() => {
-    // Check if there's a saved language preference
-    const savedLanguage = localStorage.getItem("preferred-language") as Language
+    // Every new visit opens in French; a language picked during the visit is kept until the tab closes.
+    localStorage.removeItem("preferred-language")
+    const savedLanguage = sessionStorage.getItem("preferred-language") as Language
     if (savedLanguage && ["fr", "ar", "en"].includes(savedLanguage)) {
       setLanguage(savedLanguage)
     }
@@ -31,7 +32,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang)
-    localStorage.setItem("preferred-language", lang)
+    sessionStorage.setItem("preferred-language", lang)
   }
 
   const t = translations[language]
