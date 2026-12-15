@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/contact-section"
 
 export default function ServicesClient() {
   const { c, language } = useSiteContent()
-  const tryLabel = language === "en" ? "Try the prototype" : language === "ar" ? "جرّب النموذج" : "Tester le prototype"
+  const tryLabel = language === "en" ? "Try the demo" : language === "ar" ? "جرّب العرض التجريبي" : "Essayer la démo"
   const labLabel = language === "en" ? "Discover CTL Lab" : language === "ar" ? "اكتشف CTL Lab" : "Découvrir CTL Lab"
   const items = c.services.items
 

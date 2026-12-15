@@ -426,7 +426,7 @@ export const translations: Record<Language, Translations> = {
       saturday: "Samedi",
       sunday: "Dimanche",
       closed: "Fermé",
-      moroccoTime: "* Tous les horaires sont en heure du Maroc (GMT+1)",
+      moroccoTime: "* Tous les horaires sont en heure du Maroc",
     },
 
     home: {
@@ -929,7 +929,7 @@ export const translations: Record<Language, Translations> = {
       saturday: "السبت",
       sunday: "الأحد",
       closed: "مغلق",
-      moroccoTime: "* جميع الأوقات بتوقيت المغرب (GMT+1)",
+      moroccoTime: "* جميع الأوقات بتوقيت المغرب",
     },
 
     home: {
@@ -1404,7 +1404,7 @@ export const translations: Record<Language, Translations> = {
       saturday: "Saturday",
       sunday: "Sunday",
       closed: "Closed",
-      moroccoTime: "* All times are in Morocco Standard Time (GMT+1)",
+      moroccoTime: "* All times are in Morocco Standard Time",
     },
 
     home: {
