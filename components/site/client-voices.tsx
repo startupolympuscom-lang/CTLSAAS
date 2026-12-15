@@ -52,13 +52,14 @@ export function ClientVoices({ showLink = false }: { showLink?: boolean }) {
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {voices.map(({ ref, quote }, i) => {
             const role = (language === "en" && quote.roleEn) || (language === "ar" && quote.roleAr) || quote.role
-            const showEn = language === "en" && Boolean(quote.quoteEn)
+            const text = (language === "en" && quote.quoteEn) || (language === "ar" && quote.quoteAr) || quote.quote
+            const textLang = text === quote.quoteEn ? "en" : text === quote.quoteAr ? "ar" : "fr"
             return (
               <Reveal key={ref.id} delay={i * 120} className="h-full">
                 <figure className="group relative flex h-full flex-col rounded-[2rem] border border-white/10 bg-ctl-charcoal p-8 transition-colors duration-300 hover:border-ctl-yellow/50 lg:p-10">
                   <QuoteMark className="h-9 w-12 text-ctl-yellow" />
-                  <blockquote lang={showEn ? "en" : "fr"} dir="ltr" className="mt-6 flex-1 text-start text-lg leading-relaxed text-white/90 md:text-xl">
-                    {showEn ? quote.quoteEn : quote.quote}
+                  <blockquote lang={textLang} dir={textLang === "ar" ? "rtl" : "ltr"} className="mt-6 flex-1 text-start text-lg leading-relaxed text-white/90 md:text-xl">
+                    {text}
                   </blockquote>
                   <figcaption className="mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-6">
                     <div className="flex items-center gap-4">

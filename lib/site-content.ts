@@ -21,12 +21,14 @@ export const approvals = {
 }
 
 /** Testimonial quotes. Leave empty until the client has sent and approved one. */
-export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus", { quote: string; quoteEn?: string; author: string; role: string; roleEn?: string; roleAr?: string }> = {
+export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus", { quote: string; quoteEn?: string; quoteAr?: string; author: string; role: string; roleEn?: string; roleAr?: string }> = {
   electroplanet: {
     quote:
       "Ce qui a fait la différence avec CTL, c'est leur engagement. L'équipe a travaillé main dans la main avec nous, avec beaucoup de sérieux et de persévérance face aux défis techniques, jusqu'à la mise en production.",
     quoteEn:
       "What made the difference with CTL was their commitment. The team worked hand in hand with us, with great seriousness and perseverance through the technical challenges, all the way to going live.",
+    quoteAr:
+      "ما صنع الفرق مع CTL هو التزامهم. عمل الفريق معنا يدا بيد، بجدية كبيرة ومثابرة في مواجهة التحديات التقنية، حتى الإطلاق الفعلي.",
     author: "Sadki El Amine",
     role: "Directeur e-commerce",
     roleEn: "E-commerce Director",
@@ -37,6 +39,8 @@ export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus"
       "Dès le début de notre collaboration, j’ai apprécié l’ambition de CTL et la volonté de l’équipe de comprendre nos besoins pour en faire un projet IA concret. Leur persévérance et leur engagement ont fait la différence pour mener le projet à bien. Aujourd’hui, nous disposons d’une solution qui répond à nos besoins et que nous pouvons faire évoluer.",
     quoteEn:
       "From the very start of our collaboration, I appreciated CTL's ambition and the team's willingness to understand our needs and turn them into a concrete AI project. Their perseverance and commitment made the difference in seeing the project through. Today, we have a solution that meets our needs and that we can keep developing.",
+    quoteAr:
+      "منذ بداية تعاوننا، أعجبني طموح CTL وحرص الفريق على فهم احتياجاتنا لتحويلها إلى مشروع ذكاء اصطناعي ملموس. لقد صنعت مثابرتهم والتزامهم الفرق في إنجاح المشروع. واليوم، نتوفر على حل يلبي احتياجاتنا ويمكننا تطويره.",
     author: "Khalid Saghiri",
     role: "Directeur général",
     roleEn: "General Manager",
