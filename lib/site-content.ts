@@ -69,11 +69,11 @@ export const partnerVoices: {
     name: "Runup·",
     logo: "/images/logos/runup-trim.png",
     quote:
-      "Ce qui me frappe chez CTL, c'est son ambition et son audace d'innover. Ses premiers projets ont déjà donné des résultats concrets chez ses clients. Avec Neo Docs, l'équipe s'attaque à l'indexation des documents dans l'ERP, une tâche longue et source d'erreurs. Je recommande CTL aux organisations qui veulent avancer avec les agents IA.",
+      "CTL se distingue par son ambition et son audace d'innover. Ses premiers projets ont déjà donné des résultats concrets chez ses clients. Avec Neo Docs, l'équipe s'attaque à l'indexation des documents dans l'ERP, une tâche longue et source d'erreurs. Je recommande CTL aux organisations qui veulent avancer avec les agents IA.",
     quoteEn:
-      "What strikes me about CTL is its ambition and its boldness to innovate. Its first projects have already delivered concrete results for its clients. With Neo Docs, the team is tackling document indexing in the ERP, a task that is long and error-prone. I recommend CTL to organizations that want to move forward with AI agents.",
+      "CTL stands out for its ambition and its boldness to innovate. Its first projects have already delivered concrete results for its clients. With Neo Docs, the team is tackling document indexing in the ERP, a task that is long and error-prone. I recommend CTL to organizations that want to move forward with AI agents.",
     quoteAr:
-      "ما يلفت انتباهي في CTL هو طموحها وجرأتها على الابتكار. فقد حققت مشاريعها الأولى نتائج ملموسة لدى عملائها. ومع Neo Docs، يتصدى الفريق لفهرسة الوثائق داخل نظام ERP، وهي مهمة طويلة ومعرضة للأخطاء. أوصي بـCTL للمؤسسات التي تريد التقدم مع وكلاء الذكاء الاصطناعي.",
+      "تتميز CTL بطموحها وجرأتها على الابتكار. فقد حققت مشاريعها الأولى نتائج ملموسة لدى عملائها. ومع Neo Docs، يتصدى الفريق لفهرسة الوثائق داخل نظام ERP، وهي مهمة طويلة ومعرضة للأخطاء. أوصي بـCTL للمؤسسات التي تريد التقدم مع وكلاء الذكاء الاصطناعي.",
     author: "Abdeljalil Benthami",
     role: "Fondateur",
     roleEn: "Founder",
