@@ -69,11 +69,11 @@ export const partnerVoices: {
     name: "Runup·",
     logo: "/images/logos/runup-trim.png",
     quote:
-      "Runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : les agents IA vont profondément transformer les entreprises. Neo Docs en est un exemple : là où l'indexation manuelle prend du temps et laisse place à l'erreur, CTL apporte une approche concrète et utile.",
+      "J'ai été marqué par l'ambition de CTL et sa capacité à innover. Dès ses premiers projets, l'équipe a obtenu des résultats concrets, mis en production chez ses clients. Neo Docs en est un bel exemple : l'indexation automatique des documents dans l'ERP, une réponse concrète à une tâche longue et source d'erreurs. Je recommande CTL à toute organisation qui veut avancer avec les agents IA.",
     quoteEn:
-      "Runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: AI agents will be a game changer for businesses. Neo Docs is one example: where manual indexing takes time and leaves room for error, CTL brings a concrete and useful approach.",
+      "I was struck by CTL's ambition and its capacity to innovate. From its very first projects, the team delivered concrete results, put into production for its clients. Neo Docs is a great example: automatic indexing of documents in the ERP, a concrete answer to a task that is long and error-prone. I recommend CTL to any organization that wants to move forward with AI agents.",
     quoteAr:
-      "تتبادل Runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: وكلاء الذكاء الاصطناعي سيُحدثون تحولا حقيقيا في المؤسسات. وNeo Docs مثال على ذلك: فحيث تستغرق الفهرسة اليدوية وقتا وتفتح المجال للأخطاء، تقدّم CTL مقاربة ملموسة ومفيدة.",
+      "لقد لفت انتباهي طموح CTL وقدرتها على الابتكار. فمنذ مشاريعها الأولى، حقق الفريق نتائج ملموسة وُضعت قيد الاستغلال لدى عملائها. وNeo Docs مثال جميل على ذلك: الفهرسة التلقائية للوثائق داخل نظام ERP، استجابة ملموسة لمهمة طويلة ومعرضة للأخطاء. أوصي بـCTL لكل مؤسسة تريد التقدم مع وكلاء الذكاء الاصطناعي.",
     author: "Abdeljalil Benthami",
     role: "Fondateur",
     roleEn: "Founder",
