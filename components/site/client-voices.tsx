@@ -57,7 +57,6 @@ export function ClientVoices({ showLink = false, withPartners = false }: { showL
           {voices.map(({ ref, quote }, i) => {
             const role = (language === "en" && quote.roleEn) || (language === "ar" && quote.roleAr) || quote.role
             const text = (language === "en" && quote.quoteEn) || (language === "ar" && quote.quoteAr) || quote.quote
-            const relation = (language === "en" && quote.relationEn) || (language === "ar" && quote.relationAr) || quote.relation
             const textLang = text === quote.quoteEn ? "en" : text === quote.quoteAr ? "ar" : "fr"
             return (
               <Reveal key={ref.id} delay={i * 120} className="h-full">
@@ -75,7 +74,17 @@ export function ClientVoices({ showLink = false, withPartners = false }: { showL
                     <QuoteMark className="h-9 w-12 text-ctl-yellow" />
                   )}
                   <blockquote lang={textLang} dir={textLang === "ar" ? "rtl" : "ltr"} className="mt-6 flex-1 text-start text-lg leading-relaxed text-white/90 md:text-xl">
-                    {text}
+                    {quote.link && text.includes(quote.link.text) ? (
+                      <>
+                        {text.split(quote.link.text)[0]}
+                        <Link href={quote.link.href} className="whitespace-nowrap font-semibold text-ctl-yellow underline underline-offset-4 transition-colors hover:text-white">
+                          {quote.link.text}
+                        </Link>
+                        {text.split(quote.link.text).slice(1).join(quote.link.text)}
+                      </>
+                    ) : (
+                      text
+                    )}
                   </blockquote>
                   <figcaption className="mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-6">
                     <div className="flex items-center gap-4">
@@ -91,7 +100,6 @@ export function ClientVoices({ showLink = false, withPartners = false }: { showL
                         <p className="font-semibold text-white">{quote.author}</p>
                         <p className="text-sm text-white/50">
                           {role}, {ref.client}
-                          {relation && <> · {relation}</>}
                         </p>
                       </div>
                     </div>

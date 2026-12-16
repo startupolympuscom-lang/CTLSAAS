@@ -61,27 +61,24 @@ export const partnerVoices: {
   role: string
   roleEn?: string
   roleAr?: string
-  relation?: string
-  relationEn?: string
-  relationAr?: string
+  /** A word in the quote turned into a link (e.g. a product name). */
+  link?: { text: string; href: string }
 }[] = [
   {
     id: "runup",
     name: "runup·",
     logo: "/images/logos/runup-trim.png",
     quote:
-      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : l'indexation manuelle prend du temps et laisse place à l'erreur. CTL y répond avec une approche simple, concrète et utile à travers Neo Docs.",
+      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : l'indexation manuelle prend du temps et laisse place à l'erreur. CTL y répond avec une approche concrète et utile à travers Neo Docs.",
     quoteEn:
-      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: manual indexing takes time and leaves room for error. CTL answers this with a simple, concrete and useful approach through Neo Docs.",
+      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: manual indexing takes time and leaves room for error. CTL answers this with a concrete and useful approach through Neo Docs.",
     quoteAr:
-      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: الفهرسة اليدوية تستغرق وقتا وتفتح المجال للأخطاء. وتستجيب CTL لذلك بمقاربة بسيطة وملموسة ومفيدة من خلال Neo Docs.",
+      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: الفهرسة اليدوية تستغرق وقتا وتفتح المجال للأخطاء. وتستجيب CTL لذلك بمقاربة ملموسة ومفيدة من خلال Neo Docs.",
     author: "Abdeljalil Benthami",
     role: "Fondateur",
     roleEn: "Founder",
     roleAr: "المؤسس",
-    relation: "Oncle du fondateur de CTL",
-    relationEn: "Uncle of CTL's founder",
-    relationAr: "عمّ مؤسس CTL",
+    link: { text: "Neo Docs", href: "/services/indexation-documents" },
   },
 ]
 
