@@ -66,14 +66,14 @@ export const partnerVoices: {
 }[] = [
   {
     id: "runup",
-    name: "runup·",
+    name: "Runup·",
     logo: "/images/logos/runup-trim.png",
     quote:
-      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : les agents IA vont profondément transformer les entreprises. Neo Docs en est un exemple : là où l'indexation manuelle prend du temps et laisse place à l'erreur, CTL apporte une approche concrète et utile.",
+      "Runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : les agents IA vont profondément transformer les entreprises. Neo Docs en est un exemple : là où l'indexation manuelle prend du temps et laisse place à l'erreur, CTL apporte une approche concrète et utile.",
     quoteEn:
-      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: AI agents will be a game changer for businesses. Neo Docs is one example: where manual indexing takes time and leaves room for error, CTL brings a concrete and useful approach.",
+      "Runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: AI agents will be a game changer for businesses. Neo Docs is one example: where manual indexing takes time and leaves room for error, CTL brings a concrete and useful approach.",
     quoteAr:
-      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: وكلاء الذكاء الاصطناعي سيُحدثون تحولا حقيقيا في المؤسسات. وNeo Docs مثال على ذلك: فحيث تستغرق الفهرسة اليدوية وقتا وتفتح المجال للأخطاء، تقدّم CTL مقاربة ملموسة ومفيدة.",
+      "تتبادل Runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: وكلاء الذكاء الاصطناعي سيُحدثون تحولا حقيقيا في المؤسسات. وNeo Docs مثال على ذلك: فحيث تستغرق الفهرسة اليدوية وقتا وتفتح المجال للأخطاء، تقدّم CTL مقاربة ملموسة ومفيدة.",
     author: "Abdeljalil Benthami",
     role: "Fondateur",
     roleEn: "Founder",
@@ -269,10 +269,10 @@ const fr = {
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
-          name: "runup·",
+          name: "Runup·",
           sector: "Expert IT, SAP et automatisation",
           tag: "Collaboration",
-          description: "Runup· et CTL collaborent sur l'innovation dans les agents IA pour les organisations. Son fondateur, Abdeljalil Benthami, expert IT, a dirigé de nombreux projets pour des organisations comme Bombardier, MSA, le Port de Montréal ou l'UM6P. Il apporte à CTL son regard d'expert, comme sur l'auto-indexation des documents et la production sur SAP Joule.",
+          description: "Runup· et CTL collaborent sur l'innovation dans les agents IA pour les organisations. Son fondateur, Abdeljalil Benthami, expert IT, a dirigé de nombreux projets pour des organisations comme Bombardier, Hershey's, le Port de Montréal ou l'UM6P. Il apporte à CTL son regard d'expert, comme sur l'auto-indexation des documents et la production sur SAP Joule.",
           logo: "/images/logos/runup-card.png",
           url: "https://runup-your-sap.com",
         },
@@ -503,10 +503,10 @@ const en: SiteContent = {
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
-          name: "runup·",
+          name: "Runup·",
           sector: "IT, SAP and automation expert",
           tag: "Collaboration",
-          description: "Runup· and CTL collaborate on innovation in AI agents for organizations. Its founder, Abdeljalil Benthami, an IT expert, has led many projects for organizations such as Bombardier, MSA, the Port of Montreal and UM6P. He brings CTL his expert perspective, for example on automatic document indexing and production on SAP Joule.",
+          description: "Runup· and CTL collaborate on innovation in AI agents for organizations. Its founder, Abdeljalil Benthami, an IT expert, has led many projects for organizations such as Bombardier, Hershey's, the Port of Montreal and UM6P. He brings CTL his expert perspective, for example on automatic document indexing and production on SAP Joule.",
           logo: "/images/logos/runup-card.png",
           url: "https://runup-your-sap.com",
         },
@@ -734,10 +734,10 @@ const ar: SiteContent = {
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
-          name: "runup·",
+          name: "Runup·",
           sector: "خبير في تكنولوجيا المعلومات وSAP والأتمتة",
           tag: "تعاون",
-          description: "تتعاون runup· وCTL في مجال الابتكار في وكلاء الذكاء الاصطناعي للمؤسسات. قاد مؤسسها، عبد الجليل بنتامي، الخبير في تكنولوجيا المعلومات، العديد من المشاريع لفائدة مؤسسات مثل Bombardier وMSA وميناء مونتريال وUM6P. ويقدّم لـCTL رؤيته كخبير، كما في الفهرسة التلقائية للوثائق والإنتاج على SAP Joule.",
+          description: "تتعاون Runup· وCTL في مجال الابتكار في وكلاء الذكاء الاصطناعي للمؤسسات. قاد مؤسسها، عبد الجليل بنتامي، الخبير في تكنولوجيا المعلومات، العديد من المشاريع لفائدة مؤسسات مثل Bombardier وHershey's وميناء مونتريال وUM6P. ويقدّم لـCTL رؤيته كخبير، كما في الفهرسة التلقائية للوثائق والإنتاج على SAP Joule.",
           logo: "/images/logos/runup-card.png",
           url: "https://runup-your-sap.com",
         },

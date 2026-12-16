@@ -16,7 +16,7 @@ export default function HomePageClient() {
       <LogoMarquee />
       <DemoLab />
       <ServicesSpotlight />
-      <ClientVoices showLink />
+      <ClientVoices showLink withPartners />
       <FounderSection />
       <WorkshopTicket />
       <FinalCta />
