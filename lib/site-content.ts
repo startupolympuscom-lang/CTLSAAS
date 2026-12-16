@@ -49,6 +49,42 @@ export const testimonials: Record<"electroplanet" | "salidor" | "startupOlympus"
   startupOlympus: { quote: "", author: "Hamidine", role: "" },
 }
 
+/** Partner quotes shown on the /references page only (not tied to a client card). */
+export const partnerVoices: {
+  id: string
+  name: string
+  logo: string
+  quote: string
+  quoteEn?: string
+  quoteAr?: string
+  author: string
+  role: string
+  roleEn?: string
+  roleAr?: string
+  relation?: string
+  relationEn?: string
+  relationAr?: string
+}[] = [
+  {
+    id: "runup",
+    name: "runup·",
+    logo: "/images/logos/runup-trim.png",
+    quote:
+      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : l'indexation manuelle prend du temps et laisse place à l'erreur. CTL y répond avec une approche simple, concrète et utile à travers Neo Docs.",
+    quoteEn:
+      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: manual indexing takes time and leaves room for error. CTL answers this with a simple, concrete and useful approach through Neo Docs.",
+    quoteAr:
+      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: الفهرسة اليدوية تستغرق وقتا وتفتح المجال للأخطاء. وتستجيب CTL لذلك بمقاربة بسيطة وملموسة ومفيدة من خلال Neo Docs.",
+    author: "[Prénom Nom]",
+    role: "Fondateur",
+    roleEn: "Founder",
+    roleAr: "المؤسس",
+    relation: "Oncle du fondateur de CTL",
+    relationEn: "Uncle of CTL's founder",
+    relationAr: "عمّ مؤسس CTL",
+  },
+]
+
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -234,6 +270,14 @@ const fr = {
           tag: "Incubation et partenariat",
           description: "Startup Olympus a incubé CTL, puis en est devenu partenaire : un programme commun de transformation digitale, lancé en 2025.",
           logo: "/images/logos/startup-olympus-trim.png",
+        },
+        {
+          name: "runup·",
+          sector: "Expert SAP et automatisation",
+          tag: "Collaboration",
+          description: "runup· et CTL échangent sur l'automatisation et l'IA en entreprise. Son fondateur apporte à CTL son regard d'expert SAP, notamment sur l'indexation des documents dans l'ERP.",
+          logo: "/images/logos/runup-trim.png",
+          url: "https://runup-your-sap.com",
         },
       ],
     },
@@ -461,6 +505,14 @@ const en: SiteContent = {
           description: "Startup Olympus incubated CTL, then became its partner: a joint digital transformation program, launched in 2025.",
           logo: "/images/logos/startup-olympus-trim.png",
         },
+        {
+          name: "runup·",
+          sector: "SAP and automation expert",
+          tag: "Collaboration",
+          description: "runup· and CTL exchange ideas on automation and AI in business. Its founder brings CTL an SAP expert's perspective, especially on indexing documents in the ERP.",
+          logo: "/images/logos/runup-trim.png",
+          url: "https://runup-your-sap.com",
+        },
       ],
     },
     items: [
@@ -683,6 +735,14 @@ const ar: SiteContent = {
           tag: "احتضان وشراكة",
           description: "احتضنت Startup Olympus شركة CTL، ثم أصبحت شريكتها: برنامج مشترك للتحول الرقمي أُطلق سنة 2025.",
           logo: "/images/logos/startup-olympus-trim.png",
+        },
+        {
+          name: "runup·",
+          sector: "خبير SAP والأتمتة",
+          tag: "تعاون",
+          description: "تتبادل runup· وCTL الأفكار حول الأتمتة والذكاء الاصطناعي في المؤسسات. ويقدّم مؤسسها لـCTL رؤية خبير في SAP، لا سيما في فهرسة الوثائق داخل نظام ERP.",
+          logo: "/images/logos/runup-trim.png",
+          url: "https://runup-your-sap.com",
         },
       ],
     },
