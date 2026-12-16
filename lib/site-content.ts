@@ -69,11 +69,11 @@ export const partnerVoices: {
     name: "runup·",
     logo: "/images/logos/runup-trim.png",
     quote:
-      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : l'indexation manuelle prend du temps et laisse place à l'erreur. CTL y répond avec une approche concrète et utile à travers Neo Docs.",
+      "runup· et CTL échangent régulièrement sur l'automatisation et l'IA en entreprise. Nous partageons la même conviction : les agents IA vont changer la donne pour les entreprises. Neo Docs en est un exemple : là où l'indexation manuelle prend du temps et laisse place à l'erreur, CTL apporte une approche concrète et utile.",
     quoteEn:
-      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: manual indexing takes time and leaves room for error. CTL answers this with a concrete and useful approach through Neo Docs.",
+      "runup· and CTL regularly exchange ideas on automation and AI in business. We share the same conviction: AI agents will be a game changer for businesses. Neo Docs is one example: where manual indexing takes time and leaves room for error, CTL brings a concrete and useful approach.",
     quoteAr:
-      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: الفهرسة اليدوية تستغرق وقتا وتفتح المجال للأخطاء. وتستجيب CTL لذلك بمقاربة ملموسة ومفيدة من خلال Neo Docs.",
+      "تتبادل runup· وCTL الأفكار بانتظام حول الأتمتة والذكاء الاصطناعي في المؤسسات. نتقاسم القناعة نفسها: وكلاء الذكاء الاصطناعي سيُحدثون تحولا حقيقيا في المؤسسات. وNeo Docs مثال على ذلك: فحيث تستغرق الفهرسة اليدوية وقتا وتفتح المجال للأخطاء، تقدّم CTL مقاربة ملموسة ومفيدة.",
     author: "Abdeljalil Benthami",
     role: "Fondateur",
     roleEn: "Founder",
