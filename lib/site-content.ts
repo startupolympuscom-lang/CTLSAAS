@@ -61,12 +61,15 @@ export const partnerVoices: {
   role: string
   roleEn?: string
   roleAr?: string
+  /** Quotes with the same group are shown in one card, with a switch between them. */
+  group?: string
   /** A word in the quote turned into a link (e.g. a product name). */
   link?: { text: string; href: string }
 }[] = [
   {
     id: "startup-olympus-ceo",
     name: "Startup Olympus",
+    group: "startup-olympus",
     logo: "/images/logos/startup-olympus-trim.png",
     quote:
       "Quand CTL a rejoint notre incubateur, nous avons vu de l'ambition. Ce que nous avons observé depuis, c'est de l'exécution. CTL devient rapidement l'un des principaux partenaires de transformation digitale au Maroc. Ils ne se contentent pas de digitaliser les processus, ils les repensent. Automatisation, centralisation, une vraie clarté opérationnelle. Pour les entreprises avec lesquelles ils travaillent, CTL n'est pas un prestataire. C'est le moteur qui les fait avancer.",
@@ -82,6 +85,7 @@ export const partnerVoices: {
   {
     id: "startup-olympus-coo",
     name: "Startup Olympus",
+    group: "startup-olympus",
     logo: "/images/logos/startup-olympus-trim.png",
     quote:
       "J'ai vu les outils de CTL à l'œuvre dans de vraies organisations, et l'impact est immédiat. Des workflows éparpillés deviennent un seul système clair. Les tâches manuelles disparaissent. Les équipes voient enfin ce qui se passe dans toute l'entreprise. CTL apporte un mélange rare d'innovation et de rigueur opérationnelle, et c'est exactement pour cela qu'elle est en passe de devenir un partenaire de premier plan pour la transformation digitale au Maroc.",
