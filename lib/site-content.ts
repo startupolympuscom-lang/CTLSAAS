@@ -109,9 +109,9 @@ export const partnerVoices: {
     quoteAr:
       "تتميز CTL بطموحها وجرأتها على الابتكار. فقد حققت مشاريعها الأولى نتائج ملموسة. ومع Neo Docs، يتصدى الفريق للفهرسة التلقائية للوثائق، وهي مهمة طويلة ومصدر لأخطاء ضارة. أوصي بـCTL للمؤسسات التي تريد التقدم مع وكلاء الذكاء الاصطناعي.",
     author: "Abdeljalil Benthami",
-    role: "Fondateur",
-    roleEn: "Founder",
-    roleAr: "المؤسس",
+    role: "Fondateur et CEO",
+    roleEn: "Founder and CEO",
+    roleAr: "المؤسس والرئيس التنفيذي",
     link: { text: "Neo Docs", href: "/services/indexation-documents" },
   },
 ]
