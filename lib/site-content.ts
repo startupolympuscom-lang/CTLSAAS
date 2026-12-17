@@ -65,6 +65,36 @@ export const partnerVoices: {
   link?: { text: string; href: string }
 }[] = [
   {
+    id: "startup-olympus-ceo",
+    name: "Startup Olympus",
+    logo: "/images/logos/startup-olympus-trim.png",
+    quote:
+      "Quand CTL a rejoint notre incubateur, nous avons vu de l'ambition. Ce que nous avons observé depuis, c'est de l'exécution. CTL devient rapidement l'un des principaux partenaires de transformation digitale au Maroc. Ils ne se contentent pas de digitaliser les processus, ils les repensent. Automatisation, centralisation, une vraie clarté opérationnelle. Pour les entreprises avec lesquelles ils travaillent, CTL n'est pas un prestataire. C'est le moteur qui les fait avancer.",
+    quoteEn:
+      "When CTL joined our incubator, we saw ambition. What we've watched since is execution. CTL is fast becoming one of Morocco's leading digital transformation partners. They don't just digitise processes, they rethink them. Automation, centralisation, real operational clarity. For the businesses they work with, CTL isn't a vendor. It's the engine that moves them forward.",
+    quoteAr:
+      "عندما انضمت CTL إلى حاضنتنا، رأينا الطموح. وما شاهدناه منذ ذلك الحين هو التنفيذ. تصبح CTL بسرعة واحدة من أبرز شركاء التحول الرقمي في المغرب. فهي لا تكتفي برقمنة العمليات، بل تعيد التفكير فيها. أتمتة، مركزة، ووضوح تشغيلي حقيقي. بالنسبة للمؤسسات التي تعمل معها، CTL ليست مجرد مزوّد، بل هي المحرّك الذي يدفعها إلى الأمام.",
+    author: "Abderrahim Hamidine",
+    role: "Fondateur et CEO",
+    roleEn: "Founder and CEO",
+    roleAr: "المؤسس والرئيس التنفيذي",
+  },
+  {
+    id: "startup-olympus-coo",
+    name: "Startup Olympus",
+    logo: "/images/logos/startup-olympus-trim.png",
+    quote:
+      "J'ai vu les outils de CTL à l'œuvre dans de vraies organisations, et l'impact est immédiat. Des workflows éparpillés deviennent un seul système clair. Les tâches manuelles disparaissent. Les équipes voient enfin ce qui se passe dans toute l'entreprise. CTL apporte un mélange rare d'innovation et de rigueur opérationnelle, et c'est exactement pour cela qu'elle est en passe de devenir un partenaire de premier plan pour la transformation digitale au Maroc.",
+    quoteEn:
+      "I've seen CTL's tools at work inside real organisations, and the impact is immediate. Scattered workflows become one clear system. Manual tasks just disappear. Teams finally see what's happening across the business. CTL brings a rare mix of innovation and operational rigour, and that's exactly why they're on track to become a primary partner for digital transformation in Morocco.",
+    quoteAr:
+      "رأيت أدوات CTL تعمل داخل مؤسسات حقيقية، والأثر فوري. تتحول مسارات العمل المتفرقة إلى نظام واحد واضح. وتختفي المهام اليدوية. وترى الفرق أخيرا ما يحدث في كامل المؤسسة. تجمع CTL بين الابتكار والصرامة التشغيلية بشكل نادر، ولهذا بالضبط هي في طريقها لتصبح شريكا رئيسيا للتحول الرقمي في المغرب.",
+    author: "Meriyem Baddou",
+    role: "Directrice des opérations (COO)",
+    roleEn: "Chief Operating Officer",
+    roleAr: "مديرة العمليات",
+  },
+  {
     id: "runup",
     name: "Runup·",
     logo: "/images/logos/runup-trim.png",
