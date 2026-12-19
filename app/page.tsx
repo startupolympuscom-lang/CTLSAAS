@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CTL | L'IA au service de votre performance",
     description:
-      "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
+      "Des agents IA qui répondent à vos clients, gèrent vos avis Google et saisissent vos documents dans votre ERP. Et des ateliers CTL Lab pour vos équipes.",
     url: "https://www.ctlsolution.org",
     images: [
       {
@@ -35,7 +35,7 @@ const homeFAQs = [
   {
     question: "Quels services propose CTL ?",
     answer:
-      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, l'indexation automatique des documents financiers dans l'ERP (Neo Docs) et des ateliers CTL Lab pour les équipes.",
+      "CTL propose quatre services : la gestion automatisée des avis Google, un agent service client IA, la saisie automatique de vos documents dans l'ERP (Neo Docs) et des ateliers CTL Lab pour les équipes.",
   },
   {
     question: "Où est basée CTL ?",

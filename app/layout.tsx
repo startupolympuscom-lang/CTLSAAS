@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     url: "https://www.ctlsolution.org",
     title: "CTL | L'IA au service de votre performance",
     description:
-      "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
+      "Des agents IA qui répondent à vos clients, gèrent vos avis Google et saisissent vos documents dans votre ERP. Et des ateliers CTL Lab pour vos équipes.",
     siteName: "CTL",
     images: [
       {
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "CTL | L'IA au service de votre performance",
-    description: "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
+    description: "Des agents IA qui répondent à vos clients, gèrent vos avis Google et saisissent vos documents dans votre ERP. Et des ateliers CTL Lab pour vos équipes.",
     images: ["/og-image.png?v=2"],
   },
   verification: {

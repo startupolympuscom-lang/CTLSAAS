@@ -4,7 +4,7 @@ import ServicesClient from "@/components/site/pages/services-client"
 export const metadata: Metadata = {
   title: "Services | CTL",
   description:
-    "Gestion automatisée des avis Google, agent service client IA, indexation automatique des documents financiers et ateliers CTL Lab.",
+    "Agent IA pour vos clients, gestion des avis Google, saisie automatique de vos documents dans l'ERP (Neo Docs) et ateliers CTL Lab.",
   alternates: { canonical: "https://www.ctlsolution.org/services" },
 }
 
