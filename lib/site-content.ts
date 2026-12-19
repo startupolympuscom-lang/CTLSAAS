@@ -67,6 +67,22 @@ export const partnerVoices: {
   link?: { text: string; href: string }
 }[] = [
   {
+    id: "runup",
+    name: "Runup·",
+    logo: "/images/logos/runup-trim.png",
+    quote:
+      "CTL se distingue par son ambition et son audace d'innover. Ses premiers projets ont déjà donné des résultats concrets. Avec Neo Docs, l'équipe s'attaque à l'indexation automatique des documents, une tâche longue et source d'erreurs dommageables. Je recommande CTL aux organisations qui veulent avancer avec les agents IA.",
+    quoteEn:
+      "CTL stands out for its ambition and its boldness to innovate. Its first projects have already delivered concrete results. With Neo Docs, the team is tackling automatic document indexing, a long task prone to damaging errors. I recommend CTL to organizations that want to move forward with AI agents.",
+    quoteAr:
+      "تتميز CTL بطموحها وجرأتها على الابتكار. فقد حققت مشاريعها الأولى نتائج ملموسة. ومع Neo Docs، يتصدى الفريق للفهرسة التلقائية للوثائق، وهي مهمة طويلة ومصدر لأخطاء ضارة. أوصي بـCTL للمؤسسات التي تريد التقدم مع وكلاء الذكاء الاصطناعي.",
+    author: "Abdeljalil Benthami",
+    role: "Fondateur et CEO",
+    roleEn: "Founder and CEO",
+    roleAr: "المؤسس والرئيس التنفيذي",
+    link: { text: "Neo Docs", href: "/services/indexation-documents" },
+  },
+  {
     id: "startup-olympus-ceo",
     name: "Startup Olympus",
     group: "startup-olympus",
@@ -97,22 +113,6 @@ export const partnerVoices: {
     role: "Directrice des opérations (COO)",
     roleEn: "Chief Operating Officer",
     roleAr: "مديرة العمليات",
-  },
-  {
-    id: "runup",
-    name: "Runup·",
-    logo: "/images/logos/runup-trim.png",
-    quote:
-      "CTL se distingue par son ambition et son audace d'innover. Ses premiers projets ont déjà donné des résultats concrets. Avec Neo Docs, l'équipe s'attaque à l'indexation automatique des documents, une tâche longue et source d'erreurs dommageables. Je recommande CTL aux organisations qui veulent avancer avec les agents IA.",
-    quoteEn:
-      "CTL stands out for its ambition and its boldness to innovate. Its first projects have already delivered concrete results. With Neo Docs, the team is tackling automatic document indexing, a long task prone to damaging errors. I recommend CTL to organizations that want to move forward with AI agents.",
-    quoteAr:
-      "تتميز CTL بطموحها وجرأتها على الابتكار. فقد حققت مشاريعها الأولى نتائج ملموسة. ومع Neo Docs، يتصدى الفريق للفهرسة التلقائية للوثائق، وهي مهمة طويلة ومصدر لأخطاء ضارة. أوصي بـCTL للمؤسسات التي تريد التقدم مع وكلاء الذكاء الاصطناعي.",
-    author: "Abdeljalil Benthami",
-    role: "Fondateur et CEO",
-    roleEn: "Founder and CEO",
-    roleAr: "المؤسس والرئيس التنفيذي",
-    link: { text: "Neo Docs", href: "/services/indexation-documents" },
   },
 ]
 
