@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Googlebot-Image",
-        allow: ["/images/", "/og-image.png?v=2"],
+        allow: ["/images/", "/og-image.png"],
       },
       {
         userAgent: "Bingbot",
