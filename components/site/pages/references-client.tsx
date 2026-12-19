@@ -19,7 +19,7 @@ export default function ReferencesClient() {
       </section>
       <TestimonialsSection />
       <ReferencesSection showHeading={false} showSupport />
-      <ClientVoices />
+      <ClientVoices withPartners />
       <ContactSection />
     </>
   )

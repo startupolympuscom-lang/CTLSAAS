@@ -1,6 +1,7 @@
 "use client"
 
 import { useSiteContent } from "@/lib/use-site-content"
+import { ArrowUpRight } from "lucide-react"
 import { SectionHeading } from "./section-heading"
 
 export function ReferencesSection({
@@ -64,7 +65,7 @@ export function ReferencesSection({
         {(showSupport || supportOnly) && (
           <div className={supportOnly ? "" : "mt-24"}>
             <SectionHeading eyebrow={c.references.support.eyebrow} title={c.references.support.title} />
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
               {c.references.support.items.map((item) => (
                 <article key={item.name} className="flex flex-col rounded-3xl bg-white p-8 lg:p-10 shadow-medium border border-gray-100">
                   <div className="flex items-center justify-between gap-6">
@@ -78,6 +79,17 @@ export function ReferencesSection({
                     {item.tag}
                   </span>
                   <p className="mt-4 text-gray-600 leading-relaxed">{item.description}</p>
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-moroccan-charcoal underline-offset-4 hover:underline"
+                    >
+                      {item.url.replace(/^https?:\/\//, "")}
+                      <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
