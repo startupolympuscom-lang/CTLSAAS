@@ -1,6 +1,6 @@
 # CTL
 
-> CTL (Charikate Tikniate Lrhade) est une startup IA basée à Meknès, au Maroc. Elle conçoit des agents IA pour les entreprises marocaines. Fondateur : Mohamed Hamza Benthami. Incubée par l'Université Al Akhawayn et Startup Olympus.
+> CTL (Charikate Tikniate Lrhade) est une startup IA basée à Meknès, au Maroc. Elle conçoit des agents IA pour les entreprises. Fondateur : Mohamed Hamza Benthami. Incubée par l'Université Al Akhawayn et Startup Olympus.
 
 ## Services
 - [Gestion automatisée des avis Google Business](https://www.ctlsolution.org/services/avis-google) : chaque avis reçoit une réponse, dans le ton de la marque.

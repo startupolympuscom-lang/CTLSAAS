@@ -1,7 +1,7 @@
 {
-  "name": "CTL | Agents IA pour les entreprises marocaines",
+  "name": "CTL | L'IA au service de votre performance",
   "short_name": "CTL",
-  "description": "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises marocaines : service client IA, gestion des avis Google, saisie automatique dans l'ERP et ateliers CTL Lab.",
+  "description": "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises : service client IA, gestion des avis Google, saisie automatique dans l'ERP et ateliers CTL Lab.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",

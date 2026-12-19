@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: "https://www.ctlsolution.org/corp-digital-transformation",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "CTL Digital Transformation Services",

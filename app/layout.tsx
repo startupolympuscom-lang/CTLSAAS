@@ -20,11 +20,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ctlsolution.org"),
   title: {
-    default: "CTL | Agents IA pour les entreprises marocaines",
+    default: "CTL | L'IA au service de votre performance",
     template: "%s",
   },
   description:
-    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises marocaines : service client IA, gestion des avis Google, saisie automatique dans votre ERP et ateliers CTL Lab.",
+    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises : service client IA, gestion des avis Google, saisie automatique dans votre ERP et ateliers CTL Lab.",
   keywords: [
     "CTL",
     "CTL Solution",
@@ -61,24 +61,24 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     alternateLocale: ["en_US", "ar_MA"],
     url: "https://www.ctlsolution.org",
-    title: "CTL | Agents IA pour les entreprises marocaines",
+    title: "CTL | L'IA au service de votre performance",
     description:
       "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
     siteName: "CTL",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
-        alt: "CTL, agents IA pour les entreprises marocaines",
+        alt: "CTL, l'IA au service de votre performance",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CTL | Agents IA pour les entreprises marocaines",
+    title: "CTL | L'IA au service de votre performance",
     description: "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
   verification: {
     google: "WLocl340svlq2Zbq_t1nV1vc3zjembyKOe7idANfLSc",

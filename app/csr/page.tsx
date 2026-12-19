@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "https://www.ctlsolution.org/csr",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "CTL Corporate Social Responsibility",

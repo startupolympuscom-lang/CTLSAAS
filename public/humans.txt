@@ -4,6 +4,6 @@ Lieu : Meknès, Maroc
 Contact : contact@ctlsolution.org
 
 /* SITE */
-CTL : agents IA pour les entreprises marocaines
+CTL : l'IA au service de votre performance
 Langues : français, anglais, arabe
 Framework : Next.js

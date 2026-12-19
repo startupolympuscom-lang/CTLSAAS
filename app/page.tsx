@@ -9,20 +9,20 @@ import {
 } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = {
-  title: "CTL | Agents IA pour les entreprises marocaines",
+  title: "CTL | L'IA au service de votre performance",
   description:
-    "CTL conçoit et déploie des agents IA pour les enseignes et industriels marocains : service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
+    "CTL conçoit et déploie des agents IA pour les enseignes et les industriels : service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
   openGraph: {
-    title: "CTL | Agents IA pour les entreprises marocaines",
+    title: "CTL | L'IA au service de votre performance",
     description:
       "Service client IA, gestion des avis Google, indexation automatique des documents financiers et ateliers CTL Lab.",
     url: "https://www.ctlsolution.org",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
-        alt: "CTL, agents IA pour les entreprises marocaines",
+        alt: "CTL, l'IA au service de votre performance",
       },
     ],
   },

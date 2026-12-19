@@ -5,7 +5,7 @@ import { JsonLd, createBreadcrumbSchema, createServiceSchema } from "@/component
 export const metadata: Metadata = {
   title: "Products & Solutions",
   description:
-    "Explore CTL's AI-powered products: intelligent conversational agents, custom chatbots, automation solutions, and enterprise software for Moroccan businesses.",
+    "Explore CTL's AI-powered products: intelligent conversational agents, custom chatbots, automation solutions, and enterprise software.",
   keywords: [
     "AI Products",
     "Chatbots Morocco",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     url: "https://www.ctlsolution.org/product",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "CTL Products and Solutions",

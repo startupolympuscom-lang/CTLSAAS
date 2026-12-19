@@ -22,9 +22,9 @@ export const organizationSchema = {
     width: 512,
     height: 512,
   },
-  image: "https://www.ctlsolution.org/og-image.png",
+  image: "https://www.ctlsolution.org/og-image.png?v=2",
   description:
-    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises marocaines : service client IA, gestion des avis Google, saisie automatique dans l'ERP et ateliers CTL Lab.",
+    "CTL, startup IA basée à Meknès, conçoit des agents IA pour les entreprises : service client IA, gestion des avis Google, saisie automatique dans l'ERP et ateliers CTL Lab.",
   address: {
     "@type": "PostalAddress" as const,
     streetAddress: "Office Rue Menton VN",
@@ -90,7 +90,7 @@ export const localBusinessSchema = {
   "@type": "ProfessionalService" as const,
   "@id": "https://www.ctlsolution.org/#localbusiness",
   name: "CTL",
-  image: "https://www.ctlsolution.org/og-image.png",
+  image: "https://www.ctlsolution.org/og-image.png?v=2",
   url: "https://www.ctlsolution.org",
   telephone: "+212-654-187-484",
   email: "contact@ctlsolution.org",
@@ -136,7 +136,7 @@ export const websiteSchema = {
   url: "https://www.ctlsolution.org",
   name: "CTL",
   alternateName: ["CTL Solution", "ctlsolution.org"],
-  description: "Agents IA pour les entreprises marocaines",
+  description: "L'IA au service de votre performance",
   publisher: {
     "@id": "https://www.ctlsolution.org/#organization",
   },
@@ -156,7 +156,7 @@ export function createServiceSchema(service: {
     name: service.name,
     description: service.description,
     url: service.url,
-    image: service.image || "https://www.ctlsolution.org/og-image.png",
+    image: service.image || "https://www.ctlsolution.org/og-image.png?v=2",
     provider: {
       "@id": "https://www.ctlsolution.org/#organization",
     },
