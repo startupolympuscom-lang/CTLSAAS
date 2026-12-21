@@ -1,6 +1,7 @@
 "use client"
 
 import { clientLogos, logoSizeRem } from "@/lib/client-logos"
+import { LogoTile } from "@/components/site/logo-tile"
 import { useSiteContent } from "@/lib/use-site-content"
 
 /** Client logo strip ("Ils nous font confiance"). */
@@ -16,8 +17,10 @@ export function TestimonialsSection() {
           {clientLogos.map((client) => {
             const size = logoSizeRem(client, 120)
             return (
-              <div
+              <LogoTile
                 key={client.name}
+                url={client.url}
+                label={client.name}
                 className="flex h-40 items-center justify-center rounded-2xl bg-white px-5 shadow-subtle border border-gray-100"
               >
                 <img
@@ -26,7 +29,7 @@ export function TestimonialsSection() {
                   style={{ width: size.width, height: size.height }}
                   className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
                 />
-              </div>
+              </LogoTile>
             )
           })}
         </div>

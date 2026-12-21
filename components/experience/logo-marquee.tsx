@@ -1,6 +1,7 @@
 "use client"
 
 import { clientLogos as clients, logoSizeRem } from "@/lib/client-logos"
+import { LogoTile } from "@/components/site/logo-tile"
 import { experienceContent } from "@/lib/experience-content"
 import { useSiteContent } from "@/lib/use-site-content"
 
@@ -16,10 +17,12 @@ export function LogoMarquee() {
       <div className="relative mt-6" dir="ltr">
         <div className="flex w-max animate-ctl-marquee gap-5">
           {loop.map((client, i) => (
-            <div
+            <LogoTile
               key={`${client.name}-${i}`}
+              url={client.url}
+              label={client.name}
+              duplicate={i >= clients.length}
               className="flex h-24 w-60 flex-shrink-0 items-center justify-center rounded-2xl bg-white px-6 shadow-subtle"
-              aria-hidden={i >= clients.length}
             >
               <img
                 src={client.logo}
@@ -27,7 +30,7 @@ export function LogoMarquee() {
                 style={logoSizeRem(client, 76)}
                 className={`max-w-full object-contain ${client.rounded ? "rounded-lg" : ""}`}
               />
-            </div>
+            </LogoTile>
           ))}
         </div>
       </div>
