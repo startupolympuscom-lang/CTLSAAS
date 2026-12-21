@@ -28,7 +28,7 @@ function QuoteMark({ className }: { className: string }) {
 }
 
 type Quote = (typeof partnerVoices)[number]
-type Voice = { ref: { id: string; client: string; logo?: string }; quote: Quote }
+type Voice = { ref: { id: string; client: string; logo?: string; url?: string }; quote: Quote }
 type Language = keyof typeof copy
 
 function VoiceCard({ group, language, withPartners }: { group: Voice[]; language: Language; withPartners: boolean }) {
@@ -40,11 +40,17 @@ function VoiceCard({ group, language, withPartners }: { group: Voice[]; language
     const textLang = text === q.quoteEn ? "en" : text === q.quoteAr ? "ar" : "fr"
     return { text, role, textLang }
   }
-  const logo = ref.logo && (
-    <span className="flex h-14 w-28 flex-shrink-0 items-center justify-center rounded-xl bg-white px-3">
-      <img src={tileLogos[ref.id] ?? ref.logo} alt={ref.client} className="max-h-11 w-auto max-w-full object-contain" />
-    </span>
-  )
+  const tile = "flex h-14 w-28 flex-shrink-0 items-center justify-center rounded-xl bg-white px-3"
+  const img = ref.logo && <img src={tileLogos[ref.id] ?? ref.logo} alt={ref.client} className="max-h-11 w-auto max-w-full object-contain" />
+  const logo =
+    ref.logo &&
+    (ref.url ? (
+      <a href={ref.url} target="_blank" rel="noopener noreferrer" aria-label={ref.client} className={`${tile} transition-opacity hover:opacity-80`}>
+        {img}
+      </a>
+    ) : (
+      <span className={tile}>{img}</span>
+    ))
 
   return (
     <figure className="group relative flex h-full flex-col rounded-[2rem] border border-white/10 bg-ctl-charcoal p-8 transition-colors duration-300 hover:border-ctl-yellow/50 lg:p-10">
@@ -124,16 +130,22 @@ function VoiceCard({ group, language, withPartners }: { group: Voice[]; language
   )
 }
 
+/** Client websites, opened when the logo of a testimonial is clicked. */
+const clientSites: Record<string, string> = {
+  electroplanet: "https://www.electroplanet.ma/",
+  salidor: "https://salidor.com/",
+}
+
 /** Client testimonials, on their own dark band. Only quotes that have been sent and approved are shown.
  *  With `withPartners` (the /references page), partner quotes are added and the cards go 3 per row. */
 export function ClientVoices({ showLink = false, withPartners = false }: { showLink?: boolean; withPartners?: boolean }) {
   const { c, language } = useSiteContent()
   const t = copy[language]
   const clientVoices: Voice[] = c.references.items
-    .map((ref) => ({ ref, quote: testimonials[ref.id as keyof typeof testimonials] as Quote }))
+    .map((ref) => ({ ref: { ...ref, url: clientSites[ref.id] }, quote: testimonials[ref.id as keyof typeof testimonials] as Quote }))
     .filter((v) => v.quote?.quote)
   const voices: Voice[] = withPartners
-    ? [...clientVoices, ...partnerVoices.map((p) => ({ ref: { id: p.id, client: p.name, logo: p.logo }, quote: p }))]
+    ? [...clientVoices, ...partnerVoices.map((p) => ({ ref: { id: p.id, client: p.name, logo: p.logo, url: p.url }, quote: p }))]
     : clientVoices
 
   if (voices.length === 0) return null

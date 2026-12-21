@@ -65,11 +65,14 @@ export const partnerVoices: {
   group?: string
   /** A word in the quote turned into a link (e.g. a product name). */
   link?: { text: string; href: string }
+  /** The partner's website, opened when the logo is clicked. */
+  url?: string
 }[] = [
   {
     id: "runup",
     name: "Runup·",
     logo: "/images/logos/runup-trim.png",
+    url: "https://www.runup-your-sap.com/what-is-runup/",
     quote:
       "CTL se distingue par son ambition et son audace d'innover. Ses premiers projets ont déjà donné des résultats concrets. Avec Neo Docs, l'équipe s'attaque à l'indexation automatique des documents, une tâche longue et source d'erreurs dommageables. Je recommande CTL aux organisations qui veulent avancer avec les agents IA.",
     quoteEn:
@@ -86,6 +89,7 @@ export const partnerVoices: {
     id: "startup-olympus-ceo",
     name: "Startup Olympus",
     group: "startup-olympus",
+    url: "https://www.startupolympus.net/",
     logo: "/images/logos/startup-olympus-trim.png",
     quote:
       "Quand CTL a rejoint notre incubateur, nous avons vu de l'ambition. Ce que nous avons observé depuis, c'est de l'exécution. CTL devient rapidement l'un des principaux partenaires de transformation digitale au Maroc. Ils ne se contentent pas de digitaliser les processus, ils les repensent. Automatisation, centralisation, une vraie clarté opérationnelle. Pour les entreprises avec lesquelles ils travaillent, CTL n'est pas un prestataire. C'est le moteur qui les fait avancer.",
@@ -102,6 +106,7 @@ export const partnerVoices: {
     id: "startup-olympus-coo",
     name: "Startup Olympus",
     group: "startup-olympus",
+    url: "https://www.startupolympus.net/",
     logo: "/images/logos/startup-olympus-trim.png",
     quote:
       "J'ai vu les outils de CTL à l'œuvre dans de vraies organisations, et l'impact est immédiat. Des workflows éparpillés deviennent un seul système clair. Les tâches manuelles disparaissent. Les équipes voient enfin ce qui se passe dans toute l'entreprise. CTL apporte un mélange rare d'innovation et de rigueur opérationnelle, et c'est exactement pour cela qu'elle est en passe de devenir un partenaire de premier plan pour la transformation digitale au Maroc.",
@@ -300,6 +305,7 @@ const fr = {
           sector: "Incubateur privé, Afrique et Moyen-Orient",
           tag: "Incubation et partenariat",
           description: "Startup Olympus a incubé CTL, puis en est devenu partenaire : un programme commun de transformation digitale, lancé en 2025.",
+          url: "https://www.startupolympus.net/",
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
@@ -308,7 +314,7 @@ const fr = {
           tag: "Collaboration",
           description: "Runup· et CTL collaborent sur l'innovation dans les agents IA pour les organisations. Son fondateur, Abdeljalil Benthami, expert IT, a dirigé de nombreux projets pour des organisations comme Bombardier, Hershey's, le Port de Montréal ou l'UM6P. Il apporte à CTL son regard d'expert, comme sur l'indexation automatique des documents et la production des agents IA sur SAP Joule.",
           logo: "/images/logos/runup-card.png",
-          url: "https://runup-your-sap.com",
+          url: "https://www.runup-your-sap.com/what-is-runup/",
         },
       ],
     },
@@ -534,6 +540,7 @@ const en: SiteContent = {
           sector: "Private incubator, Africa and the Middle East",
           tag: "Incubation and partnership",
           description: "Startup Olympus incubated CTL, then became its partner: a joint digital transformation program, launched in 2025.",
+          url: "https://www.startupolympus.net/",
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
@@ -542,7 +549,7 @@ const en: SiteContent = {
           tag: "Collaboration",
           description: "Runup· and CTL collaborate on innovation in AI agents for organizations. Its founder, Abdeljalil Benthami, an IT expert, has led many projects for organizations such as Bombardier, Hershey's, the Port of Montreal and UM6P. He brings CTL his expert perspective, for example on automatic document indexing and putting AI agents into production on SAP Joule.",
           logo: "/images/logos/runup-card.png",
-          url: "https://runup-your-sap.com",
+          url: "https://www.runup-your-sap.com/what-is-runup/",
         },
       ],
     },
@@ -765,6 +772,7 @@ const ar: SiteContent = {
           sector: "حاضنة خاصة، إفريقيا والشرق الأوسط",
           tag: "احتضان وشراكة",
           description: "احتضنت Startup Olympus شركة CTL، ثم أصبحت شريكتها: برنامج مشترك للتحول الرقمي أُطلق سنة 2025.",
+          url: "https://www.startupolympus.net/",
           logo: "/images/logos/startup-olympus-trim.png",
         },
         {
@@ -773,7 +781,7 @@ const ar: SiteContent = {
           tag: "تعاون",
           description: "تتعاون Runup· وCTL في مجال الابتكار في وكلاء الذكاء الاصطناعي للمؤسسات. قاد مؤسسها، عبد الجليل بنتامي، الخبير في تكنولوجيا المعلومات، العديد من المشاريع لفائدة مؤسسات مثل Bombardier وHershey's وميناء مونتريال وUM6P. ويقدّم لـCTL رؤيته كخبير، كما في الفهرسة التلقائية للوثائق ووضع وكلاء الذكاء الاصطناعي قيد الإنتاج على SAP Joule.",
           logo: "/images/logos/runup-card.png",
-          url: "https://runup-your-sap.com",
+          url: "https://www.runup-your-sap.com/what-is-runup/",
         },
       ],
     },

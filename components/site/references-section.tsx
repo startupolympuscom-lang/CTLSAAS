@@ -73,7 +73,13 @@ export function ReferencesSection({
                       <h3 className="text-2xl font-display font-bold text-moroccan-charcoal">{item.name}</h3>
                       <p className="mt-1 text-sm text-gray-500">{item.sector}</p>
                     </div>
-                    <img src={item.logo} alt={item.name} className="h-14 w-auto max-w-[8rem] flex-shrink-0 object-contain" />
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.name} className="flex-shrink-0 transition-opacity hover:opacity-80">
+                        <img src={item.logo} alt={item.name} className="h-14 w-auto max-w-[8rem] object-contain" />
+                      </a>
+                    ) : (
+                      <img src={item.logo} alt={item.name} className="h-14 w-auto max-w-[8rem] flex-shrink-0 object-contain" />
+                    )}
                   </div>
                   <span className="mt-6 inline-flex w-fit rounded-full bg-moroccan-charcoal px-3 py-1 text-xs font-bold text-moroccan-yellow">
                     {item.tag}
@@ -86,7 +92,7 @@ export function ReferencesSection({
                       rel="noopener noreferrer"
                       className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-moroccan-charcoal underline-offset-4 hover:underline"
                     >
-                      {item.url.replace(/^https?:\/\//, "")}
+                      {new URL(item.url).hostname.replace(/^www\./, "")}
                       <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                     </a>
                   )}
