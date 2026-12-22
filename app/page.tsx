@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "CTL | L'IA au service de votre performance",
   description:
-    "CTL conçoit et déploie des agents IA pour les enseignes et les industriels : service client en darija, français et arabe, gestion des avis Google, saisie automatique dans votre ERP.",
+    "Des agents IA qui répondent à vos clients, gèrent vos avis Google et saisissent vos documents dans votre ERP. Et des ateliers CTL Lab pour vos équipes.",
   openGraph: {
     title: "CTL | L'IA au service de votre performance",
     description:

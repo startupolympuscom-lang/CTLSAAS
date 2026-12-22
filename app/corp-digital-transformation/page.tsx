@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Enterprise Solutions",
   ],
   openGraph: {
-    title: "Digital Transformation Services - CTL Morocco",
+    title: "Transformation digitale | CTL",
     description:
       "Transform your business with CTL's comprehensive digital transformation methodology aligned with Morocco 2030.",
     url: "https://www.ctlsolution.org/corp-digital-transformation",
